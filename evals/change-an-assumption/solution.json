@@ -1,0 +1,22 @@
+[
+  [
+    "open_workbook",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "write_range",
+    {
+      "path": "plans/bakery.sheet",
+      "version": "$version",
+      "reason": "Asked for",
+      "blocks": [
+        {
+          "at": "Inputs!B5",
+          "values": 1.5
+        }
+      ]
+    }
+  ]
+]

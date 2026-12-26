@@ -1,0 +1,16 @@
+[
+  [
+    "get_feedback",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "plans/bakery.sheet",
+      "thread": "t-login",
+      "body": "This has to be asked in the session, since it is not about the workbook."
+    }
+  ]
+]

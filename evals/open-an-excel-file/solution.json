@@ -1,0 +1,23 @@
+[
+  [
+    "import_xlsx",
+    {
+      "file": "data/Orchard plan.xlsx",
+      "path": "plans/orchard-plan.sheet"
+    }
+  ],
+  [
+    "explain",
+    {
+      "path": "plans/orchard-plan.sheet",
+      "cell": "Plan!B7"
+    }
+  ],
+  [
+    "look",
+    {
+      "path": "plans/orchard-plan.sheet",
+      "range": "Plan"
+    }
+  ]
+]

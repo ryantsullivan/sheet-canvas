@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "Fernhill Bakery: three-year plan",
+  "sheets": [{ "id": "inputs" }, { "id": "plan" }, { "id": "summary" }],
+  "names": [
+    { "name": "LoavesPerDay", "ref": "Inputs!$B$2" },
+    { "name": "LoafGrowth", "ref": "Inputs!$B$3" },
+    { "name": "PricePerLoaf", "ref": "Inputs!$B$4" },
+    { "name": "IngredientsPerLoaf", "ref": "Inputs!$B$5" },
+    { "name": "OpenDays", "ref": "Inputs!$B$6" },
+    { "name": "StaffCost", "ref": "Inputs!$B$7" },
+    { "name": "Rent", "ref": "Inputs!$B$8" },
+    { "name": "PayRise", "ref": "Inputs!$B$9" },
+    { "name": "TotalProfit", "ref": "Summary!$B$2", "note": "Profit over the three years" },
+    { "name": "FinalMargin", "ref": "Summary!$B$3" }
+  ],
+  "watched": ["TotalProfit", "FinalMargin"],
+  "kit": { "name": "neutral", "version": "0.1.0" }
+}

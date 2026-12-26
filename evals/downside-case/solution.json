@@ -1,0 +1,33 @@
+[
+  [
+    "open_workbook",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "set_scenario",
+    {
+      "path": "plans/bakery.sheet",
+      "version": "$version",
+      "name": "Downside",
+      "note": "No growth, and dearer ingredients.",
+      "inputs": [
+        {
+          "cell": "LoafGrowth",
+          "value": 0
+        },
+        {
+          "cell": "IngredientsPerLoaf",
+          "value": 1.5
+        }
+      ]
+    }
+  ],
+  [
+    "compare_scenarios",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ]
+]

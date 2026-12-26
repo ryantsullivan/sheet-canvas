@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "engine": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/sheet-canvas-engine",
+      "args": [],
+      "env": {
+        "SHEET_CANVAS_ROOT": "${CLAUDE_PROJECT_DIR}",
+        "SHEET_CANVAS_DATA": "${CLAUDE_PLUGIN_DATA}",
+        "SHEET_CANVAS_WEB": "${CLAUDE_PLUGIN_ROOT}/web"
+      }
+    }
+  }
+}

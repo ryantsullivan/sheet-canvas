@@ -1,0 +1,17 @@
+[
+  [
+    "open_workbook",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "goal_seek",
+    {
+      "path": "plans/bakery.sheet",
+      "output": "Plan!B8",
+      "target": 50000,
+      "input": "PricePerLoaf"
+    }
+  ]
+]

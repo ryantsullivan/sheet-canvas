@@ -1,0 +1,225 @@
+# sheet: Trips
+# rows: r1..r37
+# cols: c1..c6
+A1   "Month"  @header
+B1   "Region"  @header
+C1   "Trips"  @header
+D1   "Revenue"  @header
+E1   "Budget"  @header
+F1   "Cost"  @header
+A2   2026-01-01  @input fmt:month
+B2   "Harbour"  @label
+C2   75  @input fmt:integer
+D2   4650  @input fmt:currency0
+E2   4400  @input fmt:currency0
+F2   2305  @input fmt:currency0
+A3   2026-01-01  @input fmt:month
+B3   "Islands"  @label
+C3   57  @input fmt:integer
+D3   5015  @input fmt:currency0
+E3   4400  @input fmt:currency0
+F3   2995  @input fmt:currency0
+A4   2026-01-01  @input fmt:month
+B4   "River"  @label
+C4   35  @input fmt:integer
+D4   1575  @input fmt:currency0
+E4   1700  @input fmt:currency0
+F4   1010  @input fmt:currency0
+A5   2026-02-01  @input fmt:month
+B5   "Harbour"  @label
+C5   85  @input fmt:integer
+D5   5290  @input fmt:currency0
+E5   5050  @input fmt:currency0
+F5   2500  @input fmt:currency0
+A6   2026-02-01  @input fmt:month
+B6   "Islands"  @label
+C6   62  @input fmt:integer
+D6   5480  @input fmt:currency0
+E6   5050  @input fmt:currency0
+F6   3170  @input fmt:currency0
+A7   2026-02-01  @input fmt:month
+B7   "River"  @label
+C7   40  @input fmt:integer
+D7   1785  @input fmt:currency0
+E7   1950  @input fmt:currency0
+F7   1080  @input fmt:currency0
+A8   2026-03-01  @input fmt:month
+B8   "Harbour"  @label
+C8   113  @input fmt:integer
+D8   7060  @input fmt:currency0
+E8   6950  @input fmt:currency0
+F8   2875  @input fmt:currency0
+A9   2026-03-01  @input fmt:month
+B9   "Islands"  @label
+C9   87  @input fmt:integer
+D9   7715  @input fmt:currency0
+E9   6950  @input fmt:currency0
+F9   3800  @input fmt:currency0
+A10  2026-03-01  @input fmt:month
+B10  "River"  @label
+C10  56  @input fmt:integer
+D10  2480  @input fmt:currency0
+E10  2700  @input fmt:currency0
+F10  1245  @input fmt:currency0
+A11  2026-04-01  @input fmt:month
+B11  "Harbour"  @label
+C11  146  @input fmt:integer
+D11  9160  @input fmt:currency0
+E11  9450  @input fmt:currency0
+F11  3465  @input fmt:currency0
+A12  2026-04-01  @input fmt:month
+B12  "Islands"  @label
+C12  120  @input fmt:integer
+D12  10685  @input fmt:currency0
+E12  9500  @input fmt:currency0
+F12  4840  @input fmt:currency0
+A13  2026-04-01  @input fmt:month
+B13  "River"  @label
+C13  79  @input fmt:integer
+D13  3470  @input fmt:currency0
+E13  3700  @input fmt:currency0
+F13  1540  @input fmt:currency0
+A14  2026-05-01  @input fmt:month
+B14  "Harbour"  @label
+C14  197  @input fmt:integer
+D14  12410  @input fmt:currency0
+E14  12650  @input fmt:currency0
+F14  4375  @input fmt:currency0
+A15  2026-05-01  @input fmt:month
+B15  "Islands"  @label
+C15  154  @input fmt:integer
+D15  13770  @input fmt:currency0
+E15  12650  @input fmt:currency0
+F15  5920  @input fmt:currency0
+A16  2026-05-01  @input fmt:month
+B16  "River"  @label
+C16  113  @input fmt:integer
+D16  4920  @input fmt:currency0
+E16  4900  @input fmt:currency0
+F16  1975  @input fmt:currency0
+A17  2026-06-01  @input fmt:month
+B17  "Harbour"  @label
+C17  262  @input fmt:integer
+D17  16570  @input fmt:currency0
+E17  16400  @input fmt:currency0
+F17  5540  @input fmt:currency0
+A18  2026-06-01  @input fmt:month
+B18  "Islands"  @label
+C18  199  @input fmt:integer
+D18  17860  @input fmt:currency0
+E18  16450  @input fmt:currency0
+F18  7350  @input fmt:currency0
+A19  2026-06-01  @input fmt:month
+B19  "River"  @label
+C19  141  @input fmt:integer
+D19  6090  @input fmt:currency0
+E19  6400  @input fmt:currency0
+F19  2325  @input fmt:currency0
+A20  2026-07-01  @input fmt:month
+B20  "Harbour"  @label
+C20  326  @input fmt:integer
+D20  20695  @input fmt:currency0
+E20  20200  @input fmt:currency0
+F20  6695  @input fmt:currency0
+A21  2026-07-01  @input fmt:month
+B21  "Islands"  @label
+C21  237  @input fmt:integer
+D21  21355  @input fmt:currency0
+E21  20200  @input fmt:currency0
+F21  8575  @input fmt:currency0
+A22  2026-07-01  @input fmt:month
+B22  "River"  @label
+C22  176  @input fmt:integer
+D22  7540  @input fmt:currency0
+E22  7850  @input fmt:currency0
+F22  2760  @input fmt:currency0
+A23  2026-08-01  @input fmt:month
+B23  "Harbour"  @label
+C23  326  @input fmt:integer
+D23  20780  @input fmt:currency0
+E23  19600  @input fmt:currency0
+F23  6720  @input fmt:currency0
+A24  2026-08-01  @input fmt:month
+B24  "Islands"  @label
+C24  218  @input fmt:integer
+D24  19720  @input fmt:currency0
+E24  19600  @input fmt:currency0
+F24  8000  @input fmt:currency0
+A25  2026-08-01  @input fmt:month
+B25  "River"  @label
+C25  173  @input fmt:integer
+D25  7350  @input fmt:currency0
+E25  7600  @input fmt:currency0
+F25  2705  @input fmt:currency0
+A26  2026-09-01  @input fmt:month
+B26  "Harbour"  @label
+C26  249  @input fmt:integer
+D26  15930  @input fmt:currency0
+E26  13900  @input fmt:currency0
+F26  5360  @input fmt:currency0
+A27  2026-09-01  @input fmt:month
+B27  "Islands"  @label
+C27  156  @input fmt:integer
+D27  14165  @input fmt:currency0
+E27  13900  @input fmt:currency0
+F27  6060  @input fmt:currency0
+A28  2026-09-01  @input fmt:month
+B28  "River"  @label
+C28  118  @input fmt:integer
+D28  4970  @input fmt:currency0
+E28  5400  @input fmt:currency0
+F28  1990  @input fmt:currency0
+A29  2026-10-01  @input fmt:month
+B29  "Harbour"  @label
+C29  162  @input fmt:integer
+D29  10405  @input fmt:currency0
+E29  9450  @input fmt:currency0
+F29  3815  @input fmt:currency0
+A30  2026-10-01  @input fmt:month
+B30  "Islands"  @label
+C30  109  @input fmt:integer
+D30  9935  @input fmt:currency0
+E30  9500  @input fmt:currency0
+F30  4575  @input fmt:currency0
+A31  2026-10-01  @input fmt:month
+B31  "River"  @label
+C31  80  @input fmt:integer
+D31  3340  @input fmt:currency0
+E31  3700  @input fmt:currency0
+F31  1500  @input fmt:currency0
+A32  2026-11-01  @input fmt:month
+B32  "Harbour"  @label
+C32  99  @input fmt:integer
+D32  6385  @input fmt:currency0
+E32  5700  @input fmt:currency0
+F32  2830  @input fmt:currency0
+A33  2026-11-01  @input fmt:month
+B33  "Islands"  @label
+C33  66  @input fmt:integer
+D33  6040  @input fmt:currency0
+E33  5700  @input fmt:currency0
+F33  3385  @input fmt:currency0
+A34  2026-11-01  @input fmt:month
+B34  "River"  @label
+C34  46  @input fmt:integer
+D34  1905  @input fmt:currency0
+E34  2200  @input fmt:currency0
+F34  1115  @input fmt:currency0
+A35  2026-12-01  @input fmt:month
+B35  "Harbour"  @label
+C35  78  @input fmt:integer
+D35  5050  @input fmt:currency0
+E35  4400  @input fmt:currency0
+F35  2425  @input fmt:currency0
+A36  2026-12-01  @input fmt:month
+B36  "Islands"  @label
+C36  53  @input fmt:integer
+D36  4870  @input fmt:currency0
+E36  4400  @input fmt:currency0
+F36  2940  @input fmt:currency0
+A37  2026-12-01  @input fmt:month
+B37  "River"  @label
+C37  34  @input fmt:integer
+D37  1395  @input fmt:currency0
+E37  1700  @input fmt:currency0
+F37  950  @input fmt:currency0

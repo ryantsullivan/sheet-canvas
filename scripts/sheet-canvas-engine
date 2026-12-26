@@ -1,0 +1,22 @@
+#!/bin/sh
+# Starts the engine for this system. Windows starts the .exe beside this file instead, and needs no shell.
+# Where there is no engine that can run, the start of a session says so once and the other hooks stay
+# quiet, so a broken install never blocks work.
+why=""
+engine="$(dirname "$0")/sheet-canvas-engine-linux"
+case "$(uname -s) $(uname -m)" in
+  "Linux x86_64" | "Linux amd64") ;;
+  MINGW* | MSYS* | CYGWIN*) engine="$(dirname "$0")/sheet-canvas-engine.exe" ;;
+  *) why="the engine cannot run on this machine, which needs to be 64-bit x86 with Linux or Windows" ;;
+esac
+if [ -z "$why" ]; then
+  [ -x "$engine" ] && exec "$engine" "$@"
+  why="the engine binary is missing"
+fi
+text="sheet-canvas cannot start: $why. Its tools and the canvas are not available until the plugin is reinstalled."
+if [ "$1" != "hook" ]; then
+  echo "$text" >&2
+  exit 1
+fi
+[ "$2" = "session-start" ] || exit 0
+printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$text" "$text"

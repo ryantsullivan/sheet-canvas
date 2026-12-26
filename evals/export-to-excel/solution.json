@@ -1,0 +1,21 @@
+[
+  [
+    "open_workbook",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "get_feedback",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "export",
+    {
+      "path": "plans/bakery.sheet",
+      "comments": false
+    }
+  ]
+]

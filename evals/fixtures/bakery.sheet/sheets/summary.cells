@@ -1,0 +1,9 @@
+# sheet: Summary
+# rows: r1..r3
+# cols: c1..c2
+A1   "Result"  @header
+B1   blank  @header
+A2   "Profit, all three years"  @label
+B2   =SUM(Plan!B8:D8)  @output fmt:currency0
+A3   "Margin in the final year"  @label
+B3   =Plan!D8/Plan!D3  @output fmt:percent1

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "status": "open",
+  "anchors": [
+    {
+      "sheet": "inputs",
+      "from": ["r5", "c2"],
+      "to": ["r5", "c2"],
+      "a1": "B5"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c-1",
+      "author": {
+        "kind": "person",
+        "name": "Rosa"
+      },
+      "body": "Our supplier charges 1.42 since November. Please update this.",
+      "createdAt": "2026-12-21T09:10:00Z",
+      "toClaude": true
+    }
+  ]
+}
