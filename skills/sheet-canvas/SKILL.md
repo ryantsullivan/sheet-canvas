@@ -23,6 +23,8 @@ The tools come from the plugin's `engine` server, so their full names are
 - `list_workbooks` finds the workbooks in the project. `open_workbook {path}` opens one and gives its
   overview. `new_workbook {path, name, sheets}` makes one. When the answer has a `canvas` link, give it
   to the person.
+- When you have `show_workbook`, the app can show a dashboard or a sheet in the conversation. Use it when the
+  person asks to see one, or once there is something worth seeing. Without it, give the `canvas` link.
 - When the person says "this" or "here", call `get_selection` first.
 - Read before you change. The overview says what is where; then `read_range` only what you need. An
   answer holds 500 cells; go on from its `next` only when you need the rest.
@@ -52,6 +54,35 @@ The tools come from the plugin's `engine` server, so their full names are
 rows stay in the file, so never copy them into cells. The person agrees to the column types before you
 build on them. The data skill has the steps.
 
+## Make many changes at once
+
+When the values come from a file or a list, or the same change goes to many places, do not write hundreds of
+cells out in calls. Write a short script that writes a file with one line of JSON for each call, such as
+`{"tool": "write_range", "args": {"blocks": [{"at": "Prices!A2", "values": [["P-1", 12.5]]}]}}`, and run it
+with `run_changes`. Put the file in `.sheet-canvas/`, which git leaves out.
+
+- Give `path`, `version`, `mode` and `reason` once, in the call, and never in a line.
+- Each line sees what the ones before it did. All of them land or none, as one step to undo or one suggestion.
+  A refusal names the line: fix the script and run it again.
+- Put a whole block of cells in one line, not a line for each cell, and give a row of formulas as one formula
+  for the range. The rules for a good model hold here as well.
+- Where changes wait as suggestions, inserted rows, sorting and sheets need a call of their own.
+- Look at the result afterwards, since you did not see each line land.
+
+## Change the shape of a sheet
+
+- `edit_rows` inserts, deletes and moves rows or columns, and `edit_sheet` renames, moves, copies, hides or
+  removes a sheet. Formulas, names and charts follow. Never write cells again further down to make room.
+- `sort_range` puts the rows of a table or a range in order. `set_table` makes a table of cells with headers,
+  so formulas can read `Trips[Cost]` and new rows join by themselves.
+- `set_validation` gives cells a list to choose from, or says what else they accept. Do it for inputs with
+  a few valid answers. `set_rule` colors cells by what they hold: use it for what a reader should notice,
+  not for decoration.
+- `merge_cells` is for titles only.
+- Each of these can land as a suggestion too. Rows, columns and sheets then stay where they are until the
+  person accepts, so go on with the addresses you see, and leave writes that need the new rows until then.
+  Give new rows their content with `values` in the same call.
+
 ## Change with care
 
 - Send the `version` from your last reading or change with every write. A refusal names what changed
@@ -80,6 +111,9 @@ to the watched outputs, and accepts or rejects it in the canvas. So:
 - Leave `mode` out. Use `direct` only when the person asks for it; a changed formula on a sheet with
   content stays a suggestion even then. Use `set_mode` and `resolve_suggestion` only when they ask in
   this session.
+- To take back something you did directly, call `undo_change` with the `version` that its answer gave, the
+  last change first. It takes back your open suggestion as well. Do it when the person asks, or when you see
+  that your own change was wrong.
 - To change your open suggestion, write to the same cells again. `read_range` and `look` with
   `suggested: true` show the workbook with your suggestions on it, and `list_suggestions` says what is
   open and what no longer fits.

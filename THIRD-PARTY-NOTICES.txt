@@ -1,7 +1,7 @@
 Third-party notices
 
 sheet-canvas includes the open-source software below, each part under its own licence. This file is
-written by scripts/notices.mjs.
+written by scripts/plugin.mjs.
 
 ------------------------------------------------------------------------------------------------
 

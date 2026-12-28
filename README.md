@@ -49,7 +49,18 @@ auto-update.
 Claude can start from an Excel, CSV, TSV or Parquet file in your project. When a value in a data file can be
 read in two ways, such as `03/04/2027`, it asks you.
 
-New workbooks start with Claude. To see every workbook in your project, choose Workbooks at the top left.
+To see every file in your project, choose All files at the top left. Workbooks are there beside the files of
+the other canvas plugins you have. You can make a new workbook from a title without asking Claude, and rename,
+copy or delete the ones you have; Undo brings a deleted one back. To give an open workbook another title, click
+the title beside it. An empty workbook offers first steps: ask Claude to build it, start with a small budget, or
+open an Excel file.
+
+Drop an Excel file anywhere on that page to open it as a workbook, or choose Open an Excel file there. The search
+also looks inside your files: a row of a workbook that has the words opens with its cells selected. **Ask Claude**
+on that page is for questions about no file in particular, and the answer comes back there.
+
+When the canvas stops, go on working: the page keeps what you do and saves it once the canvas is back. Leave the
+page open until then. Where Claude or a file changed the same cells meanwhile, theirs stay, and the page names yours.
 
 ## What it does
 
@@ -60,7 +71,10 @@ you there. Claude is told what changed since it last looked, and a write to a ce
 is refused until Claude has read it again.
 
 Claude edits a new sheet at once while it builds it. Once a sheet has content, Claude's changes there arrive as
-suggestions. Each shows the old and the new value, the reason, and what your watched results would come to.
+suggestions. The new values show in their cells, and each suggestion gives the old and the new value, the reason,
+and what your watched results would come to. That goes for inserted, deleted and moved rows and columns too, for sorted
+tables, and for sheets that Claude would rename or remove. When Claude fills a large sheet with a script, all of it lands
+as one change or one suggestion, or none of it does.
 Accept or reject one, all of them, or only the cells you selected. At the foot of the review panel you choose
 whether Claude suggests, always suggests or edits directly.
 
@@ -68,12 +82,13 @@ whether Claude suggests, always suggests or edits directly.
 
 Your own undo leaves Claude's changes alone. **Undo Claude's change** at the top takes back the last change that
 Claude made directly, then the one before it. What was changed since stays, and your own undo brings Claude's
-change back. It covers what Claude did while the page was open; for older changes, ask Claude or use git.
+change back. You can also ask Claude to take a change back. The button covers what Claude did while the page was
+open, and Claude what it did in this session. For older changes, use git.
 
 ### Ask Claude about anything
 
 Select cells and choose Ask Claude, or write @claude in a comment. Claude hears of it at once, also when Claude
-Code is waiting for you, and answers in the thread. An address in the answer takes you to its cells. Reply there
+Code is waiting for you, and answers in the thread. The page says when nobody is listening. An address in the answer takes you to its cells. Reply there
 to go on. Questions and comments stay with their cells when rows move.
 
 You can also point instead of describing: select cells, or click a dashboard tile, and say "this" in Claude
@@ -88,24 +103,45 @@ Code.
 - Excel's keys, the fill handle, and copy and paste. Formulas show the cells they read in color, and offer
   functions and names as you type.
 - Named cells and tables in formulas, 491 of Excel's 521 functions, frozen panes, merged cells, borders, grouped
-  rows and columns, and find and replace on one sheet or all of them. Replacing never makes a date or a time
-  into something else.
+  rows and columns, and find and replace in the selected cells, on one sheet or on all of them.
+  Replacing never makes a date or a time into something else.
+- Give cells a name: select them, type it in the box beside the formula bar and press Enter. **Names of cells** in
+  their menu lists all names, and changes or deletes one without breaking the formulas that use it.
+- **Copy formatting** in the toolbar gives the look of the selected cells to others. A double click keeps it on
+  for several places. The menu of the cells also pastes only the formatting, or rows as columns. Conditional formats
+  and validation come along when you copy or fill cells.
+- Print a sheet, or save it as a PDF, with Ctrl+P. Wide sheets get smaller to fit the page, frozen rows come back
+  on each page, and charts are not cut in two where they fit. **Print selected cells** in the command menu
+  (Ctrl+K) prints a part.
 - Cell styles that say what a cell is for. Inputs, formulas, links to other sheets, totals and checks look
   different from each other, so a reader can tell an assumption from a result.
 - A formula takes the number format of the cells it adds up, so a total of dollar amounts is in dollars. A plain
   number is rounded to fit its column, and a column makes room for longer amounts and dates as you type them,
   until you size it yourself.
-- Dates stay the way you type them. The number formats show what the selected cell would look like in each, and
+- A total takes in what you type right after its list, and a new row in a table gets the formulas of its columns.
+  The first formula you type in an empty column of a table fills all of it.
+  A row grows with text that wraps or breaks into lines, until you size it yourself.
+- Bold, italic, underline, colors, borders in any color, alignment both ways and a sum are a click away. Beside the ready ones you can type a
+  number format of Excel's, and choose any color by eye or by its code.
+- A cell can lead to a web page, a mail address or other cells. Type an address, or choose **Add a link** from the
+  menu of the cell. Ctrl+click or Alt+Enter opens it, and links come along to Excel and back.
+- A sheet can be duplicated with its charts, tables and dashboard. Rows and columns stay in sight when you freeze
+  them, from a right click or by name with Ctrl+K.
+- The box beside the formula bar goes to a cell, a name or another sheet, such as `Plan!B4`. With many sheets, a
+  list of them all stands beside the tabs.
+- Dates, times and amounts in dollars, euros or pounds stay the way you type them. Where your browser writes `3,5`
+  for three and a half, you can type that here too, and the cell shows it as 3.5. The number formats show what the selected cell would look like in each, and
   the color menus have your brand's colors first.
 - Tables with a name, headers and a total row. Formulas read their columns by name, and follow when a table
   changes. The button on a header sorts the rows and chooses which of them show. A table grows when you type
-  right under it or beside it.
-- Tables, conditional formats and data validation each have a panel beside the sheet.
+  right under it or beside it. Plain cells can be sorted and filtered too, and become a table for it.
+- Tables, conditional formats and data validation each have a panel beside the sheet. What you change there shows
+  in the cells at once.
 - A right click, or Shift+F10, on cells, row and column headers, sheet tabs, comments and suggestions opens a
   menu of what can be done there, from pasting values only to sorting a table. Charts and dashboards have menus
   of their own, and anywhere else on the page it has undo, find and asking Claude.
 - Charts that float over the cells and follow them. Select cells, press Insert and choose a chart by its picture.
-  Tables, rows, columns and sheets are added there too.
+  Its menu opens a panel to change the type, the title, the colors and the cells it draws, and to give a series its own scale on the right. You can copy and duplicate a chart. Tables, rows, columns and sheets are added there too.
 - A table behind the drawing for screen readers, with each cell's value and formula.
 
 ### Dashboards
@@ -148,7 +184,8 @@ nothing in your workbook changes until you say so.
 
 You can do this yourself under **What if** at the top of the page. **Scenarios** has them side by side, to
 change, add, copy and delete. **Goals and drivers** finds what an input has to be for a result to reach a goal,
-which you can keep as a scenario, and ranks the inputs by how far each moves the result. For a table of one or
+which you can keep as a scenario, and ranks the inputs by how far each moves the result. You choose which cells
+count as outputs. Until you do, it shows the last totals. For a table of one or
 two inputs over many values, ask Claude.
 
 ![The What if panel beside the inputs of the plan: the base and a wet summer side by side, with the operating profit in each](assets/readme/scenarios.png)
@@ -156,8 +193,9 @@ two inputs over many values, ask Claude.
 ### Check a model
 
 **Check** lists what is wrong in the workbook, marks those cells and goes to them when you click. It looks for
-errors and failed checks, loops, numbers typed inside formulas, cells that break the pattern of their row, and
-inputs that nobody uses or that have no source. It keeps up with your changes. A large workbook is checked again
+errors and failed checks, loops, numbers typed inside formulas, cells that break the pattern of their row, totals
+that leave out the number right after their range, and inputs that nobody uses or that have no source. Where a workbook has no marked inputs yet, one button marks them.
+It keeps up with your changes. A large workbook is checked again
 when you ask for it, as that takes a moment.
 
 Claude runs the same check when you ask it to audit. For a second opinion, ask for the `model-auditor` agent. It
@@ -186,6 +224,30 @@ chart that you can edit. The rest are pictures, so nothing reads differently the
 
 For anything else that reads files, ask Claude to publish a range. Its values go to `publish/` in the workbook,
 with where they come from. They are a copy, which changes only when you ask again.
+
+### Show it inside a conversation
+
+In an app that can show pages inside a conversation, Claude shows a dashboard or a sheet right there. It follows
+the workbook, and you can set a dashboard's filters. The full screen has the other sheets, and Open in canvas
+takes you to the canvas, where you type.
+
+At the time of writing, the chats of the Claude desktop app show such pages, and Claude Code does not. The
+desktop app does not read Claude Code's plugins, so there you add the engine by hand. Open **Settings >
+Developer > Edit Config**, add this with the paths of your plugin and of your project, and start the app again:
+
+```json
+{
+  "mcpServers": {
+    "sheet-canvas": {
+      "command": "C:\\path\\to\\sheet-canvas\\scripts\\sheet-canvas-engine.exe",
+      "env": { "SHEET_CANVAS_ROOT": "C:\\path\\to\\your\\project" }
+    }
+  }
+}
+```
+
+`claude plugin list --json` says where the plugin is, under `installPath`. That folder changes with an update, so
+change the path then too.
 
 ### Export
 
@@ -217,7 +279,8 @@ kits it finds. A kit changes how a workbook looks, never what it calculates.
 
 ### Light and dark
 
-The canvas, its sheets and its dashboards follow your system's light or dark setting.
+The canvas, its sheets and its dashboards follow your system's light or dark setting. In the dark theme, a text
+color that would be hard to read there shows lighter. The file keeps the one you chose.
 
 ![A dashboard in the dark theme](assets/readme/dark.png)
 
@@ -242,17 +305,21 @@ You can ask for any of these in your own words too.
 Most of Excel's keys work in the grid. These are the ones to know first; on a Mac keyboard, use Cmd for Ctrl and
 Option for Alt.
 
-| Keys               | Action                         |
-| ------------------ | ------------------------------ |
-| F2                 | Edit the cell                  |
-| Alt+=              | Add up the cells above         |
-| Ctrl+F, Ctrl+H     | Find, and replace              |
-| Ctrl+Alt+K         | Ask Claude about the selection |
-| Shift+F2           | Comment                        |
-| Ctrl+Z             | Undo your last change          |
-| Alt+Z              | Undo Claude's last change      |
-| Shift+F10          | Menu of what is selected       |
-| Ctrl+Alt+Page Down | Next sheet                     |
+| Keys               | Action                          |
+| ------------------ | ------------------------------- |
+| F2                 | Edit the cell                   |
+| Alt+=              | Add up the cells above          |
+| Ctrl+F, Ctrl+H     | Find, and replace               |
+| Ctrl+K             | Every command, by name          |
+| Alt+Enter          | Open the link of the cell       |
+| Ctrl+/             | Every key                       |
+| Alt+A              | Ask Claude about the selection  |
+| Alt+M              | Comment                         |
+| Ctrl+Z             | Undo your last change           |
+| Alt+Z              | Undo Claude's last change       |
+| Shift+F10          | Menu of what is selected        |
+| F6, Shift+F6       | Next part of the page, and back |
+| Ctrl+Alt+Page Down | Next sheet                      |
 
 ## Where a workbook is kept
 
@@ -295,13 +362,26 @@ holds calculated values, and edits on disk, such as a `git pull`, show in the op
 - **Some filters in an Excel file are left out of an import**, which says so: the first or last ten, colors,
   patterns such as `P*`, periods such as this month, months that are not next to each other, and filters on cells
   that are no table. The rows they hid stay hidden.
-- **Cells pasted from desktop Excel come as values**, because Excel gives a browser no formulas. Import the file to
-  keep them.
+- **Cells pasted from desktop Excel come as values**, because Excel gives a browser no formulas. Bold text and colors
+  come along. Import the file to keep everything.
+- **A duplicated sheet leaves its comments and suggestions behind.** They stay on the first one.
+- **A link to a file or a program does not open.** Links go to web pages, mail addresses and cells of the workbook.
+- **A very large workbook takes its time.** An Excel file with 100,000 rows needs about 15 seconds to open.
+- **A sheet prints up to 10,000 rows at once.** Select the rows after them to print more. When you export a sheet that has
+  several print areas, Excel prints them as one, with the cells between them.
+- **Copy formatting works on one sheet.** To take a look to another sheet, copy the cells and paste only the
+  formatting there.
+- **There are no tick boxes.** Data validation gives a cell a list to choose from, such as Done.
+- **Removing duplicates and splitting a column are left to Claude.** Ctrl+K has a command that asks for each.
 - **Pivots are not made in the canvas yet.** Ask Claude for one.
 - **There is no SQL over linked files.** A pivot covers totals by group; a join needs a prepared file.
 - **A dashboard with a filter on a pivot over a data file cannot be saved as a web page.** Show the linked rows on
   a sheet and use formulas over them for that.
+- **A workbook of a million cells has some waits.** Opening it takes about 15 seconds, and adding or deleting a row
+  close to 10. Typing and scrolling stay quick.
 - **Very large workbooks have no marks for values typed over a formula.** The Check panel finds them when you ask.
+- **Inside a conversation, a workbook is there to read.** You can set filters there, but not type, download or
+  print. Suggestions that wait for you show only in the canvas, and the app may use its own font.
 - **On Windows, close an exported file in Excel before you export again**, because Excel lets nobody replace a file
   that it has open. `Plan.sheet` and `plan.sheet` are the same workbook there, and names cannot hold characters
   such as `:` or `?`.

@@ -46,6 +46,7 @@
     "failed-check": "error",
     "formula-error": "error",
     "broken-pattern": "warning",
+    "short-total": "warning",
     "hard-coded-number": "warning",
     "empty-reference": "warning",
     "text-reference": "warning",
