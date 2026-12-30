@@ -21,7 +21,7 @@ It needs Claude Code and git on 64-bit x86 Linux or Windows, and a browser. Ther
 and the plugin fetches nothing from the network when it runs. To check the installation, type `/mcp` in Claude
 Code: `plugin:sheet-canvas:engine` should be connected.
 
-canvas-suite lists the other canvas plugins too. To update later, then restart Claude Code:
+canvas-suite lists other canvas plugins too. To update later, run these two, then restart Claude Code:
 
 ```sh
 claude plugin marketplace update canvas-suite
@@ -31,8 +31,8 @@ claude plugin update sheet-canvas@canvas-suite
 Or have it update by itself: type `/plugin`, open **Marketplaces**, choose canvas-suite and turn on
 auto-update.
 
-If you installed sheet-canvas before canvas-suite existed, remove that copy first, or two of them run side by
-side. Your workbooks stay as they are. Then install it as above:
+If you installed it before, with `sheet-canvas@sheet-canvas`, remove that copy first, or both are on. Your
+workbooks stay as they are. Then install it as above:
 
 ```sh
 claude plugin marketplace remove sheet-canvas
