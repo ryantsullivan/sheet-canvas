@@ -11,9 +11,9 @@ permissions:
   contents: read
 jobs:
   site:
-    uses: ryantsullivan/canvas-design-system/.github/workflows/site.yml@cf61d6e2b8941278bfbae260446301f7e71a8374
+    uses: ryantsullivan/canvas-design-system/.github/workflows/site.yml@ece2b85ac6dba51de67c4dc69451ecf3b481b854
     with:
-      builder: cf61d6e2b8941278bfbae260446301f7e71a8374
+      builder: ece2b85ac6dba51de67c4dc69451ecf3b481b854
   publish:
     name: Publish the site
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
