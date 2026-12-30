@@ -1,8 +1,8 @@
 name: Release
 
 # Builds and checks the plugin (package.yml). Nothing is published unless someone runs this by hand on main
-# with "publish" ticked: then the tree becomes the next commit of the `release` branch, which the marketplace
-# entry in .claude-plugin/marketplace.json points at.
+# with "publish" ticked: then the tree becomes the next commit of the `release` branch, which the catalog in
+# canvas-suite points at. So does .claude-plugin/marketplace.json here, for copies installed before canvas-suite.
 on:
   workflow_dispatch:
     inputs:

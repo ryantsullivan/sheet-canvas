@@ -13,24 +13,33 @@ data file, and who wants help with the model without losing sight of how it work
 ## Install
 
 ```sh
-claude plugin marketplace add ryantsullivan/sheet-canvas
-claude plugin install sheet-canvas@sheet-canvas
+claude plugin marketplace add ryantsullivan/canvas-suite
+claude plugin install sheet-canvas@canvas-suite
 ```
 
 It needs Claude Code and git on 64-bit x86 Linux or Windows, and a browser. There is nothing else to install,
 and the plugin fetches nothing from the network when it runs. To check the installation, type `/mcp` in Claude
 Code: `plugin:sheet-canvas:engine` should be connected.
 
-Where GitHub cannot be reached, copy the plugin's folder over and give its path to
-`claude plugin marketplace add` instead. To update later, then restart Claude Code:
+canvas-suite lists the other canvas plugins too. To update later, then restart Claude Code:
 
 ```sh
-claude plugin marketplace update sheet-canvas
-claude plugin update sheet-canvas@sheet-canvas
+claude plugin marketplace update canvas-suite
+claude plugin update sheet-canvas@canvas-suite
 ```
 
-Or have it update by itself: type `/plugin`, open **Marketplaces**, choose sheet-canvas and turn on
+Or have it update by itself: type `/plugin`, open **Marketplaces**, choose canvas-suite and turn on
 auto-update.
+
+If you installed sheet-canvas before canvas-suite existed, remove that copy first, or two of them run side by
+side. Your workbooks stay as they are. Then install it as above:
+
+```sh
+claude plugin marketplace remove sheet-canvas
+```
+
+Where GitHub cannot be reached, copy the plugin's folder over, give its path to
+`claude plugin marketplace add`, and install `sheet-canvas@sheet-canvas`.
 
 ## Your first workbook
 
