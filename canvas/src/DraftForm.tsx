@@ -165,7 +165,7 @@ export function DraftForm({
               <p>
                 {keep
                   ? 'The copies go in the folder “sources”, for Git to keep.'
-                  : `${THE_AI_FIRST} gets copies that Git leaves out. They are removed after about 30 days.`}
+                  : `${THE_AI_FIRST} gets copies that Git leaves out. They are removed after about 30 days, unless something may still need them.`}
               </p>
             </div>
           </>

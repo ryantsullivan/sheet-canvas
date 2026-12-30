@@ -57,13 +57,24 @@ kept, and what it exports as.>
 ## Install
 
 ```sh
-claude plugin marketplace add <owner>/<name>-canvas
-claude plugin install <name>-canvas@<name>-canvas
+claude plugin marketplace add ryantsullivan/canvas-suite
+claude plugin install <name>-canvas@canvas-suite
 ```
 
 <What it needs, and that it fetches nothing from the network when it runs.>
 
-<How to install without GitHub, and the two commands that update it.>
+To update later, run these two, then restart Claude Code:
+
+```sh
+claude plugin marketplace update canvas-suite
+claude plugin update <name>-canvas@canvas-suite
+```
+
+<How to install without GitHub: copy the plugin's folder to `.claude/skills/<name>-canvas` in the home folder.>
+
+<Only for a plugin that people could install before canvas-suite: "If you installed it before", remove the old copy
+first, or both are on. For one with a marketplace of its own that is `claude plugin marketplace remove
+<name>-canvas`, which also uninstalls it. For one in the skills folder, delete its folder there.>
 
 ## Your first <thing>
 

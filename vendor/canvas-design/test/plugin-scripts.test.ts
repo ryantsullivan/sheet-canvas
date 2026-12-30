@@ -18,7 +18,7 @@ import { sync } from '../plugin/design-sync.mjs';
 import { Engine, settingsOf } from '../plugin/engine-client.mjs';
 import { checkNames, findLines, readNames } from '../plugin/names.mjs';
 import { isNewer, publish } from '../plugin/publish.mjs';
-import { assemble, check } from '../plugin/tree.mjs';
+import { assemble, catalogOf, check } from '../plugin/tree.mjs';
 
 let work = '';
 beforeEach(() => {
@@ -84,6 +84,35 @@ test('puts a plugin together, and again over itself', () => {
     readFileSync(join(import.meta.dirname, '../plugin/engine.sh'), 'utf8'),
   );
   expect(existsSync(join(out, 'evals/results'))).toBe(false);
+});
+
+test('needs no marketplace of its own', () => {
+  const canvas = fleet();
+  const out = join(work, 'plugin');
+  const url = 'file:///published';
+  const source = { source: 'url', url, ref: 'release' };
+  write(
+    'repo/.claude-plugin/marketplace.json',
+    JSON.stringify({ name: 'fleet-canvas', plugins: [{ name: 'fleet-canvas', source: './' }] }),
+  );
+  assemble(canvas, out);
+  expect(catalogOf(canvas.name, out, url)).toEqual({
+    catalog: { name: 'fleet-canvas', plugins: [{ name: 'fleet-canvas', source }] },
+    own: true,
+  });
+
+  rmSync(join(canvas.repo, '.claude-plugin/marketplace.json'));
+  expect(assemble(canvas, out, { ...built(), requireBuilt: true, forWindows: true })).toEqual([]);
+  expect(existsSync(join(out, '.claude-plugin/marketplace.json'))).toBe(false);
+  const { catalog, own } = catalogOf(canvas.name, out, url);
+  expect(own).toBe(false);
+  expect(catalog).toMatchObject({
+    name: 'canvas-suite',
+    plugins: [{ name: 'fleet-canvas', source }],
+  });
+
+  write('plugin/.claude-plugin/marketplace.json', '{');
+  expect(() => catalogOf(canvas.name, out, url)).toThrow('not valid JSON');
 });
 
 test('says what a plugin lacks', () => {

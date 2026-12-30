@@ -246,6 +246,105 @@ header nav a[aria-current] {
   font-size: 0.9375rem;
 }
 
+/* The site of the whole suite: the icons side by side, then a band for each canvas in its own color. */
+.suite .hero::before {
+  inset: 0;
+}
+.suite .hero .in {
+  padding-bottom: 0;
+}
+.suite .hero h1 {
+  max-width: 16ch;
+}
+.tiles {
+  display: flex;
+  gap: clamp(0.5rem, 2vw, 1.75rem);
+  padding-bottom: clamp(1.75rem, 4vw, 3.5rem);
+}
+.tiles a {
+  flex: 1;
+  max-width: 15rem;
+}
+.tiles img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.canvas {
+  background: var(--ground);
+  color: var(--on-ground);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.canvas > .in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.canvas p {
+  margin-top: 0.75rem;
+  max-width: 40ch;
+}
+.canvas .go {
+  margin-block: 0.75rem 0;
+}
+.canvas .go a {
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+.canvas .go a:hover {
+  text-decoration-thickness: 2px;
+}
+.canvas :focus-visible {
+  outline-color: currentColor;
+}
+/* The canvases to come, on the ground of the top of the page. */
+.soon {
+  background: var(--ground);
+  color: var(--on-ground);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.soon .in > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem clamp(1.5rem, 5vw, 4.5rem);
+  margin-top: 1.75rem;
+}
+.soon .in > div > div {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.soon img {
+  flex: none;
+  width: clamp(4rem, 8vw, 6rem);
+  height: auto;
+}
+.soon p {
+  margin-top: 0.4rem;
+  max-width: 40ch;
+}
+.together {
+  margin-block: clamp(3rem, 7vw, 6rem);
+}
+.together > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem clamp(1.5rem, 5vw, 4.5rem);
+  margin-top: 1.75rem;
+}
+.together p {
+  margin-top: 0.4rem;
+  max-width: 48ch;
+}
+.suite .read {
+  margin-inline: 0;
+  padding-block: 0 clamp(3rem, 7vw, 5rem);
+}
+.suite .read > h2:first-child {
+  margin-top: 0;
+}
+
 /* A picture, cut to the part that matters. A click shows all of it. */
 .shot {
   --a: var(--x);
@@ -597,6 +696,12 @@ dialog img {
   }
   .high:nth-of-type(even) .shot {
     order: 0;
+  }
+  .canvas > .in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .suite .hero .go {
+    margin-bottom: 2rem;
   }
   /* The shapes look out from behind the picture, clear of the words. */
   .stage {

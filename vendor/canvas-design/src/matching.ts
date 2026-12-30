@@ -55,3 +55,9 @@ export function matching(title: string, typed: string, keywords: string[] = []):
   const total = fits.reduce((sum, n) => sum + n, 0);
   return (total / all.length) * 0.8 + first + 0.1 / name.length;
 }
+
+/** Whether the name itself has every word typed, small ones too: "save as" is not in "Show saved directions". */
+export function inName(title: string, typed: string): boolean {
+  const name = forms(title);
+  return wordsIn(typed).every((word) => name.some((n) => n.startsWith(word)));
+}

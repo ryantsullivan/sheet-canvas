@@ -44,7 +44,7 @@ import * as windowsTests from './windows-tests.mjs';
 /**
  * @typedef {object} Canvas
  * @property {string} repo the canvas's folder
- * @property {string} name of the plugin and its marketplace, such as `deck-canvas`. The programs are
+ * @property {string} name of the plugin, such as `deck-canvas`. The programs are
  *   `<name>-engine`
  * @property {string[]} [ships] files and folders beyond those that every plugin has
  * @property {string[]} [needs] files that ship and must not be missing, such as `LICENSE`, beyond those that every

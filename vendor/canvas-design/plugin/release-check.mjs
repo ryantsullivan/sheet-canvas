@@ -6,8 +6,9 @@
  *
  * With the Claude Code CLI and an empty home folder it installs the plugin from the `release` branch of a
  * throwaway repository, starts a session, uses the installed engine as the canvas's `check` says, publishes a
- * newer version there, updates to it, and installs from a copy of the folder. It publishes nothing for real
- * and needs no account, model or network. It runs on Linux and on Windows.
+ * newer version there, updates to it, and installs from a copy of the folder. The marketplace is the plugin's own
+ * when it ships one, and otherwise one like canvas-suite. It publishes nothing for real and needs no account, model
+ * or network. It runs on Linux and on Windows.
  */
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import {
@@ -24,7 +25,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Engine } from './engine-client.mjs';
-import { CATALOG, MANIFEST, change, check, enginesOf, json } from './tree.mjs';
+import { CATALOG, MANIFEST, catalogOf, change, check, enginesOf, json } from './tree.mjs';
 
 /** @import { Canvas } from './canvas.mjs' */
 
@@ -45,13 +46,14 @@ export function expect(ok, what, why = '') {
  */
 export async function checkRelease(canvas, plugin) {
   const { name } = canvas;
-  const id = `${name}@${name}`;
   const engines = enginesOf(name);
   // With a space, as in the home folders of many people.
   const lab = mkdtempSync(join(tmpdir(), 'canvas release '));
   const [home, project, published, market] = /** @type {[string, string, string, string]} */ (
     ['home', 'project', 'published', 'market'].map((folder) => join(lab, folder))
   );
+  const { catalog, own } = catalogOf(name, plugin, pathToFileURL(published).href);
+  const id = `${name}@${catalog.name}`;
   const env = cleanEnv(home);
   /** @param {string[]} args */
   const git = (...args) =>
@@ -75,10 +77,10 @@ export async function checkRelease(canvas, plugin) {
     return done.stdout;
   };
   /** The installed copy, and its version. */
-  const installed = () => {
+  const installed = (from = id) => {
     /** @type {{ id: string, installPath: string }[]} */
     const plugins = JSON.parse(claude('list', '--json'));
-    const root = plugins.find((one) => one.id === id)?.installPath ?? '';
+    const root = plugins.find((one) => one.id === from)?.installPath ?? '';
     return { root, version: root && json(join(root, MANIFEST)).version };
   };
 
@@ -86,13 +88,9 @@ export async function checkRelease(canvas, plugin) {
     for (const folder of [home, project, market]) mkdirSync(folder);
     const { version } = json(join(plugin, MANIFEST));
 
-    // The catalog on main, with the throwaway repository in place of the one on GitHub.
     cpSync(plugin, published, { recursive: true });
     git('init', '-q', '-b', 'release');
     publish();
-    const catalog = json(join(plugin, CATALOG));
-    const url = pathToFileURL(published).href;
-    catalog.plugins[0].source = { source: 'url', url, ref: 'release' };
     mkdirSync(join(market, '.claude-plugin'));
     writeFileSync(join(market, CATALOG), JSON.stringify(catalog));
 
@@ -133,15 +131,20 @@ export async function checkRelease(canvas, plugin) {
       manifest.version = next;
     });
     publish();
-    claude('marketplace', 'update', name);
+    claude('marketplace', 'update', catalog.name);
     claude('update', id);
     expect(installed().version === next, `it updates to ${next}`);
 
     claude('uninstall', id);
-    claude('marketplace', 'remove', name);
-    claude('marketplace', 'add', plugin);
-    claude('install', id);
-    expect(installed().version === version, 'a copy of the folder installs as well');
+    claude('marketplace', 'remove', catalog.name);
+    if (own) {
+      claude('marketplace', 'add', plugin);
+      claude('install', id);
+    } else {
+      cpSync(plugin, join(home, '.claude/skills', name), { recursive: true });
+    }
+    const copy = installed(own ? id : `${name}@skills-dir`);
+    expect(copy.version === version, 'a copy of the folder installs as well');
   } finally {
     // Windows keeps a program that has just ended for a moment.
     rmSync(lab, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });

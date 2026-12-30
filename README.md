@@ -66,7 +66,8 @@ open an Excel file. You can also just type.
 
 **Ask AI to build it** asks what you need, and takes files to work from: drop them there or choose them, up to 20
 of 50 MB each. The AI drafts the whole workbook, and the page says how that stands. Git leaves the copies of your files
-out, and they are removed after about 30 days, unless you choose to keep them in the project.
+out, and they are removed after about 30 days, unless something may still need them, such as a request without an
+answer or a comment that names them. You can also choose to keep them in the project.
 
 Drop an Excel file anywhere on that page to open it as a workbook, or choose Open an Excel file there. The search
 also looks inside your files: a row of a workbook that has the words opens with its cells selected. **Ask AI**

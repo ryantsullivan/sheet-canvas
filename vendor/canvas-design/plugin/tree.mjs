@@ -44,6 +44,8 @@ const MOST_BYTES = 100 * 1024 * 1024;
 
 export const MANIFEST = '.claude-plugin/plugin.json';
 export const CATALOG = '.claude-plugin/marketplace.json';
+/** The marketplace that lists every canvas: https://github.com/ryantsullivan/canvas-suite. */
+const SUITE = 'canvas-suite';
 /** Where the built page goes. */
 export const WEB = 'web';
 
@@ -108,8 +110,8 @@ export function assemble(canvas, out, built = {}) {
       manifest.version = `${major}.${minor}.${built.build}`;
     });
   }
-  // The catalog in the repository leads to the release branch. The one here leads to this folder, so a copy
-  // of it, or a zip, installs without a network.
+  // A plugin that is a marketplace of its own: the catalog in the repository leads to the release branch. The one
+  // here leads to this folder, so a copy of it, or a zip, installs without a network.
   change(join(out, CATALOG), (catalog) => {
     catalog.plugins[0].source = './';
   });
@@ -135,6 +137,21 @@ function mayEmpty({ repo, name }, out) {
   if (existsSync(join(out, '.git')) || json(join(out, MANIFEST))?.name !== name) {
     throw new Error(`Refusing to empty ${out}: it is not a plugin tree this script made.`);
   }
+}
+
+/**
+ * The marketplace that a plugin is installed from: its own when it ships one, and otherwise a stand-in for the one
+ * that lists all canvases, with only this plugin.
+ * @param {string} name
+ * @param {string} root the assembled plugin
+ * @param {string} url of the repository with the `release` branch
+ */
+export function catalogOf(name, root, url) {
+  const own = json(join(root, CATALOG));
+  if (!own && existsSync(join(root, CATALOG))) throw new Error(`${CATALOG}: not valid JSON`);
+  const catalog = own ?? { name: SUITE, owner: { name: SUITE }, plugins: [{ name }] };
+  catalog.plugins[0].source = { source: 'url', url, ref: 'release' };
+  return { catalog, own: Boolean(own) };
 }
 
 /** Without what is between the marks for developers, who read it beside the source. @param {string} readme */

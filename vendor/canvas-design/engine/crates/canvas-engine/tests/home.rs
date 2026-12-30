@@ -548,6 +548,7 @@ async fn words_are_found_inside_the_files_of_every_canvas_at_their_place() {
     project.write("a.note", "Plan\nThe unit costs of a claim\nnothing");
     project.write("team/b & c.memo", "Costs of the unit\nunit costs again\nmore unit costs");
     project.write("none.memo", "Something else");
+    project.write("named.note", "Go to line 2 first\nThis is line 2");
     project.write("decks/q1.deck/deck.json", "{\"unit\":\"costs\"}");
     let found = project.find("unit%20cost").await;
     assert_eq!((&found["unfinished"], &found["more"]), (&json!(false), &json!(0)), "{found}");
@@ -568,6 +569,9 @@ async fn words_are_found_inside_the_files_of_every_canvas_at_their_place() {
     assert_eq!(found["without"], json!(["deck"]));
 
     assert_eq!(paths(&project.find("unit%20cost&kind=note").await), ["a.note"]);
+    // What is called that comes before what only mentions it.
+    let named = project.find("line%202&kind=note").await;
+    assert_eq!(file(&named, "named.note")["places"][0]["words"], "line 2");
     // A word of the title counts in every place.
     let titled = project.find("plan%20claim").await;
     assert_eq!(titled["files"][0]["places"][0]["words"], "line 2");

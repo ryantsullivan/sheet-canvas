@@ -336,10 +336,21 @@ fn file(root: &Path) -> PathBuf {
     crate::hub::hub_dir(root).join(FILE)
 }
 
-/// What Claude is to work from in requests that it has not heard of yet.
-pub(crate) fn files_that_wait(root: &Path) -> Vec<String> {
-    let kept = Kept::read(&file(root)).unwrap_or_default();
-    kept.asks.into_iter().filter(|ask| ask.given.is_none()).flat_map(|ask| ask.files).collect()
+/// What Claude is to work from in requests that are not answered: it can be at one now, and one that it
+/// stopped at, or whose session has ended, can be asked again. Nothing where that cannot be read.
+pub(crate) fn files_that_wait(root: &Path) -> Option<Vec<String>> {
+    let path = file(root);
+    let kept = match Kept::read(&path) {
+        None if path.exists() => return None,
+        kept => kept.unwrap_or_default(),
+    };
+    let open = kept.asks.into_iter().filter(|ask| ask.answer.is_none());
+    Some(open.flat_map(|ask| ask.files).collect())
+}
+
+/// Whether the requests are kept in this file.
+pub(crate) fn is_kept_in(root: &Path, path: &Path) -> bool {
+    path == file(root)
 }
 
 /// Change what is kept, and write that down. Nobody else changes it meanwhile.
@@ -692,6 +703,23 @@ pub(crate) mod tests {
     pub(crate) fn wait_with(root: &Path, path: &str) {
         let ask = Ask { id: "a".into(), files: vec![path.into()], ..Ask::default() };
         change(root, |kept| kept.asks.push(ask)).unwrap();
+    }
+
+    #[test]
+    fn files_wait_until_their_request_is_answered() {
+        let project = Project::new("files-wait");
+        wait_with(&project.0, "a.txt");
+        let waits = || files_that_wait(&project.0);
+        assert_eq!(waits(), Some(vec!["a.txt".into()]));
+        // Claude is at it, and then it stopped, which the person can ask again.
+        change(&project.0, |kept| kept.asks[0].given = Some(now())).unwrap();
+        assert_eq!(waits(), Some(vec!["a.txt".into()]));
+        change(&project.0, |kept| kept.asks[0].stopped = true).unwrap();
+        assert_eq!(waits(), Some(vec!["a.txt".into()]));
+        change(&project.0, |kept| kept.asks[0].answer = Some("Done".into())).unwrap();
+        assert_eq!(waits(), Some(vec![]));
+        std::fs::write(file(&project.0), "{").unwrap();
+        assert_eq!(waits(), None);
     }
 
     struct Project(PathBuf, Process);

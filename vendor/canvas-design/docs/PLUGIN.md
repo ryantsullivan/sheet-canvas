@@ -52,6 +52,28 @@ no packages. The type `Canvas` in `plugin/canvas.mjs` says what the file can hol
 
 A canvas that moves over deletes its own copies, and keeps the tests of what is particular to it.
 
+## One marketplace for every canvas
+
+People install every canvas from one marketplace, [canvas-suite](https://github.com/ryantsullivan/canvas-suite). It holds
+a list that leads to the `release` branch of each plugin's repository. A new release needs no change there: people get
+it when the `version` in `plugin.json` goes up, which `assemble --build` sees to.
+
+A plugin joins with its first release:
+
+1. Its repository is public, and `publish` has made the `release` branch.
+2. A pull request in canvas-suite adds an entry to `.claude-plugin/marketplace.json` and the plugin to the README. The
+   entry has `"source": "url"` with the `https` address of the repository and `"ref": "release"`. With
+   `"source": "github"`, an update from inside a session needs an SSH key. The entry has no `version`.
+3. The checks there install every listed plugin on Linux and Windows. Merge when both pass.
+4. The install steps in the plugin's README are those of [README-TEMPLATE.md](README-TEMPLATE.md).
+
+**A new plugin has no `.claude-plugin/marketplace.json` of its own.** `assemble` and `check` work without one, and
+`check` then installs it from a list like that of canvas-suite.
+
+**A plugin that already has one keeps it.** Installed copies get their updates through it, so without it they stay
+at the version they have. `assemble` and `check` treat it as before. A person who moves to canvas-suite removes the
+old marketplace first, which uninstalls the old copy too. With both installed, both are on.
+
 ## An engine in a test
 
 `Engine` in `plugin/engine-client.mjs` starts an engine on a project folder, as Claude Code does. Engines share a hub
@@ -84,8 +106,9 @@ from there. `site/site.json` in the plugin's repository adds a short line for ea
 and the part of each picture to show, wide and on a phone. A feature that is in only one of the two stops the build.
 With `--one-page` all pages are in one file, for showing a draft in private.
 
-`.github/workflows/site.yml` here builds the site and puts it on the plugin's GitHub Pages. A plugin's repository
-calls it from `.github/workflows/site.yml` of its own:
+`.github/workflows/site.yml` here builds the site for the plugin's GitHub Pages. A plugin's repository calls it from
+`.github/workflows/site.yml` of its own, and publishes what it built. Only that last job may write, and a pull request
+never runs it:
 
 ```yaml
 name: Documentation site
@@ -98,18 +121,38 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 jobs:
   site:
     uses: ryantsullivan/canvas-design-system/.github/workflows/site.yml@<full commit>
     with:
       builder: <the same full commit>
+  publish:
+    name: Publish the site
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
 ```
 
 The owner turns it on once per repository: Settings, Pages, and "GitHub Actions" as the source. The site is then at
-`https://<owner>.github.io/<plugin>/`. A pull request only builds it. The commit is
-written out, so nothing that changes here changes a site before its repository takes the new commit.
+`https://<owner>.github.io/<plugin>/`. The commit is written out, so nothing that changes here changes a site before
+its repository takes the new commit.
+
+`node plugin/suite.mjs <canvas-suite repository> <folder with the canvases> --out <folder>` builds the page of the whole
+suite, for the repository of the marketplace. Each canvas shows the title and the main picture from its own
+`site/site.json`, and one without that file is left out. One that `marketplace.json` does not list shows "Not released
+yet". The install steps and the help come from the README of the marketplace.
 
 ## The engine
 

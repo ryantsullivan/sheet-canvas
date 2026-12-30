@@ -42,10 +42,13 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-width: 0;
   font-weight: 600;
   color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 .dc-suggestion-dot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: var(--radius-full);
@@ -63,6 +66,7 @@
 .dc-suggestion-reason {
   margin: var(--space-1) 0 0;
   color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 .dc-suggestion-change {
   margin: var(--space-1) 0 0;
@@ -111,6 +115,7 @@
 }
 .dc-suggestion-actions {
   display: flex;
+  flex: none;
   gap: 2px;
 }
 .dc-suggestion-accept:hover {
