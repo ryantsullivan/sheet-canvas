@@ -449,6 +449,14 @@ fn turn_over(state: &Path, claude: u32) {
     let _ = keep(&state.join("past").join(claude.to_string()), &past);
 }
 
+/// Makes the folder in which a hook writes down that a turn ended. Without one the hook takes it that no canvas
+/// ran here, and a first turn can end before this engine writes its own file.
+pub fn expect_turns(root: &Path) {
+    if let Some(state) = state_of(root) {
+        let _ = make(&state);
+    }
+}
+
 /// How long ago a turn of this engine's Claude last ended, or the person last wrote to it.
 pub fn since_turn(root: &Path) -> Option<Duration> {
     age(&state_of(root)?.join("past").join(parent().to_string()))

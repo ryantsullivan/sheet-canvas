@@ -158,6 +158,22 @@ test('once the turn of a draft is over, changes wait for the person again', asyn
   expect(later.suggestion).toBeTruthy();
 });
 
+test('a turn that ends right after it made the workbook counts as well', async ({ page }) => {
+  const engine = await Engine.join(mkdtempSync(join(tmpdir(), 'sheet-drafts-')));
+  try {
+    const { canvas } = await engine.tool<{ canvas: string }>('new_workbook', { path: BOOK, name: 'Vans' }); // prettier-ignore
+    await write(engine, 'Sheet1!A1', 'Item');
+    void hook(engine, 'listen');
+    await page.goto(canvas);
+    await type(page, 'E1', 'My note');
+    await page.waitForTimeout(1500);
+    const later = await write(engine, 'Sheet1!A3', 'Tools');
+    expect(later.suggestion).toBeTruthy();
+  } finally {
+    await engine.stop();
+  }
+});
+
 test('a workbook that was begun from files keeps what is typed before AI begins', async ({
   page,
   engine,

@@ -752,7 +752,9 @@ impl SheetModule {
         }
         let (doc, search) = (live.clone(), self.kits.clone());
         let (sources, key) = (self.sources.clone(), path.to_string());
+        let root = self.root.clone();
         let session = blocking(move || {
+            listen::expect_turns(&root);
             let session = sources.session(&key);
             let mut open = session.lock().unwrap();
             // Today is what it is for the person at the page, who may be far from this computer.
