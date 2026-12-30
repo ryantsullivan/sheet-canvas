@@ -9,10 +9,25 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 jobs:
   site:
-    uses: ryantsullivan/canvas-design-system/.github/workflows/site.yml@9d2bf7cef148e5014fe4f5ab55dac89c9b0f4c75
+    uses: ryantsullivan/canvas-design-system/.github/workflows/site.yml@cf61d6e2b8941278bfbae260446301f7e71a8374
     with:
-      builder: 9d2bf7cef148e5014fe4f5ab55dac89c9b0f4c75
+      builder: cf61d6e2b8941278bfbae260446301f7e71a8374
+  publish:
+    name: Publish the site
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
