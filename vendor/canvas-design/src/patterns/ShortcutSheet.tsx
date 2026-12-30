@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Dialog } from 'radix-ui';
 import type { Command } from '../commands';
 import { IconButton, Kbd } from '../components/Button';
-import { cameFromBeforePress, giveBack } from '../components/focus';
+import { cameFromBeforePress, giveBack, leaveGoneOn } from '../components/focus';
 import { X } from '../icons';
 
 /** Every key of the page on one sheet, from the same list that runs them. */
@@ -54,6 +54,7 @@ export function ShortcutSheet({
             sheet.current?.focus();
           }}
           onCloseAutoFocus={(e) => {
+            if (leaveGoneOn(e)) return;
             e.preventDefault();
             giveBack(from.current);
           }}

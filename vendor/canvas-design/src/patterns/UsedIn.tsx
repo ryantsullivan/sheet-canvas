@@ -1,7 +1,7 @@
 import { useRef, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { Dialog } from 'radix-ui';
 import { Button, IconButton } from '../components/Button';
-import { cameFromBeforePress, giveBack } from '../components/focus';
+import { cameFromBeforePress, giveBack, leaveGoneOn } from '../components/focus';
 import { X } from '../icons';
 import { called, keyOf, type FileKind, type HomeFile } from './homeFiles';
 import { saysLoss, saysUnknown, saysUnread, saysUse, type Usage } from './links';
@@ -42,6 +42,7 @@ export function FileDialog({
             (first?.current ?? content.current)?.focus();
           }}
           onCloseAutoFocus={(e) => {
+            if (leaveGoneOn(e)) return;
             e.preventDefault();
             giveBack(from.current ?? null);
           }}

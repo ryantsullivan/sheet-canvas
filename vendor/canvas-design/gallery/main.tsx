@@ -549,7 +549,7 @@ function Gallery() {
             </ThreadCard>
             <ThreadCard status="resolved" collapsed aria-label="Resolved comment">
               <ResolvedSummary onExpand={noop} onReopen={noop}>
-                Resolved · {whoTalked(['Ada', 'AI', 'Ada'])}
+                Resolved, with {whoTalked(['Ada', 'AI', 'Ada'])}
               </ResolvedSummary>
             </ThreadCard>
             <ThreadCard detached aria-label="Detached comment">

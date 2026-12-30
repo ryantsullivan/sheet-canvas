@@ -3,7 +3,7 @@ import { Command as Cmdk } from 'cmdk';
 import { Dialog } from 'radix-ui';
 import { offer, type Command } from '../commands';
 import { Kbd } from '../components/Button';
-import { cameFromBeforePress, giveBack } from '../components/focus';
+import { cameFromBeforePress, giveBack, leaveGoneOn } from '../components/focus';
 import { Check, Search } from '../icons';
 import { matching } from '../matching';
 import { fitOf, isHere, Marked, openedLast, useInside, type FileFinder } from './finder';
@@ -194,7 +194,7 @@ export function CommandMenu({
           aria-describedby={undefined}
           onCloseAutoFocus={(e) => {
             e.preventDefault();
-            giveBack(from.current);
+            if (!leaveGoneOn(e)) giveBack(from.current);
             run();
           }}
         >

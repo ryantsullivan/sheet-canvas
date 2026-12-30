@@ -12,8 +12,9 @@ The person's work is the loudest thing on the screen. Chrome is quiet: muted tex
 no colour without a meaning. The top bar, status bar and left rail lose their colour while the person
 writes long text (`.dc-shell[data-typing]`) and get it back when the pointer moves. A part of them that shows the AI's name or mark keeps its color. Their words stay as easy to
 read, since they still work. They stay as they are while the person fills in a cell, a label or another short
-field, since a change for a few letters is only flicker. Nothing blinks, bounces or
-counts up. Notices float, say what happened and leave on their own when they are good news.
+field, since a change for a few letters is only flicker. Nothing blinks, pulses, bounces or
+counts up, and nothing is there only to decorate. When a view feels busy, take something out before
+changing how it looks. Notices float, say what happened and leave on their own when they are good news.
 
 ## 2. Plain copy
 
@@ -29,7 +30,8 @@ The AI has one colour of its own (`--color-claude`, with `--color-claude-soft` a
 and only the AI uses it. Everything the AI does is marked: its caret and name label, the soft wash on
 the passage it is working on, its comments (an avatar in it and a tinted body), its suggestions (a coloured
 dot and name), its line in the status bar, the "Ask AI" action. Its marks are small: a dot, a
-label, an edge, a 14% wash. The AI never takes focus, never scrolls the page, never opens a dialog,
+label, a 14% wash, always with the word "AI", and they hold still. The sparkle stands
+beside "Ask AI" and nowhere else. The AI never takes focus, never scrolls the page, never opens a dialog,
 never moves the person's caret, and its activity is announced politely (at most once every few
 seconds) rather than assertively.
 
@@ -63,8 +65,7 @@ Motion only explains a change (a menu growing from its trigger, a card sliding l
 and uses the motion tokens: `--duration-fast` (120ms) for hover and press, `--duration-base` (180ms)
 for things appearing, `--duration-slow` (320ms) for the chrome fading; `--easing-standard` in,
 `--easing-exit` out. Under `prefers-reduced-motion: reduce` the duration tokens drop to nothing,
-`base.css` stops every animation and transition, and the breathing marks (the AI's status dot, the
-working wash) hold still. Scrolling is instant.
+and `base.css` stops every animation and transition. Scrolling is instant.
 
 ## 8. Density and type
 
@@ -96,7 +97,7 @@ floating button. Decks and sheets keep the same rails and chrome; their canvas s
 | `ClaudeWorking` / `.dc-claude-working`          | The passage the AI is reading or editing      | Only while the AI works; it follows the text as anyone edits.                                                                                                                                                                                                                           |
 | `SuggestionCard`, `ChangePreview`               | One proposed change                           | Level with its text in the right rail. Accept and Reject on the card; Enter and Backspace on the focused card; focus moves to the next card after settling. `place`, `changes` and `blocked` are for a card that stands apart from its content, has several changes, or is out of date. |
 | `ReviewBar`                                     | Many open suggestions                         | Floats at the bottom while any are open: count, previous / next, Accept all / Reject all menus. It moves aside for a `SidePanel` over the content, and for `--dc-beside-left` and `--dc-beside-right`.                                                                                  |
-| `ThreadCard` and its parts                      | Comment threads                               | Level with the text in the rail (a `SidePanel` when narrow). A thread to the AI gets `claude` (an edge in its colour) and `ThreadKicker`. Resolved threads fold to `ResolvedSummary`. `SentToClaude` under a comment that went to the AI.                                               |
+| `ThreadCard` and its parts                      | Comment threads                               | Level with the text in the rail (a `SidePanel` when narrow). A thread to the AI gets `claude` and `ThreadKicker`, which says so. Resolved threads fold to `ResolvedSummary`. `SentToClaude` under a comment that went to the AI.                                                        |
 | `Composer`                                      | Writing a comment or reply                    | Mod-Enter posts, Escape leaves it with its words kept, Cancel throws them away. `compact` for replies, so the buttons appear only once the field is used.                                                                                                                               |
 | `SidePanel`, `PanelToggle`                      | A rail on narrow screens                      | The panel has a heading and a close button; Escape closes it and returns focus to the content.                                                                                                                                                                                          |
 | `Toolbar`, `ToolbarButton`                      | Formatting over a selection, a table, a chart | Arrow keys move along it; the AI's action comes last, in its colour (`tone="claude"`).                                                                                                                                                                                                  |

@@ -8,9 +8,11 @@ import { playScene } from '../../../../src/motion/player.ts';
 import * as motion from '../../../../src/motion/scene.ts';
 import { installClock } from './clock.js';
 import { release, show } from './films.js';
+import { drawsWithGraphics, lostGraphics, watchGraphics } from './graphics.js';
 import { source } from './modules.js';
 
 const setClock = installClock();
+watchGraphics();
 let player;
 let thrown = null;
 const failed = (error) => (thrown ??= String(error?.message ?? error));
@@ -144,6 +146,9 @@ globalThis.__motion = {
     await player.ready();
     await show(player.svg);
     checkFonts();
-    return { thrown, unused: player.missing(), missing: [...missing] };
+    const graphics = drawsWithGraphics();
+    return { thrown, unused: player.missing(), missing: [...missing], graphics };
   },
+  /** Whether what WebGL drew is gone, once the frame has been taken. */
+  lost: lostGraphics,
 };

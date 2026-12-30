@@ -51,6 +51,10 @@ why. "Holds" needs something seen: a picture, a test or a step that was done. Lo
 the usual one: empty, one, many, long, loading, failed, offline, read-only, selected, several selected, and
 the AI at work.
 
+Then look at each view once more only to take things away. Cover every line of text, border, badge, icon and color in
+turn, and ask whether someone could still do what they came for. What nobody would miss is a finding (L8 to L12, X10,
+X11, C10).
+
 Look at pictures at full size, in both themes and at 1440, 1024 and 720 pixels wide. Reading code does
 not count as looking.
 
