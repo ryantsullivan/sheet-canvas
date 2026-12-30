@@ -50,6 +50,9 @@ export is a native `.xlsx`.
 - `dashboard/`: a sheet as a dashboard (`@sheet-canvas/dashboard`): filters, tiles and charts over a
   `DashboardSource`. Its demo and tests run the workbook's own WebAssembly on an example
   (`pnpm --filter @sheet-canvas/dashboard workbook` builds it first).
+- `site/site.json`: the short lines and picture crops of the documentation site. The rest of the site comes from
+  `README.md`, so a feature that is added, renamed or dropped there changes here too. `docs/PLUGIN.md` in
+  canvas-design explains it.
 - `schemas/` and `examples/`: JSON schemas for the workbook files, and made-up workbooks that follow
   them.
 - `vendor/canvas-design`: the shared design system and engine, vendored from the canvas-design repo
