@@ -275,3 +275,83 @@ fn says_why_the_browser_stopped() {
     let expected = "it stopped. It said: No usable sandbox. See the notes.";
     assert!(matches!(&error, RenderError::Browser(why) if why == expected), "{error:?}");
 }
+
+/// What WebGL drew is white once a browser has lost its graphics, and says nothing of it.
+#[test]
+fn does_not_hand_over_a_frame_that_lost_its_graphics() {
+    let Some(browser) = browser() else { return };
+    let tsx = |when: &str| {
+        format!(
+            "import {{ useLayoutEffect, useRef }} from 'react';
+            import {{ useTime }} from '@motion';
+            export default () => {{
+                const [ref, time] = [useRef(null), useTime()];
+                useLayoutEffect(() => {{
+                    const gl = ref.current.getContext('webgl');
+                    gl.clearColor(0, 1, 0, 1);
+                    gl.clear(gl.COLOR_BUFFER_BIT);
+                    if ({when}) gl.getExtension('WEBGL_lose_context')?.loseContext();
+                }}, [time]);
+                return <foreignObject width={{1920}} height={{1080}}>
+                    <canvas ref={{ref}} style={{{{ width: 800, height: 800 }}}} />
+                </foreignObject>;
+            }};"
+        )
+    };
+    let lost = scene("scene", &tsx("time > 0"), STILL);
+    let mut drawn = 0;
+    let one = Browser { workers: 1, ..browser.clone() };
+    let error = one.draw(&lost, &quarter(0..2, 1), |_| {
+        drawn += 1;
+        Ok(())
+    });
+    let expected = "it lost the graphics that WebGL draws with";
+    assert!(matches!(&error, Err(RenderError::Browser(why)) if why == expected), "{error:?}");
+    assert_eq!(drawn, 1, "the frame before it is good");
+
+    // A library can have them given back before the frame is taken, with nothing drawn on them yet.
+    let back = "import { useLayoutEffect, useRef } from 'react';
+        export default () => {
+            const ref = useRef(null);
+            useLayoutEffect(() => {
+                const canvas = ref.current;
+                const gl = canvas.getContext('webgl');
+                const lose = gl.getExtension('WEBGL_lose_context');
+                canvas.addEventListener('webglcontextlost', (event) => {
+                    event.preventDefault();
+                    // It may be asked for once this event is over.
+                    const { port1, port2 } = new MessageChannel();
+                    port1.onmessage = () => lose.restoreContext();
+                    port2.postMessage(0);
+                });
+                lose.loseContext();
+            }, []);
+            return <foreignObject width={1920} height={1080}><canvas ref={ref} /></foreignObject>;
+        };";
+    let error = one.draw(&scene("scene", back, STILL), &quarter(0..1, 1), |_| Ok(()));
+    assert!(matches!(&error, Err(RenderError::Browser(why)) if why == expected), "{error:?}");
+
+    // A browser that loses them only the first time it is started.
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let folder = std::env::temp_dir().join(format!("{}-graphics", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let program = folder.join("browser.sh");
+        let script = format!(
+            "#!/bin/sh\nif mkdir '{0}/started' 2>/dev/null; then set -- --user-agent=first \"$@\"; fi\n\
+             exec '{1}' \"$@\"\n",
+            folder.display(),
+            browser.program.display()
+        );
+        std::fs::write(&program, script).unwrap();
+        std::fs::set_permissions(&program, PermissionsExt::from_mode(0o755)).unwrap();
+        let once = scene("scene", &tsx("time > 0 && navigator.userAgent === 'first'"), STILL);
+        let frames = draw(&Browser { program, ..one }, &once, &quarter(0..3, 1));
+        let started = folder.join("started").is_dir();
+        let _ = std::fs::remove_dir_all(folder);
+        assert!(started);
+        assert_eq!(frames.len(), 3);
+        assert!(frames.iter().all(|frame| pixel(frame, 400, 400) == [0, 255, 0, 255]));
+    }
+}

@@ -40,17 +40,6 @@
   border-radius: 2px;
   background: color-mix(in srgb, var(--color-claude) 14%, transparent);
   box-shadow: 0 1px 0 0 color-mix(in srgb, var(--color-claude) 45%, transparent);
-  animation: dc-claude-pulse 2.4s ease-in-out infinite;
-}
-@keyframes dc-claude-pulse {
-  50% {
-    background: color-mix(in srgb, var(--color-claude) 7%, transparent);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dc-claude-working {
-    animation: none;
-  }
 }
 
 /* A sign of Claude in a menu. */

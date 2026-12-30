@@ -25,7 +25,8 @@ export function PageMenu({ children, groups }: { children: ReactNode; groups: Me
             if (over(e) || browsers(e.target as Element) || picked) e.stopPropagation();
           }}
           onPointerDown={(e) => {
-            if (over(e) || (e.pointerType !== 'mouse' && browsers(e.target as Element)))
+            // A press over the page goes on, or a dialog would not hear that it was outside.
+            if (!over(e) && e.pointerType !== 'mouse' && browsers(e.target as Element))
               e.stopPropagation();
           }}
         >

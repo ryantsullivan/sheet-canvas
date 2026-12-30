@@ -794,7 +794,7 @@ pub(crate) mod tests {
 
     #[test]
     fn a_request_that_came_with_a_prompt_ends_with_it() {
-        let project = Project::new("prompt");
+        let project = Project::new("begun");
         let _prompt = project.hook("UserPromptSubmit", "Hello");
         project.ask("Make a deck");
         assert!(with_prompt(&project.0, &project.1).is_some());

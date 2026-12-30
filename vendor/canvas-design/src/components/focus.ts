@@ -46,11 +46,7 @@ export function useKeysBack() {
     },
     /** As the menu gives the focus back. Whether it went to the words. */
     closed(e: Event): boolean {
-      // Another menu was opened while this one went away. Taking the focus from it would close it.
-      if (document.activeElement?.closest('[role="menu"][data-state="open"]')) {
-        e.preventDefault();
-        return false;
-      }
+      if (leaveGoneOn(e)) return false;
       const to = dismissed.current ? from.current : null;
       if (!to?.isConnected || !typesIn(to)) return false;
       e.preventDefault();
@@ -65,11 +61,23 @@ export function giveBack(to: Focusable | null) {
 }
 
 /**
- * For `onCloseAutoFocus` of a popover. That comes a moment after it has closed, and when a dialog has opened
- * meanwhile, the keys stay there: taken from its field and given back, they would select what is typed.
+ * For `onCloseAutoFocus`, which comes a moment after something has closed. Whether the person has gone on by
+ * then, to a field or whatever else takes what is typed, or to another menu, which would close as it loses
+ * the keys. They stay there, or the next words would land in the place that was left.
  */
+export function leaveGoneOn(e: Event): boolean {
+  const at = document.activeElement;
+  const gone =
+    typesIn(at) ||
+    at?.matches('[data-canvas-keys], iframe') ||
+    at?.closest('[role="menu"][data-state="open"]');
+  if (gone) e.preventDefault();
+  return !!gone;
+}
+
+/** The same for a popover, when a dialog has opened meanwhile. */
 export function leaveToDialog(e: Event) {
-  if (document.activeElement?.closest('[role="dialog"]')) e.preventDefault();
+  if (!leaveGoneOn(e) && document.activeElement?.closest('[role="dialog"]')) e.preventDefault();
 }
 
 /** Focus something that cannot be reached with Tab, for as long as it has the focus. */
