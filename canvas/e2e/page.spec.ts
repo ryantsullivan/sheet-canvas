@@ -760,6 +760,8 @@ test('every action is found by name, and every key is on one sheet', async ({ pa
   await page.keyboard.type('Kept');
   await page.getByRole('button', { name: 'View', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Command menu' }).click();
+  // It opens once the menu it was chosen from has closed.
+  await expect(menu.getByRole('combobox')).toBeFocused();
   await page.keyboard.type('insert row');
   await expect(menu.getByRole('option').first()).toContainText('Insert row above');
   await page.keyboard.press('Escape');
