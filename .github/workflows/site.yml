@@ -1,0 +1,33 @@
+# Checks that the documentation site fits the README, and publishes it from main to GitHub Pages.
+name: Documentation site
+on:
+  pull_request:
+    paths: [README.md, 'site/**', 'assets/**', LICENSE, .github/workflows/site.yml]
+  push:
+    branches: [main]
+    paths: [README.md, 'site/**', 'assets/**', LICENSE, .github/workflows/site.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site:
+    uses: ryantsullivan/canvas-design-system/.github/workflows/site.yml@ece2b85ac6dba51de67c4dc69451ecf3b481b854
+    with:
+      builder: ece2b85ac6dba51de67c4dc69451ecf3b481b854
+  publish:
+    name: Publish the site
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

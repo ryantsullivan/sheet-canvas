@@ -1,0 +1,162 @@
+{
+  "title": "Spreadsheets you build with the AI",
+  "thing": "workbook",
+  "repo": "ryantsullivan/sheet-canvas",
+  "search": "Documentation of sheet-canvas, a plugin for Claude Code to build spreadsheets and dashboards together with the AI in a live canvas. How to install it, a guide with pictures, commands, keys, file format and help.",
+  "hero": "canvas",
+  "highlights": [
+    {
+      "title": "Accept or reject each suggestion",
+      "text": "Changes to your numbers wait for you, with the old value, the new one and what it does to the result.",
+      "picture": "suggestion",
+      "feature": "Work with the AI on the same workbook"
+    },
+    {
+      "title": "Turn a sheet into a dashboard",
+      "text": "Add filters, sliders and charts. Every figure on it is still a cell that you can look up.",
+      "picture": "controls",
+      "feature": "Dashboards"
+    },
+    {
+      "title": "See where a number comes from",
+      "text": "See the formula, its values and the cells behind it, one step further back at a time.",
+      "picture": "explain",
+      "feature": "Explain any number"
+    }
+  ],
+  "guide": [
+    {
+      "title": "Work with the AI",
+      "features": {
+        "Work with the AI on the same workbook": {
+          "text": "You both edit the same cells. Where there is content already, the AI's changes wait as suggestions that you accept or reject.",
+          "ask": "Three rides a day is closer to last year. Suggest that instead.",
+          "picture": "suggestion"
+        },
+        "Ask AI about anything": {
+          "text": "Select cells and choose **Ask AI**, or write @ai in a comment. The answer comes back in the thread.",
+          "ask": "Why does profit grow faster than revenue?",
+          "picture": "ask-claude"
+        },
+        "Be shown round": {
+          "text": "The AI lights up the cells one stop at a time and says what they are. Keep a walkthrough for whoever opens the workbook next.",
+          "ask": "Walk me through how profit comes about.",
+          "picture": "walkthrough"
+        }
+      }
+    },
+    {
+      "title": "Build",
+      "features": {
+        "A grid that works like Excel": {
+          "text": "Excel's keys, formulas, tables, charts and formats work the way you know them.",
+          "picture": "formula"
+        },
+        "Dashboards": {
+          "text": "Show a sheet as filters, figures and charts. **Show cells** takes you back to the numbers.",
+          "ask": "Make a dashboard of trips by region, with a filter for the period.",
+          "picture": "dashboard"
+        },
+        "Data files and pivots": {
+          "text": "Sum up a CSV, TSV, Parquet or Excel file with a pivot. The rows stay in the file.",
+          "ask": "Sum up rides.csv by month and type of rider.",
+          "picture": "pivot"
+        }
+      }
+    },
+    {
+      "title": "Understand and test",
+      "features": {
+        "Explain any number": {
+          "text": "Choose **Explain** on a cell or a tile to see its formula, its values and what it rests on.",
+          "ask": "Where does this margin come from?",
+          "picture": "explain"
+        },
+        "What if": {
+          "text": "Compare scenarios, or find what it takes to reach a goal. The AI calculates on a copy.",
+          "ask": "What if the summer is wet?",
+          "picture": "scenarios"
+        },
+        "Check a model": {
+          "text": "**Check the workbook** finds errors, broken patterns and inputs without a source, and takes you to each one.",
+          "ask": "Audit this workbook."
+        }
+      }
+    },
+    {
+      "title": "Bring in and share",
+      "features": {
+        "Open Excel files": {
+          "text": "An `.xlsx` or `.xlsm` becomes a workbook. The AI tells you what did not come along.",
+          "ask": "Open budget.xlsx as a workbook."
+        },
+        "Export": {
+          "text": "Get an Excel file with live formulas, or a dashboard as one web page that opens offline.",
+          "ask": "Export this as an Excel file.",
+          "picture": "export"
+        },
+        "Show it in a deck": {
+          "text": "Put a range, chart or dashboard on a slide of a deck-canvas deck. It follows the workbook."
+        },
+        "Show it inside a conversation": {
+          "text": "In an app that can show pages in a chat, the AI shows a dashboard or a sheet right there."
+        },
+        "Your own brand": {
+          "text": "A brand kit sets the fonts, colors and formats. It never changes what is calculated."
+        },
+        "Light and dark": {
+          "text": "The canvas follows your system, or the theme you choose under **View**.",
+          "picture": "dark"
+        }
+      }
+    }
+  ],
+  "pictures": {
+    "canvas": {
+      "phone": [0, 14, 42, 38]
+    },
+    "suggestion": {
+      "crop": [0, 14, 50, 32],
+      "phone": [15, 14, 34, 32]
+    },
+    "controls": {
+      "crop": [0, 0, 100, 88],
+      "phone": [77.5, 18, 22, 42]
+    },
+    "explain": {
+      "crop": [36, 4, 64, 64],
+      "phone": [74, 4, 26, 52]
+    },
+    "ask-claude": {
+      "crop": [42, 42, 58, 56],
+      "phone": [76, 63, 24, 34]
+    },
+    "walkthrough": {
+      "crop": [0, 14, 60, 46],
+      "phone": [0, 14, 42, 42]
+    },
+    "formula": {
+      "crop": [0, 14, 60, 46],
+      "phone": [0, 14, 42, 42]
+    },
+    "dashboard": {
+      "phone": [0, 5, 51, 62]
+    },
+    "dark": {
+      "phone": [0, 5, 51, 62]
+    },
+    "pivot": {
+      "crop": [0, 14, 66, 62],
+      "phone": [30, 14, 36, 60]
+    },
+    "scenarios": {
+      "crop": [36, 4, 64, 64],
+      "phone": [74, 4, 26, 52]
+    },
+    "export": {
+      "crop": [20, 40, 62, 54],
+      "phone": [31, 50, 40, 44]
+    }
+  },
+  "skip": ["The installation cannot reach the repo"]
+}
