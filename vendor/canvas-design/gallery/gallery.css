@@ -1,0 +1,167 @@
+/* The gallery page itself; nothing here ships with the design system. */
+.g-page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+.g-page > header h1 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--size-h2);
+  font-weight: 600;
+}
+.g-page > header p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.g-section {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-canvas);
+}
+.g-section > h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--size-md);
+  font-weight: 600;
+}
+.g-section > p {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.g-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.g-row + .g-row {
+  margin-top: var(--space-3);
+}
+.g-label {
+  min-width: 7rem;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.g-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: var(--space-2);
+}
+.g-swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--size-xs);
+}
+.g-swatch span:first-child {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.g-type > * {
+  margin: 0 0 var(--space-2);
+}
+.g-serif {
+  font-family: var(--font-serif);
+  line-height: var(--leading-body);
+}
+.g-space {
+  display: flex;
+  align-items: end;
+  gap: var(--space-4);
+  font-size: var(--size-xs);
+  color: var(--color-text-muted);
+}
+.g-space div {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+.g-space i {
+  display: block;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+}
+.g-boxes {
+  display: flex;
+  gap: var(--space-4);
+}
+.g-box {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 4rem;
+  background: var(--color-surface);
+  font-size: var(--size-xs);
+}
+.g-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.g-icons div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.g-icons svg {
+  flex: none;
+  color: var(--color-text);
+}
+.g-sheet {
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-family: var(--font-serif);
+  font-size: var(--size-body);
+  line-height: var(--leading-body);
+}
+.g-sheet p {
+  margin: var(--space-4) 0 0;
+}
+.g-stage {
+  position: relative;
+  /* A transform makes this the containing block for fixed children, so floating patterns stay here. */
+  transform: translateZ(0);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-canvas);
+}
+.g-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-4);
+}
+.g-cards > * {
+  width: 17rem;
+}
+.g-tall {
+  min-height: 15rem;
+}
+.g-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+}
+.g-split iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* This page holds a menu open too, beside which a tooltip would not show. */
+:root .dc-tooltip {
+  display: inline-flex !important;
+}
+
+/* Each stage is a page of its own, so the open panel of one leaves the others as they are. */
+.g-stage {
+  --dc-beside-right: 0px;
+}

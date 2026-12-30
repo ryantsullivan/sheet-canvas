@@ -1,0 +1,116 @@
+name: Package
+
+# Builds the plugin as people install it, and proves that it installs and runs on Linux and Windows. The
+# Release workflow uses this, and so does CI for a pull request that touches the packaging.
+on:
+  workflow_call:
+    inputs:
+      mark:
+        description: The name of the artifact that says this passed
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build, install and check the plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add x86_64-unknown-linux-musl x86_64-pc-windows-gnu wasm32-wasip1
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends gcc-mingw-w64-x86-64
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: release-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: musl-${{ runner.os }}-
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: No security notice is out for what is built in
+        run: node scripts/plugin.mjs advisories
+      - name: Canvas page
+        run: pnpm canvas
+      - name: Engine for Linux and for Windows
+        env:
+          SHEET_CANVAS_BUILD: ${{ github.run_number }}
+        run: >
+          cargo build --locked --release -p sheet-canvas --bins
+          --target x86_64-unknown-linux-musl --target x86_64-pc-windows-gnu
+      - name: Tests for Windows
+        run: node scripts/plugin.mjs windows-tests build out/windows-tests
+      - name: Plugin tree
+        run: >
+          node scripts/plugin.mjs assemble --out out/plugin --require-built --for-windows
+          --build ${{ github.run_number }}
+          --engine target/x86_64-unknown-linux-musl/release/sheet-canvas-engine --web canvas/dist
+          --windows-engine target/x86_64-pc-windows-gnu/release/sheet-canvas-engine.exe
+      - name: Install it and run what was installed
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.353
+          claude plugin validate --strict out/plugin
+          node scripts/plugin.mjs check out/plugin
+      - name: Zip
+        run: cd out/plugin && zip -qr -X ../sheet-canvas.zip . && ls -l ../sheet-canvas.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sheet-canvas-plugin
+          path: out/sheet-canvas.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-tests
+          path: out/windows-tests
+          if-no-files-found: error
+          retention-days: 1
+
+  windows:
+    name: Install and check the plugin on Windows
+    # Linux builds everything, which is faster, so nothing is built here.
+    needs: release
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      # The tests compare files byte by byte.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: sheet-canvas-plugin
+          path: out
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-tests
+          path: out/windows-tests
+      - name: Tests
+        run: node scripts/plugin.mjs windows-tests run out/windows-tests
+      - name: Install it and run what was installed
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.353
+          Expand-Archive out/sheet-canvas.zip out/plugin
+          node scripts/plugin.mjs check out/plugin
+      - name: Mark it as passed for these files
+        continue-on-error: true
+        if: inputs.mark != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.mark }}
+          path: rustfmt.toml
+          retention-days: 30
+          overwrite: true

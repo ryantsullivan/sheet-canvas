@@ -1,0 +1,1 @@
+The workbook is in `plans/orchard-plan.sheet`. The income from cider in `Plan!B7` was saved as 9,000, and its formula gives 9,400, so the total income and the profit are 400 higher too. The file held old values.

@@ -1,0 +1,24 @@
+[package]
+name = "sheet-live"
+description = "The live workbook: one yrs document shared by Claude's tools, the page and the files, with its edits and calculation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde_path_to_error = "0.1"
+sheet-chart = { path = "../sheet-chart" }
+sheet-data = { path = "../sheet-data" }
+sheet-kit = { path = "../sheet-kit" }
+sheet-model = { path = "../sheet-model" }
+sheet-trace = { path = "../sheet-trace" }
+thiserror.workspace = true
+# The same version as the shared engine, which holds the documents.
+yrs = { path = "../../vendor/canvas-design/engine/patches/yrs" }
+
+[dev-dependencies]
+sheet-calc = { path = "../sheet-calc" }
+sheet-source = { path = "../sheet-source" }

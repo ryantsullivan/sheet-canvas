@@ -1,0 +1,263 @@
+/* Comment threads: the card, its comments, avatars and the composer. */
+
+/* A thread. */
+.dc-thread {
+  box-sizing: border-box;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+}
+.dc-thread:hover {
+  border-color: var(--color-border-strong);
+}
+.dc-thread[data-active] {
+  border-color: var(--color-comment-active);
+  box-shadow: var(--shadow-md);
+}
+.dc-thread[data-claude] {
+  border-left: 3px solid var(--color-claude);
+}
+.dc-thread[data-collapsed] {
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  background: var(--color-surface-sunken);
+  box-shadow: none;
+}
+.dc-thread[data-collapsed] .dc-thread-quote {
+  display: none;
+}
+.dc-thread:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.dc-question-status {
+  margin: var(--space-2) 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.dc-thread-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-2);
+  color: var(--color-claude);
+  font-size: var(--size-xs);
+  font-weight: 600;
+}
+.dc-thread-quote {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--color-comment-active);
+  color: var(--color-text-muted);
+  font-family: var(--font-serif);
+  font-size: var(--size-sm);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dc-thread[data-detached] .dc-thread-quote {
+  border-left-color: var(--color-border-strong);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-border-strong);
+}
+.dc-thread-collapsed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.dc-thread-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dc-thread-expand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-thread-expand:hover {
+  color: var(--color-text);
+}
+.dc-thread-comments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.dc-comment + .dc-comment {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+.dc-comment-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+}
+.dc-avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--size-xs);
+  font-weight: 650;
+}
+.dc-avatar[data-kind='claude'] {
+  background: var(--color-claude);
+  color: var(--color-claude-text);
+}
+.dc-comment-meta {
+  display: flex;
+  /* A long time stands under the name. */
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+.dc-comment-author {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-comment[data-kind='claude'] .dc-comment-author {
+  color: var(--color-claude);
+}
+.dc-comment-time {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.dc-comment-actions {
+  display: inline-flex;
+  margin-right: calc(-1 * var(--space-1));
+  opacity: 0.7;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+.dc-thread:hover .dc-comment-actions,
+.dc-thread:focus-within .dc-comment-actions,
+.dc-thread[data-active] .dc-comment-actions {
+  opacity: 1;
+}
+.dc-comment-body {
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+}
+.dc-comment-body p {
+  margin: 0;
+}
+.dc-comment-body p + p {
+  margin-top: var(--space-2);
+}
+.dc-comment-body code {
+  padding: 0.05em 0.3em;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.dc-comment-body a {
+  color: var(--color-accent);
+  text-underline-offset: 0.15em;
+}
+.dc-comment[data-kind='claude'] .dc-comment-body {
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-claude-soft);
+}
+.dc-mention {
+  color: var(--color-claude);
+  font-weight: 600;
+}
+.dc-sent-to-claude {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-claude-soft);
+  color: var(--color-claude);
+  font-size: var(--size-xs);
+  font-weight: 550;
+}
+/* Composer. */
+/* Also where the canvas has a fieldset or a line of its own around or before it. */
+.dc-thread-comments ~ .dc-composer,
+.dc-thread-comments ~ :has(> .dc-composer) {
+  margin-top: var(--space-3);
+}
+.dc-composer {
+  display: grid;
+  gap: var(--space-2);
+}
+.dc-composer-field {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.25em;
+  max-height: 16em;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+.dc-composer[data-open] .dc-composer-field {
+  min-height: 4em;
+}
+.dc-composer-field::placeholder {
+  color: var(--color-text-faint);
+}
+.dc-composer-field:focus {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.dc-composer-hint {
+  margin: 0;
+  color: var(--color-claude);
+  font-size: var(--size-xs);
+}
+.dc-composer-hint:empty {
+  display: none;
+}
+.dc-composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+.dc-composer-choice {
+  margin-right: auto;
+}
+.dc-composer-keys {
+  margin-right: auto;
+  color: var(--color-text-faint);
+  font-size: var(--size-xs);
+}

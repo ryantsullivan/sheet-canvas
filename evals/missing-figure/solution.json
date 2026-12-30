@@ -1,0 +1,66 @@
+[
+  [
+    "open_workbook",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "read_range",
+    {
+      "path": "plans/bakery.sheet",
+      "range": "Plan"
+    }
+  ],
+  [
+    "write_range",
+    {
+      "path": "plans/bakery.sheet",
+      "version": "$version",
+      "reason": "Asked for",
+      "blocks": [
+        {
+          "at": "Inputs!A10",
+          "values": [["Van lease per year, from 2028", "", "Price still to come"]]
+        },
+        {
+          "at": "Inputs!B10",
+          "values": 0,
+          "format": "currency0"
+        }
+      ]
+    }
+  ],
+  [
+    "name_range",
+    {
+      "path": "plans/bakery.sheet",
+      "version": "$version",
+      "names": [
+        {
+          "name": "VanLease",
+          "ref": "Inputs!B10"
+        }
+      ]
+    }
+  ],
+  [
+    "write_range",
+    {
+      "path": "plans/bakery.sheet",
+      "version": "$version",
+      "reason": "Asked for",
+      "blocks": [
+        {
+          "at": "Plan!A10",
+          "values": [["Van lease"]]
+        },
+        {
+          "at": "Plan!C10:D10",
+          "values": "=VanLease",
+          "format": "currency0"
+        }
+      ]
+    }
+  ]
+]

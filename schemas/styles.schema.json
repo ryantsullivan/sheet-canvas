@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "styles.schema.json",
+  "title": "styles.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "formats": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "description": "An Excel number format code.",
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "styles": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "bold": {
+            "type": "boolean"
+          },
+          "italic": {
+            "type": "boolean"
+          },
+          "underline": {
+            "type": "boolean"
+          },
+          "strike": {
+            "type": "boolean"
+          },
+          "size": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 409
+          },
+          "color": {
+            "$ref": "common.schema.json#/$defs/color"
+          },
+          "fill": {
+            "$ref": "common.schema.json#/$defs/color"
+          },
+          "align": {
+            "enum": ["left", "center", "right", "fill", "justify"]
+          },
+          "vertical": {
+            "enum": ["top", "middle", "bottom"]
+          },
+          "wrap": {
+            "type": "boolean"
+          },
+          "indent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "border": {
+            "type": "object",
+            "properties": {
+              "top": {
+                "type": "object",
+                "properties": {
+                  "line": {
+                    "enum": ["thin", "medium", "thick", "dashed", "dotted", "double"]
+                  },
+                  "color": {
+                    "$ref": "common.schema.json#/$defs/color"
+                  }
+                },
+                "required": ["line"],
+                "additionalProperties": false
+              },
+              "right": {
+                "type": "object",
+                "properties": {
+                  "line": {
+                    "enum": ["thin", "medium", "thick", "dashed", "dotted", "double"]
+                  },
+                  "color": {
+                    "$ref": "common.schema.json#/$defs/color"
+                  }
+                },
+                "required": ["line"],
+                "additionalProperties": false
+              },
+              "bottom": {
+                "type": "object",
+                "properties": {
+                  "line": {
+                    "enum": ["thin", "medium", "thick", "dashed", "dotted", "double"]
+                  },
+                  "color": {
+                    "$ref": "common.schema.json#/$defs/color"
+                  }
+                },
+                "required": ["line"],
+                "additionalProperties": false
+              },
+              "left": {
+                "type": "object",
+                "properties": {
+                  "line": {
+                    "enum": ["thin", "medium", "thick", "dashed", "dotted", "double"]
+                  },
+                  "color": {
+                    "$ref": "common.schema.json#/$defs/color"
+                  }
+                },
+                "required": ["line"],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["version"],
+  "additionalProperties": false
+}

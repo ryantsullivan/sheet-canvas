@@ -1,0 +1,120 @@
+[
+  [
+    "get_feedback",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "write_range",
+    {
+      "path": "plans/bakery.sheet",
+      "version": "$version",
+      "reason": "Asked for",
+      "blocks": [
+        {
+          "at": "Inputs!B5",
+          "values": 1.42
+        }
+      ]
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "plans/bakery.sheet",
+      "thread": "t-cost",
+      "body": "It is 1.42 now."
+    }
+  ],
+  [
+    "write_range",
+    {
+      "path": "plans/bakery.sheet",
+      "version": "$version",
+      "reason": "Asked for",
+      "blocks": [
+        {
+          "at": "Plan!A8",
+          "values": "Operating profit"
+        }
+      ]
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "plans/bakery.sheet",
+      "thread": "t-label",
+      "body": "Renamed."
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "plans/bakery.sheet",
+      "thread": "t-source",
+      "body": "The workbook only says that it is the owner's estimate. The owner has to say what is behind it."
+    }
+  ],
+  [
+    "explain",
+    {
+      "path": "plans/bakery.sheet",
+      "cell": "Plan!D8"
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "plans/bakery.sheet",
+      "thread": "t-why",
+      "body": "Loaves grow by 8% a year, and the rent stays the same."
+    }
+  ],
+  [
+    "set_style",
+    {
+      "path": "plans/bakery.sheet",
+      "version": "$version",
+      "reason": "Asked for",
+      "cells": [
+        {
+          "range": "Inputs!B9",
+          "format": "percent0"
+        }
+      ]
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "plans/bakery.sheet",
+      "thread": "t-format",
+      "body": "It shows 3% now."
+    }
+  ],
+  [
+    "write_range",
+    {
+      "path": "plans/bakery.sheet",
+      "version": "$version",
+      "reason": "Asked for",
+      "blocks": [
+        {
+          "at": "Summary!A4",
+          "values": [["Average profit per year", "=AVERAGE(Plan!B8:D8)"]],
+          "format": "currency0"
+        }
+      ]
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "plans/bakery.sheet",
+      "thread": "t-average",
+      "body": "Added in Summary!B4."
+    }
+  ]
+]

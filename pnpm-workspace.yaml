@@ -1,0 +1,7 @@
+packages:
+  - canvas
+  - dashboard
+  - grid
+  - vendor/canvas-design
+onlyBuiltDependencies:
+  - esbuild

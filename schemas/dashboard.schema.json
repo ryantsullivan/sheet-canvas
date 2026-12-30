@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dashboard.schema.json",
+  "title": "dashboards/<id>.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "description": "The sheet's name, when left out.",
+      "$ref": "#/$defs/words"
+    },
+    "subtitle": {
+      "$ref": "#/$defs/words"
+    },
+    "takeaway": {
+      "description": "The one thing to remember, in a sentence.",
+      "$ref": "#/$defs/words"
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cell": {
+            "$ref": "common.schema.json#/$defs/range"
+          },
+          "to": {
+            "description": "The end of the span, for dates.",
+            "$ref": "common.schema.json#/$defs/range"
+          },
+          "control": {
+            "enum": ["choice", "dates", "toggle"]
+          },
+          "label": {
+            "$ref": "#/$defs/words"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "description": "A column of a table, such as Stations[Region].",
+              "type": "string",
+              "pattern": "^[A-Za-z_\\\\][A-Za-z0-9_.]*\\[.+\\]$"
+            },
+            "uniqueItems": true
+          },
+          "options": {
+            "description": "The cells that list the options of a choice, instead of its first column.",
+            "$ref": "common.schema.json#/$defs/cells"
+          }
+        },
+        "required": ["cell", "control"],
+        "additionalProperties": false
+      }
+    },
+    "controls": {
+      "description": "Input cells that a person tries other values in.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cell": {
+            "$ref": "common.schema.json#/$defs/range"
+          },
+          "control": {
+            "enum": ["slider", "number", "choice", "toggle"]
+          },
+          "label": {
+            "$ref": "#/$defs/words"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "step": {
+            "description": "Values are whole steps from min, or from zero without one.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "options": {
+            "description": "What a choice can be: the values, or the cells that list them.",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": ["string", "number", "boolean"]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              {
+                "$ref": "common.schema.json#/$defs/cells"
+              }
+            ]
+          },
+          "start": {
+            "description": "What Reset puts back. Written when the control is first used, if left out.",
+            "type": ["string", "number", "boolean"]
+          }
+        },
+        "required": ["cell", "control"],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": { "control": { "const": "slider" } }
+            },
+            "then": {
+              "required": ["min", "max"]
+            }
+          },
+          {
+            "if": {
+              "properties": { "control": { "const": "choice" } }
+            },
+            "then": {
+              "required": ["options"]
+            }
+          }
+        ]
+      }
+    },
+    "tiles": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/kpi"
+          },
+          {
+            "$ref": "#/$defs/chart"
+          },
+          {
+            "$ref": "#/$defs/table"
+          },
+          {
+            "$ref": "#/$defs/note"
+          }
+        ]
+      }
+    }
+  },
+  "required": ["version", "tiles"],
+  "additionalProperties": false,
+  "$defs": {
+    "words": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "$ref": "common.schema.json#/$defs/range"
+            }
+          },
+          "required": ["ref"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "kpi": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "type": {
+          "const": "kpi"
+        },
+        "title": {
+          "$ref": "#/$defs/words"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/range"
+        },
+        "format": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "compare": {
+          "type": "object",
+          "properties": {
+            "to": {
+              "$ref": "common.schema.json#/$defs/range"
+            },
+            "label": {
+              "$ref": "#/$defs/words"
+            },
+            "show": {
+              "enum": ["percent", "change", "value"]
+            }
+          },
+          "required": ["to"],
+          "additionalProperties": false
+        },
+        "good": {
+          "enum": ["up", "down"]
+        },
+        "trend": {
+          "$ref": "common.schema.json#/$defs/cells"
+        }
+      },
+      "required": ["id", "type", "value"],
+      "additionalProperties": false
+    },
+    "chart": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "type": {
+          "const": "chart"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "chart": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "required": ["id", "type", "chart"],
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "type": {
+          "const": "table"
+        },
+        "title": {
+          "$ref": "#/$defs/words"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/nameOrRange"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "sort": {
+          "type": "object",
+          "properties": {
+            "column": {
+              "type": "string",
+              "minLength": 1
+            },
+            "descending": {
+              "type": "boolean"
+            }
+          },
+          "required": ["column"],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": ["id", "type", "source"],
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "type": {
+          "const": "note"
+        },
+        "title": {
+          "$ref": "#/$defs/words"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "text": {
+          "$ref": "#/$defs/words"
+        }
+      },
+      "required": ["id", "type", "text"],
+      "additionalProperties": false
+    }
+  }
+}

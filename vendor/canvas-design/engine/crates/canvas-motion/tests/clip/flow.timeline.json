@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "tracks": {
+    "step": {
+      "enter": { "at": 0.3, "dur": 0.5, "preset": "scale", "ease": "back", "stagger": 0.5 }
+    },
+    "link": {
+      "enter": { "at": 0.7, "dur": 0.4, "preset": "draw", "stagger": 0.5 }
+    },
+    "loop": {
+      "enter": { "at": 3.5, "dur": 1.6, "preset": "draw", "ease": "in-out" }
+    },
+    "dot": {
+      "enter": { "at": 3.4, "dur": 0.2, "preset": "scale" },
+      "x": [[3.5, 0], [5.1, -1050]],
+      "blur": [[3.5, 0], [4.2, 5], [5.1, 0]]
+    }
+  }
+}

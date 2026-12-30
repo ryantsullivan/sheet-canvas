@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "type": "combo",
+  "title": "Revenue by month",
+  "subtitle": "Against the budget",
+  "categories": "Dashboard!A16:A27",
+  "series": [
+    { "name": { "ref": "Dashboard!B15" }, "values": "Dashboard!B16:B27" },
+    { "name": { "ref": "Dashboard!C15" }, "values": "Dashboard!C16:C27", "as": "line" }
+  ],
+  "axes": {
+    "category": { "format": "month" },
+    "value": { "format": "currency0" }
+  }
+}

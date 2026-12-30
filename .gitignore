@@ -1,0 +1,15 @@
+target/
+node_modules/
+dist/
+out/
+.sheet-canvas/
+.canvas-engine/
+*.log
+.DS_Store
+playwright-report/
+test-results/
+scripts/validate-xlsx/bin/
+scripts/validate-xlsx/obj/
+dashboard/demo/public/
+canvas/src/generated/
+evals/results/

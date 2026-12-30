@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "type": "line",
+  "title": "Rides by month",
+  "place": { "sheet": "summary", "cell": "D12", "width": 480, "height": 280 },
+  "categories": "RidesByMonth[Month]",
+  "series": [
+    { "name": "Casual", "values": "RidesByMonth[Casual]" },
+    { "name": "Member", "values": "RidesByMonth[Member]" }
+  ]
+}

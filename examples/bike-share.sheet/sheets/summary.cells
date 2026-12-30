@@ -1,0 +1,13 @@
+# sheet: Summary
+# rows: r1..r5
+# cols: c1..c2
+A1   "Result"  @header
+B1   blank  @header
+A2   "Operating profit, all three years"  @label
+B2   =SUM(Plan!B8:D8)  @output fmt:currency0 style:headline
+A3   "Margin in the final year"  @label
+B3   =Plan!D8/Plan!D4  @output fmt:percent1
+A4   "Final year"  @label
+B4   =IF(FinalMargin>0.3,"On target","Below target")  @output
+A5   "Bikes at stations match the fleet"  @label
+B5   =SUM(Stations[Bikes])=BikesStart  @check

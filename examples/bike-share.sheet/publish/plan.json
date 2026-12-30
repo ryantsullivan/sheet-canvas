@@ -1,0 +1,34 @@
+{
+  "format": "sheet-range.v1",
+  "name": "plan",
+  "title": "Revenue and profit",
+  "source": {
+    "workbook": "examples/bike-share.sheet",
+    "range": "Plan!A1:D8",
+    "hash": "sha256-99e7259885ce61e6fd5053cde89edc44"
+  },
+  "columns": [
+    { "name": "Year", "type": "text" },
+    { "name": "2027", "type": "number", "format": "#,##0" },
+    { "name": "2028", "type": "number", "format": "#,##0" },
+    { "name": "2029", "type": "number", "format": "#,##0" }
+  ],
+  "rows": [
+    ["Bikes in service", 400, 550, 700],
+    ["Rides", 462000, 635250, 808500],
+    ["Revenue", 1108800, 1524600, 1940400],
+    ["Bike costs", 460000, 632500, 805000],
+    ["Fixed costs", 480000, 480000, 480000],
+    ["Total cost", 940000, 1112500, 1285000],
+    ["Operating profit", 168800, 412100, 655400]
+  ],
+  "formats": [
+    [null, null, null, null],
+    [null, null, null, null],
+    [null, "$#,##0;($#,##0)", "$#,##0;($#,##0)", "$#,##0;($#,##0)"],
+    [null, "$#,##0;($#,##0)", "$#,##0;($#,##0)", "$#,##0;($#,##0)"],
+    [null, "$#,##0;($#,##0)", "$#,##0;($#,##0)", "$#,##0;($#,##0)"],
+    [null, "$#,##0;($#,##0)", "$#,##0;($#,##0)", "$#,##0;($#,##0)"],
+    [null, "$#,##0;($#,##0)", "$#,##0;($#,##0)", "$#,##0;($#,##0)"]
+  ]
+}

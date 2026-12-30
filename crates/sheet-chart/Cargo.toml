@@ -1,0 +1,13 @@
+[package]
+name = "sheet-chart"
+description = "Draws a workbook's charts as SVG, with the places a pointer can rest on. No I/O, so the page and the engine draw the same picture."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sheet-kit = { path = "../sheet-kit" }
+sheet-model = { path = "../sheet-model" }

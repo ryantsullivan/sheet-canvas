@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "timeline.v1.schema.json",
+  "title": "<scene>.timeline.json",
+  "description": "When and how the elements of one animated scene move. See docs/MOTION.md. Fields that are not listed are allowed and kept.",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "tracks": {
+      "type": "object",
+      "description": "By the data-dc-id that the scene's source gives the element.",
+      "additionalProperties": {
+        "$ref": "#/$defs/track"
+      }
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/numbers"
+        },
+        "y": {
+          "$ref": "#/$defs/numbers"
+        },
+        "zoom": {
+          "$ref": "#/$defs/zoom"
+        },
+        "rotate": {
+          "$ref": "#/$defs/numbers"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "time": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3600,
+      "description": "Seconds from the start of the scene, to the millisecond."
+    },
+    "ease": {
+      "description": "linear, in, out, in-out, back, hold, a name of the kit's, or a cubic Bézier curve.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        }
+      ]
+    },
+    "move": {
+      "type": "object",
+      "required": ["at", "dur"],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/time"
+        },
+        "dur": {
+          "$ref": "#/$defs/time"
+        },
+        "preset": {
+          "type": "string",
+          "description": "fade when missing."
+        },
+        "ease": {
+          "$ref": "#/$defs/ease"
+        },
+        "stagger": {
+          "$ref": "#/$defs/time",
+          "description": "How much later each copy of an element drawn in a loop starts."
+        }
+      }
+    },
+    "numbers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "$ref": "#/$defs/time"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "$ref": "#/$defs/ease"
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 3
+      }
+    },
+    "colours": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "$ref": "#/$defs/time"
+          },
+          {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+          },
+          {
+            "$ref": "#/$defs/ease"
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 3
+      }
+    },
+    "values": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "$ref": "#/$defs/time"
+          },
+          {
+            "type": ["number", "string"]
+          },
+          {
+            "$ref": "#/$defs/ease"
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 3
+      }
+    },
+    "film": {
+      "type": "array",
+      "description": "The pieces of a film, in time order, for an element that is a Film.",
+      "items": {
+        "type": "object",
+        "required": ["src", "at", "out"],
+        "properties": {
+          "src": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The file, by its path in the clip."
+          },
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "in": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Where in the file it starts, in seconds. 0 when missing."
+          },
+          "out": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Where in the file it ends, in seconds."
+          },
+          "gain": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 12,
+            "description": "Decibels that its sound is louder or softer."
+          },
+          "muted": {
+            "type": "boolean",
+            "description": "Leaves its sound out."
+          }
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "properties": {
+        "film": {
+          "$ref": "#/$defs/film"
+        },
+        "enter": {
+          "$ref": "#/$defs/move"
+        },
+        "exit": {
+          "$ref": "#/$defs/move"
+        },
+        "origin": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            },
+            {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "x": {
+          "$ref": "#/$defs/numbers"
+        },
+        "y": {
+          "$ref": "#/$defs/numbers"
+        },
+        "scale": {
+          "$ref": "#/$defs/numbers"
+        },
+        "scaleX": {
+          "$ref": "#/$defs/numbers"
+        },
+        "scaleY": {
+          "$ref": "#/$defs/numbers"
+        },
+        "rotate": {
+          "$ref": "#/$defs/numbers"
+        },
+        "opacity": {
+          "$ref": "#/$defs/part"
+        },
+        "draw": {
+          "$ref": "#/$defs/part"
+        },
+        "blur": {
+          "$ref": "#/$defs/radius"
+        },
+        "fill": {
+          "$ref": "#/$defs/colours"
+        },
+        "stroke": {
+          "$ref": "#/$defs/colours"
+        }
+      },
+      "patternProperties": {
+        "^--": {
+          "$ref": "#/$defs/values"
+        }
+      }
+    },
+    "part": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "$ref": "#/$defs/time"
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          {
+            "$ref": "#/$defs/ease"
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 3
+      }
+    },
+    "radius": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "$ref": "#/$defs/time"
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          {
+            "$ref": "#/$defs/ease"
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 3
+      }
+    },
+    "zoom": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "$ref": "#/$defs/time"
+          },
+          {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1000
+          },
+          {
+            "$ref": "#/$defs/ease"
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 3
+      }
+    }
+  }
+}

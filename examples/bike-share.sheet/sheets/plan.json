@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "columns": [
+    { "range": "A", "size": 180 },
+    { "range": "B:D", "size": 104 }
+  ],
+  "freeze": { "rows": 1, "cols": 1 },
+  "conditional": [{ "range": "B8:D8", "rule": "cell", "op": "less", "value": 0, "style": "loss" }]
+}

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "name": "Tea stall: costs of the season",
+  "sheets": [{ "id": "costs" }, { "id": "notes" }],
+  "watched": ["Costs!B8"],
+  "kit": { "name": "neutral", "version": "0.1.0" }
+}

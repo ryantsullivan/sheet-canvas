@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workbook.schema.json",
+  "title": "workbook.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sheets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "hidden": {
+            "type": "boolean"
+          }
+        },
+        "required": ["id"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "names": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "common.schema.json#/$defs/name"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/range"
+              },
+              {
+                "type": "string",
+                "pattern": "^="
+              }
+            ]
+          },
+          "sheet": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["name", "ref"],
+        "additionalProperties": false
+      }
+    },
+    "moves": {
+      "description": "Another number after every cut and paste, and after a table column got another name.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "watched": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/nameOrRange"
+      },
+      "uniqueItems": true
+    },
+    "kit": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "mode": {
+      "enum": ["auto", "suggest", "direct"]
+    },
+    "state": {
+      "enum": ["draft", "review", "approved"]
+    }
+  },
+  "required": ["version", "name", "sheets"],
+  "additionalProperties": false
+}

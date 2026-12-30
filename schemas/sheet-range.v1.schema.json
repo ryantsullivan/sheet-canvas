@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sheet-range.v1.schema.json",
+  "title": "publish/<name>.json, the sheet-range.v1 format",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "sheet-range.v1"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "workbook": {
+          "type": "string",
+          "minLength": 1
+        },
+        "range": {
+          "$ref": "common.schema.json#/$defs/range"
+        },
+        "hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,64}$"
+        }
+      },
+      "required": ["workbook", "range", "hash"],
+      "additionalProperties": false
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "enum": ["number", "text", "boolean", "date", "mixed"]
+          },
+          "format": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["name", "type"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "common.schema.json#/$defs/value"
+        }
+      }
+    },
+    "formats": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  },
+  "required": ["format", "name", "source", "columns", "rows"],
+  "additionalProperties": false
+}

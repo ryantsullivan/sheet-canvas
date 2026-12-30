@@ -1,0 +1,14 @@
+[package]
+name = "canvas-calc"
+version = "0.1.0"
+description = "Spreadsheet calculation for the canvases that need it: IronCalc behind a small interface, with a dependency graph and shadow copies."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Pinned exactly: an upgrade can change a computed value, so it is always a deliberate change.
+ironcalc_base = "=0.9.1"
+serde.workspace = true
+# Numbers must read back to the last bit, or the page and the engine would disagree.
+serde_json = { workspace = true, features = ["float_roundtrip"] }

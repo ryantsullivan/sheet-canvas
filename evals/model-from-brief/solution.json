@@ -1,0 +1,281 @@
+[
+  [
+    "new_workbook",
+    {
+      "path": "plans/repair-van.sheet",
+      "name": "Cobble & Chain: three-year plan",
+      "sheets": ["Inputs", "Plan", "Summary"]
+    }
+  ],
+  [
+    "write_range",
+    {
+      "path": "plans/repair-van.sheet",
+      "version": "$version",
+      "blocks": [
+        {
+          "at": "Inputs!A1",
+          "values": [["Assumption", "Value", "Source"]],
+          "role": "header"
+        },
+        {
+          "at": "Inputs!A2",
+          "values": [
+            ["Repairs per day, first year", 9, "Owner"],
+            ["Days per year", 240, "Owner"],
+            ["Growth in repairs each year", 0.1, "Owner"],
+            ["Revenue per repair", 65, "Owner"],
+            ["Parts, share of revenue", 0.22, "Owner"],
+            ["Mechanic, first year", 52000, "Owner"],
+            ["Raise each year", 0.04, "Owner"],
+            ["Van lease per year", 7800, "Owner"],
+            ["Insurance per year", 2400, "Owner"]
+          ]
+        },
+        {
+          "at": "Inputs!B4",
+          "values": null,
+          "format": "percent0"
+        },
+        {
+          "at": "Inputs!B6",
+          "values": null,
+          "format": "percent0"
+        },
+        {
+          "at": "Inputs!B8",
+          "values": null,
+          "format": "percent0"
+        },
+        {
+          "at": "Inputs!B5",
+          "values": null,
+          "format": "currency0"
+        },
+        {
+          "at": "Inputs!B7",
+          "values": null,
+          "format": "currency0"
+        },
+        {
+          "at": "Inputs!B9:B10",
+          "values": null,
+          "format": "currency0"
+        }
+      ]
+    }
+  ],
+  [
+    "name_range",
+    {
+      "path": "plans/repair-van.sheet",
+      "version": "$version",
+      "names": [
+        {
+          "name": "RepairsPerDay",
+          "ref": "Inputs!B2"
+        },
+        {
+          "name": "DaysPerYear",
+          "ref": "Inputs!B3"
+        },
+        {
+          "name": "RepairGrowth",
+          "ref": "Inputs!B4"
+        },
+        {
+          "name": "RevenuePerRepair",
+          "ref": "Inputs!B5"
+        },
+        {
+          "name": "PartsShare",
+          "ref": "Inputs!B6"
+        },
+        {
+          "name": "MechanicCost",
+          "ref": "Inputs!B7"
+        },
+        {
+          "name": "Raise",
+          "ref": "Inputs!B8"
+        },
+        {
+          "name": "VanLease",
+          "ref": "Inputs!B9"
+        },
+        {
+          "name": "Insurance",
+          "ref": "Inputs!B10"
+        }
+      ]
+    }
+  ],
+  [
+    "write_range",
+    {
+      "path": "plans/repair-van.sheet",
+      "version": "$version",
+      "blocks": [
+        {
+          "at": "Plan!A1",
+          "values": [["Year"]],
+          "role": "header"
+        },
+        {
+          "at": "Plan!B1",
+          "values": [[2027, "=B1+1", "=C1+1"]],
+          "role": "header",
+          "format": "year"
+        },
+        {
+          "at": "Plan!A2",
+          "values": [
+            ["Repairs"],
+            ["Revenue"],
+            ["Parts"],
+            ["Mechanic"],
+            ["Van lease"],
+            ["Insurance"],
+            ["Total cost"],
+            ["Profit"],
+            ["Costs tie to profit"]
+          ]
+        },
+        {
+          "at": "Plan!B2",
+          "values": "=RepairsPerDay*DaysPerYear",
+          "format": "integer"
+        },
+        {
+          "at": "Plan!C2:D2",
+          "values": "=B2*(1+RepairGrowth)",
+          "format": "integer"
+        },
+        {
+          "at": "Plan!B3:D3",
+          "values": "=B2*RevenuePerRepair",
+          "format": "currency0"
+        },
+        {
+          "at": "Plan!B4:D4",
+          "values": "=B3*PartsShare",
+          "format": "currency0"
+        },
+        {
+          "at": "Plan!B5",
+          "values": "=MechanicCost",
+          "format": "currency0"
+        },
+        {
+          "at": "Plan!C5:D5",
+          "values": "=B5*(1+Raise)",
+          "format": "currency0"
+        },
+        {
+          "at": "Plan!B6:D6",
+          "values": "=VanLease",
+          "format": "currency0"
+        },
+        {
+          "at": "Plan!B7:D7",
+          "values": "=Insurance",
+          "format": "currency0"
+        },
+        {
+          "at": "Plan!B8:D8",
+          "values": "=SUM(B4:B7)",
+          "role": "total",
+          "format": "currency0"
+        },
+        {
+          "at": "Plan!B9:D9",
+          "values": "=B3-B8",
+          "role": "output",
+          "format": "currency0"
+        },
+        {
+          "at": "Plan!B10:D10",
+          "values": "=ROUND(B9-(B3-B4-B5-B6-B7),2)=0",
+          "role": "check"
+        },
+        {
+          "at": "Summary!A1",
+          "values": [["Result", ""]],
+          "role": "header"
+        },
+        {
+          "at": "Summary!A2",
+          "values": [["Profit, all three years", "=SUM(Plan!B9:D9)"]],
+          "format": "currency0"
+        }
+      ]
+    }
+  ],
+  [
+    "name_range",
+    {
+      "path": "plans/repair-van.sheet",
+      "version": "$version",
+      "names": [
+        {
+          "name": "TotalProfit",
+          "ref": "Summary!B2",
+          "watch": true
+        }
+      ]
+    }
+  ],
+  [
+    "set_style",
+    {
+      "path": "plans/repair-van.sheet",
+      "version": "$version",
+      "cells": [
+        {
+          "range": "Summary!B2",
+          "role": "output"
+        }
+      ],
+      "layout": [
+        {
+          "sheet": "Inputs",
+          "columns": {
+            "A": 220
+          }
+        },
+        {
+          "sheet": "Plan",
+          "columns": {
+            "A": 180
+          }
+        },
+        {
+          "sheet": "Summary",
+          "columns": {
+            "A": 200
+          }
+        }
+      ]
+    }
+  ],
+  [
+    "audit",
+    {
+      "path": "plans/repair-van.sheet"
+    }
+  ],
+  [
+    "look",
+    {
+      "path": "plans/repair-van.sheet",
+      "range": "Inputs"
+    }
+  ],
+  [
+    "look",
+    {
+      "path": "plans/repair-van.sheet",
+      "range": "Plan"
+    }
+  ]
+]

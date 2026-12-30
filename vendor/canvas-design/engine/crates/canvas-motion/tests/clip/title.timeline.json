@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "tracks": {
+    "rule": {
+      "enter": { "at": 0.2, "dur": 0.6, "preset": "grow-right" }
+    },
+    "title": {
+      "enter": { "at": 0.4, "dur": 0.7, "preset": "rise" },
+      "exit": { "at": 7.4, "dur": 0.5, "preset": "rise" }
+    },
+    "subtitle": {
+      "enter": { "at": 0.8, "dur": 0.7, "preset": "rise" },
+      "exit": { "at": 7.5, "dur": 0.4 }
+    }
+  }
+}

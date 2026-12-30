@@ -1,0 +1,24 @@
+# sheet: Plan
+# rows: r1..r9
+# cols: c1..c4
+A1   "Year"  @header
+B1   2027  @header fmt:year
+C1   =B1+1  @header fmt:year fill:C1:D1
+A2   "Loaves"  @label
+B2   =LoavesPerDay*OpenDays  @calc fmt:integer
+C2   =B2*(1+LoafGrowth)  @calc fmt:integer fill:C2:D2
+A3   "Revenue"  @label
+B3   =B2*PricePerLoaf  @calc fmt:currency0 fill:B3:D3
+A4   "Ingredients"  @label
+B4   =B2*IngredientsPerLoaf  @calc fmt:currency0 fill:B4:D4
+A5   "Staff"  @label
+B5   =StaffCost  @link fmt:currency0
+C5   =B5*(1+PayRise)  @calc fmt:currency0 fill:C5:D5
+A6   "Rent"  @label
+B6   =Rent  @link fmt:currency0 fill:B6:D6
+A7   "Total cost"  @label
+B7   =SUM(B4:B6)  @total fmt:currency0 fill:B7:D7
+A8   "Profit"  @label
+B8   =B3-B7  @output fmt:currency0 fill:B8:D8
+A9   "Costs tie to profit"  @label
+B9   =ROUND(B8-(B3-B4-B5-B6),2)=0  @check fill:B9:D9

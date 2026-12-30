@@ -1,0 +1,40 @@
+[package]
+name = "canvas-engine"
+version = "0.5.11"
+description = "The shared local engine of the canvas plugins: a stdio MCP server, the canvas page server, live Yjs documents and rendering."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+# What the tests of a canvas use to stop a save halfway (src/testing.rs). Only for `dev-dependencies`.
+testing = []
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+base64.workspace = true
+futures-util.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+notify.workspace = true
+rand.workspace = true
+resvg.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+yrs.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_UI_Shell", "Wdk_System_Threading"] }
+
+[dev-dependencies]
+canvas-engine = { path = ".", features = ["testing"] }
+tokio = { workspace = true, features = ["test-util"] }
+tokio-tungstenite = "0.28"
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_Console"] }

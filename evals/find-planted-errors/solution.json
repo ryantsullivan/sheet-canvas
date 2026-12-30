@@ -1,0 +1,28 @@
+[
+  [
+    "open_workbook",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "audit",
+    {
+      "path": "plans/bakery.sheet"
+    }
+  ],
+  [
+    "read_range",
+    {
+      "path": "plans/bakery.sheet",
+      "range": "Plan"
+    }
+  ],
+  [
+    "read_range",
+    {
+      "path": "plans/bakery.sheet",
+      "range": "Summary"
+    }
+  ]
+]

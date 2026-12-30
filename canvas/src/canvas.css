@@ -1,0 +1,2151 @@
+/* The page around the grid. The frame, the menus and the buttons come from @canvas/design. */
+html,
+body,
+#root {
+  height: 100%;
+}
+.sc-page {
+  height: 100%;
+}
+.sc-page > .dc-shell {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sc-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.sc-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  outline: none;
+  border-top: 1px solid var(--color-border);
+}
+.sc-beside {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.sc-sheet {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.sc-dashboard {
+  overflow: auto;
+  background: var(--color-bg);
+}
+/* A line at its top says that the keys scroll it. A frame around all of it would shout. */
+.sc-dashboard:focus-visible {
+  /* What high contrast shows, where there are no shadows. */
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  box-shadow: inset 0 2px var(--color-focus);
+}
+
+/* Beside the sheet, or over it where there is no room for both. */
+/* The panels end where the tabs do, above the status bar. The shared rule that keeps clear of it is for a
+   panel of the window's height, and would push these up under the top bar. */
+.sc-page .dc-side-panel[data-mode='panel'] {
+  bottom: 0 !important;
+}
+.sc-page .sc-rules {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  flex: none;
+  width: 340px;
+  padding: 0 var(--space-4) var(--space-4);
+  border-left: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  box-shadow: none;
+}
+@media (max-width: 800px) {
+  .sc-page .sc-rules {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 40;
+    width: min(340px, 100%);
+    box-shadow: var(--shadow-lg);
+  }
+}
+.sc-rules .dc-side-panel-header {
+  flex: none;
+  background: inherit;
+}
+.sc-rules p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.sc-rules ul {
+  margin: 0 calc(-1 * var(--space-2));
+  padding: 0;
+  list-style: none;
+}
+.sc-rule {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+}
+.sc-rule:hover,
+.sc-rule:focus-within {
+  background: var(--color-surface-sunken);
+}
+.sc-rule-open {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sc-rule-open:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.sc-rule-words {
+  min-width: 0;
+}
+.sc-rule-words > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-rule-words > span + span {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.sc-rule .dc-icon-button {
+  opacity: 0;
+}
+.sc-rule:hover .dc-icon-button,
+.sc-rule:focus-within .dc-icon-button {
+  opacity: 1;
+}
+.sc-rule:is(:hover, :focus-within) .dc-icon-button:disabled {
+  opacity: 0.3;
+}
+@media (hover: none) {
+  .sc-rule .dc-icon-button {
+    opacity: 1;
+  }
+}
+.sc-sample {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 3px;
+  box-sizing: border-box;
+  width: 48px;
+  height: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.sc-rule-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.sc-rule-form label:not(.dc-check),
+.sc-rule-form legend {
+  display: block;
+  padding: 0;
+  margin-bottom: var(--space-1);
+  font-weight: 500;
+}
+.sc-rule-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sc-rule-field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+/* Its words end before the arrow. */
+select.dc-field.sc-rule-field {
+  padding-right: 26px;
+  overflow: clip;
+  overflow-clip-margin: content-box;
+}
+textarea.sc-rule-field {
+  height: auto;
+  padding: var(--space-1) var(--space-2);
+  line-height: 1.4;
+  resize: vertical;
+}
+.sc-rule-field:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+.sc-rule-field[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+.sc-rule-form .sc-rule-problem {
+  margin-top: var(--space-1);
+  color: var(--color-danger);
+  font-size: var(--size-xs);
+}
+.sc-rule-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.sc-rule-form .sc-rule-choice {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+.sc-rule-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.sc-rule-choice input:checked + .sc-sample {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.sc-rule-choice input:focus-visible + .sc-sample {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.sc-rule-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+.sc-choice-colors {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-choice-colors li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8rem;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sc-choice-colors .sg-pill {
+  justify-self: start;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-rule-form .sc-rule-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 400;
+}
+.sc-rule-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* How a figure came to be: beside the sheet, or over it where there is no room for both. */
+.sc-aside {
+  display: contents;
+}
+.sc-page .sc-explain {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  flex: none;
+  width: 340px;
+  border: solid var(--color-border);
+  border-width: 1px 0 0 1px;
+  background: var(--color-canvas);
+  box-shadow: none;
+}
+.sc-explain .dc-side-panel-header {
+  flex: none;
+  background: inherit;
+}
+.sc-explain > * {
+  flex: none;
+}
+@media (max-width: 999px) {
+  .sc-page .sc-explain {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 40;
+    width: min(340px, 100%);
+    box-shadow: var(--shadow-lg);
+  }
+}
+.sc-explain :is(h3, h4, p, ul) {
+  margin: 0;
+}
+.sc-explain h3 {
+  outline: none;
+  font-size: var(--size-body);
+  font-weight: 600;
+  text-wrap: balance;
+}
+.sc-explain :is(h4, summary) {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 500;
+}
+/* The browser's own triangle looks different in each. */
+:is(.sc-explain, .sc-left-behind) summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: fit-content;
+  border-radius: var(--radius-sm);
+  list-style: none;
+  cursor: pointer;
+}
+:is(.sc-explain, .sc-left-behind) summary::-webkit-details-marker {
+  display: none;
+}
+:is(.sc-explain, .sc-left-behind) summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+}
+:is(.sc-explain, .sc-left-behind) details[open] > summary svg,
+.sc-left-behind[open] > summary svg {
+  rotate: 90deg;
+}
+.sc-explain summary {
+  padding: var(--space-1) 0;
+}
+.sc-explain section,
+.sc-explain details {
+  margin-top: var(--space-2);
+}
+.sc-explain p {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+.sc-explain .sc-explain-value {
+  color: var(--color-text);
+  font-size: var(--size-h3);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-tight);
+}
+.sc-explain .sc-link {
+  align-self: flex-start;
+  text-align: left;
+}
+.sc-explain .sc-link.sc-cited {
+  display: inline;
+}
+.sc-check li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+.sc-check li > svg {
+  margin-top: 2px;
+}
+.sc-check li p {
+  color: var(--color-text);
+}
+.sc-check-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  color: var(--color-text-muted);
+}
+.sc-check-old {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.sc-explain .sc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.sc-back svg {
+  transform: rotate(180deg);
+}
+.sc-explain code {
+  display: block;
+  margin-top: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--size-xs);
+  /* `>=` is typed as it reads in Excel. */
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+.sc-explain ul {
+  margin: 0 calc(-1 * var(--space-2));
+  padding: 0;
+  list-style: none;
+}
+.sc-explain-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sc-explain-row:hover {
+  background: var(--color-surface-sunken);
+}
+.sc-explain-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.sc-explain-row svg {
+  color: var(--color-text-muted);
+}
+.sc-explain-name {
+  overflow-wrap: anywhere;
+}
+.sc-explain-shows {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sc-explain-under {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  overflow-wrap: anywhere;
+}
+.sc-explain-error {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.sc-explain-error > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-danger);
+}
+/* Beside a cell with an error or a value typed over a formula, inside the grid. */
+.sc-cell-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 304px;
+  max-width: calc(100% - 12px);
+  box-sizing: border-box;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  font-size: var(--size-sm);
+}
+.sc-cell-card[hidden] {
+  display: none;
+}
+/* Long texts and formulas are cut, so the buttons stay in view. */
+.sc-cell-card p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+.sc-cell-card .sc-cell-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.sc-cell-title strong {
+  font-weight: 600;
+}
+.sc-cell-title span {
+  color: var(--color-danger);
+  font-size: var(--size-xs);
+}
+/* A link is one line, and only as wide as it says. */
+.sc-cell-card[data-link] {
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  max-width: min(360px, calc(100% - 12px));
+  padding: var(--space-1);
+}
+.sc-cell-card[data-link='some'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+.sc-cell-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  height: 24px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.sc-cell-link:hover {
+  text-decoration: underline;
+}
+.sc-cell-link svg {
+  flex: none;
+}
+.sc-cell-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-cell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+.sc-empty {
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+}
+
+/* In the place of a workbook that does not open. */
+.sc-unopened {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-3);
+  max-width: 480px;
+  min-height: 80vh;
+  margin: 0 auto;
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+}
+.sc-unopened h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+}
+.sc-unopened p {
+  margin: 0;
+}
+.sc-unopened div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.sc-unopened a:not(.dc-button) {
+  color: var(--color-text);
+}
+.sc-unopened .dc-button {
+  text-decoration: none;
+}
+
+.sc-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
+}
+.sc-tablist {
+  display: flex;
+  align-self: stretch;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  margin-top: -1px;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-width: 0 1px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--size-sm);
+  white-space: nowrap;
+  cursor: default;
+}
+.sc-tab:hover {
+  color: var(--color-text);
+}
+.sc-tab[aria-selected='true'] {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  box-shadow: inset 0 -2px var(--color-accent);
+  color: var(--color-text);
+  font-weight: 500;
+}
+.sc-tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.sc-tab-claude {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-claude);
+}
+.sc-rename {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 0 var(--space-1);
+  background: var(--color-surface);
+}
+.sc-rename-field {
+  height: 26px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-focus);
+  border-radius: var(--radius-sm);
+  outline: 1px solid var(--color-focus);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--size-sm);
+}
+.sc-rename-field[aria-invalid] {
+  border-color: var(--color-danger);
+  outline-color: var(--color-danger);
+}
+.sc-rename-problem:not(:empty) {
+  padding: 0 var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--size-xs);
+  white-space: nowrap;
+}
+
+.sc-page .dc-status-claude {
+  margin-right: 0;
+}
+.sc-page .dc-status-right {
+  margin-left: auto;
+}
+.sc-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+/* Under a field, as a button of its own. */
+.sc-chart-label ~ .sc-link,
+.sc-rules .sc-link {
+  min-height: 24px;
+}
+.sc-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.sc-refused {
+  color: var(--color-danger);
+}
+.sc-refused:empty {
+  display: none;
+}
+.sc-busy:not(:empty)::after {
+  content: '…';
+}
+.sc-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.sc-summary {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sc-summary > div {
+  display: flex;
+  gap: var(--space-1);
+}
+.sc-summary dd {
+  margin: 0;
+  color: var(--color-text);
+}
+@media (max-width: 640px) {
+  .sc-summary > div:not(:last-child) {
+    display: none;
+  }
+}
+
+.sc-format {
+  display: flex;
+  align-items: center;
+  /* A second line where a panel or a narrow window leaves no room for one, so that all stay in reach. */
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+.sc-format > * {
+  flex: none;
+}
+.sc-format button:disabled,
+.sc-format button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+.sc-pick {
+  justify-content: space-between;
+  width: 132px;
+}
+.sc-pick[data-narrow] {
+  width: 62px;
+}
+.sc-pick span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A picture of the digits rather than words, so it stays out of the button's name. */
+.sc-decimals::before {
+  content: attr(data-digits);
+  font-size: var(--size-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.sc-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+/* What a colour does to a cell. */
+.sc-sample {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 20px;
+  margin-right: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+.sc-swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 28px);
+  padding: 0 var(--space-1) var(--space-1);
+}
+.sc-swatches .dc-menu-item {
+  position: relative;
+  justify-content: center;
+  width: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+.sc-swatches .dc-menu-check {
+  display: none;
+}
+.sc-swatches .dc-menu-label {
+  flex: none;
+  display: grid;
+}
+.sc-swatches .sc-swatch {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-color: color-mix(in srgb, var(--color-text) 22%, transparent);
+  border-radius: var(--radius-sm);
+}
+.sc-swatch-choice[data-on] .sc-swatch {
+  box-shadow:
+    0 0 0 2px var(--color-surface-raised),
+    0 0 0 4px var(--color-accent);
+}
+/* The card of an export stands clear of the tabs. */
+.dc-shell {
+  --dc-export-foot: 48px;
+}
+
+/* Kinds of chart, each as it looks. */
+svg.sc-chart-kind {
+  width: 40px;
+  height: 28px;
+  fill: var(--color-accent);
+}
+svg.sc-chart-kind [data-second] {
+  fill: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+svg.sc-chart-kind [data-line] {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* What a chart is, beside the sheet. */
+.sc-chart-kinds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+}
+.sc-rule-form .sc-chart-kinds label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 400;
+  cursor: pointer;
+}
+.sc-chart-kinds label:hover {
+  background: var(--color-surface-sunken);
+}
+.sc-chart-kinds input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.sc-rule-form .sc-chart-kinds label:has(:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+.sc-chart-kinds label:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+fieldset:disabled .sc-chart-kinds label {
+  opacity: 0.5;
+  cursor: default;
+}
+.sc-chart-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 500;
+}
+.sc-rules .sc-chart-series {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+.sc-chart-series li {
+  display: grid;
+  gap: var(--space-1);
+}
+.sc-chart-series li > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-rules .sc-chart-colors {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+.sc-chart-colors li {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sc-chart-colors li > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dc-dialog.sc-ask {
+  width: min(420px, calc(100vw - 2 * var(--space-4)));
+}
+.sc-ask form {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+.sc-ask label {
+  font-weight: 600;
+}
+.sc-ask p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.sc-ask-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 32px;
+}
+.sc-ask-end .sc-swatch {
+  display: inline-block;
+  width: 32px;
+  height: 20px;
+}
+.sc-format-choice {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.sc-example {
+  max-width: 180px;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.sc-home .dc-home {
+  flex: none;
+  width: 100%;
+  min-height: 0;
+}
+.sc-home[data-over] {
+  outline: 2px dashed var(--color-focus);
+  outline-offset: -8px;
+}
+.sc-home-import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.sc-home-import p {
+  margin: 0;
+}
+
+.sc-find {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  flex-wrap: wrap;
+  position: relative;
+  /* The cross keeps its corner when the rest takes another line. */
+  padding: var(--space-1) 40px var(--space-1) var(--space-2);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: var(--size-sm);
+}
+.sc-find > * {
+  flex: none;
+}
+.sc-find-by {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--space-1);
+}
+.sc-find-field {
+  width: 200px;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+.sc-find-field:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+.sc-find-count {
+  min-width: 96px;
+  padding: 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sc-find-all {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-1);
+}
+.sc-find .sc-find-close {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-2);
+}
+
+/* A sheet prints as pages that are drawn for it, and nothing of the app. */
+.sc-print {
+  display: none;
+}
+@media print {
+  body:has(> .sc-print) {
+    height: auto;
+    overflow: visible;
+    background: none;
+  }
+  body:has(> .sc-print) > :not(.sc-print) {
+    display: none !important;
+  }
+  .sc-print {
+    display: block;
+    color: #1a1a1a;
+    font-size: 11px;
+    print-color-adjust: exact;
+  }
+  .sc-print svg {
+    display: block;
+    font-family: inherit;
+  }
+  .sc-print-page {
+    position: relative;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .sc-print-page:last-child {
+    break-after: auto;
+  }
+  .sc-print-page > p {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0 0;
+    color: #6b6b6b;
+  }
+}
+
+/* A dashboard prints by itself, over as many pages as it takes. */
+@media print {
+  html:has(.sc-page[data-dashboard]),
+  html:has(.sc-page[data-dashboard]) :is(body, #root),
+  .sc-page[data-dashboard],
+  .sc-page[data-dashboard] > .dc-shell,
+  .sc-page[data-dashboard] :is(.sc-body, .sc-main, .sc-dashboard) {
+    display: block;
+    height: auto;
+    overflow: visible;
+    border: 0;
+  }
+  .sc-page[data-dashboard] .dc-shell > :not(.sc-body),
+  .sc-page[data-dashboard] .sc-scenarios,
+  .sc-page[data-dashboard] .sc-explain,
+  .sc-page[data-dashboard] .sc-review,
+  .sc-page[data-dashboard] .sc-walk-layer,
+  .sc-page[data-dashboard] .sc-tabs {
+    display: none;
+  }
+}
+
+/* The menu of a table's header. */
+.sc-header-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 264px;
+  max-height: var(--radix-popover-content-available-height);
+  padding: var(--space-2);
+  font-size: var(--size-md);
+}
+.sc-header-menu .dc-menu-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+}
+.sc-header-menu .dc-menu-item:hover {
+  background: var(--color-surface-hover);
+}
+.sc-header-menu .dc-menu-item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.sc-header-menu hr {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-border);
+}
+.sc-header-menu form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+}
+.sc-header-menu p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.sc-header-menu .sc-rule-problem {
+  color: var(--color-danger);
+}
+/* The browser's own cross has a color of its own. */
+.sc-header-menu input[type='search']::-webkit-search-cancel-button {
+  display: none;
+}
+.sc-values {
+  max-height: 220px;
+  min-height: 64px;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.sc-rule-form .sc-value {
+  display: flex;
+  margin: 0;
+  font-weight: 400;
+  align-items: center;
+  gap: var(--space-2);
+  height: 26px;
+  padding: 0 var(--space-2);
+  content-visibility: auto;
+  contain-intrinsic-height: 26px;
+}
+.sc-value:hover {
+  background: var(--color-surface-hover);
+}
+.sc-value input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+.sc-value span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-value-blank {
+  color: var(--color-text-muted);
+}
+
+/* A picture in a menu, in the middle of its line. */
+.sc-menu-picture {
+  display: inline-flex;
+}
+/* A long menu scrolls in a low window. */
+.dc-menu[data-radix-menu-content] {
+  max-height: var(
+    --radix-context-menu-content-available-height,
+    var(--radix-dropdown-menu-content-available-height)
+  );
+  overflow-y: auto;
+}
+
+/* A panel about the whole workbook stands beside the sheet and its tabs. */
+.sc-scenarios {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  /* As wide as every other panel, until the person wants more scenarios side by side. */
+  width: 340px;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  overflow: hidden auto;
+  border: solid var(--color-border);
+  border-width: 1px 0 0 1px;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+  outline: none;
+}
+.sc-scenarios[data-wide] {
+  width: max-content;
+  min-width: 340px;
+  max-width: min(60%, 760px);
+}
+.sc-scenarios[hidden] {
+  display: none;
+}
+.sc-what-if {
+  display: contents;
+}
+.sc-what-if-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  outline: none;
+}
+.sc-what-if-view[hidden] {
+  display: none;
+}
+/* The words take the width that the table has, and never make the panel wider. */
+.sc-what-if-view > :not(.sc-scenarios-scroll) {
+  flex: none;
+  width: 0;
+  min-width: 100%;
+}
+@media (max-width: 999px) {
+  .sc-scenarios,
+  .sc-scenarios[data-wide] {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 15;
+    max-width: 100%;
+    box-shadow: var(--shadow-lg);
+  }
+}
+.sc-scenarios p,
+.sc-scenarios ul {
+  margin: 0;
+}
+.sc-scenarios-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1);
+}
+.sc-scenarios-head h2 {
+  margin: 0;
+  font-size: var(--size-md);
+  font-weight: 600;
+}
+.sc-check h3 {
+  font-size: var(--size-sm);
+}
+.sc-what-if-views {
+  flex: none;
+  display: flex;
+  gap: var(--space-1);
+  margin-right: auto;
+}
+.sc-what-if-views button {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.sc-what-if-views button:hover {
+  color: var(--color-text);
+}
+.sc-what-if-views button[aria-selected='true'] {
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-weight: 600;
+}
+.sc-scenarios-empty,
+.sc-scenarios-scroll > p {
+  color: var(--color-text-muted);
+  line-height: var(--leading-body);
+}
+.sc-scenarios-scroll {
+  flex: none;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.sc-scenarios-scroll:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.sc-scenarios-scroll > p {
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+}
+.sc-scenarios table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sc-scenarios :is(th, td) {
+  min-width: 60px;
+  padding: var(--space-1) 6px;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 400;
+  text-align: right;
+  vertical-align: top;
+}
+.sc-scenarios tbody:last-child tr:last-child > * {
+  border-bottom: 0;
+}
+.sc-scenarios thead th {
+  font-weight: 600;
+  vertical-align: middle;
+}
+/* Words that are as wide as the table stay in sight while it scrolls, too. */
+.sc-scenarios-stay {
+  position: sticky;
+  left: 6px;
+  display: inline-block;
+}
+/* What a row is stays in sight while the scenarios scroll. */
+.sc-scenarios tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 104px;
+  min-width: 96px;
+  max-width: 104px;
+  overflow-wrap: anywhere;
+  background: var(--color-surface);
+  text-align: left;
+}
+.sc-scenarios tr > .sc-scenarios-group {
+  padding-top: var(--space-2);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 600;
+}
+.sc-scenarios small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+.sc-scenarios td small span {
+  display: block;
+  white-space: nowrap;
+}
+.sc-row-name {
+  position: relative;
+}
+/* Beside the address, so that the name has the whole width. */
+.sc-row-name > button:not(:first-child) {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+}
+.sc-row-name > button:not(:only-child) small {
+  padding-right: 24px;
+}
+.sc-row-name > button:first-child {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.sc-row-name > button:first-child:hover {
+  text-decoration: underline;
+}
+.sc-scenarios :is(button, input, textarea):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.sc-scenarios input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 76px;
+  height: 24px;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: right;
+}
+.sc-scenarios td input {
+  width: 0;
+  min-width: 100%;
+}
+.sc-scenarios input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+.sc-scenarios td input:not(:placeholder-shown) {
+  background: var(--color-accent-soft);
+  font-weight: 600;
+}
+.sc-scenarios input:hover:not(:read-only) {
+  border-color: var(--color-border-strong);
+}
+.sc-scenarios input[aria-invalid] {
+  border-color: var(--color-danger);
+}
+.sc-scenario-name {
+  width: 0;
+  min-width: 122px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.sc-scenario-name input {
+  border-color: transparent;
+  background: none;
+}
+.sc-scenarios tr > .sc-scenarios-add {
+  color: var(--color-text-muted);
+  max-width: none;
+}
+.sc-scenario-none {
+  color: var(--color-text-muted);
+}
+.sc-scenarios td[data-old] {
+  opacity: 0.55;
+}
+.sc-scenario-about {
+  display: grid;
+  gap: var(--space-1);
+}
+.sc-scenario-about h3 {
+  margin: 0;
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+.sc-scenario-about ul {
+  padding-left: var(--space-4);
+}
+.sc-scenario-problem {
+  color: var(--color-danger);
+}
+.sc-scenario-problem .sc-link {
+  color: inherit;
+}
+.sc-scenario-about textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+.sc-goal,
+.sc-goal form,
+.sc-goal-found {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+.sc-goal h3 {
+  margin: 0 auto 0 0;
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+.sc-goal-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sc-goal-field label {
+  flex: none;
+  color: var(--color-text-muted);
+}
+.sc-goal form label {
+  width: 84px;
+}
+.sc-goal-field:has(h3) {
+  flex-wrap: wrap;
+}
+.sc-goal-field h3 {
+  flex: 1 0 100%;
+}
+.sc-goal-field select {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+}
+.sc-goal-field > :is(input, label + select) {
+  flex: 1 1 0;
+}
+.sc-goal h3 ~ select {
+  flex: none;
+}
+.sc-scenarios .sc-goal-field input {
+  height: 28px;
+  padding: 0 var(--space-2);
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+.sc-goal-found {
+  justify-items: start;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+.sc-goal-found[data-old] > p:first-child,
+.sc-goal table[data-old] tbody {
+  opacity: 0.55;
+}
+.sc-goal-found ul {
+  padding-left: var(--space-4);
+}
+/* The bar lies under the numbers of its row, over the whole width of both columns. */
+.sc-goal tbody tr {
+  position: relative;
+}
+.sc-goal tbody :is(th, td) {
+  padding-bottom: var(--space-3);
+}
+.sc-goal .sc-driver-bar {
+  position: absolute;
+  right: var(--space-2);
+  bottom: 5px;
+  left: 116px;
+  height: 4px;
+  margin: 0;
+}
+.sc-driver-bar i {
+  position: absolute;
+  height: 100%;
+  border-radius: 1px;
+}
+.sc-driver-key {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-1);
+  border-radius: 1px;
+}
+.sc-goal [data-end='less'] {
+  background: var(--color-chart-5);
+}
+.sc-goal [data-end='more'] {
+  background: var(--color-chart-1);
+}
+
+/* The review panel: suggestions and comments beside the sheet. */
+.sc-review {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 340px;
+  padding: var(--space-3) var(--space-4);
+  overflow: hidden auto;
+  border: solid var(--color-border);
+  border-width: 1px 0 0 1px;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+}
+.sc-review[hidden] {
+  display: none;
+}
+/* The place and the beginning of a comment that is done with, on one line. */
+.sc-resolved {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  text-align: left;
+}
+.sc-review-threads {
+  display: contents;
+}
+.sc-review > *,
+.sc-review-threads > * {
+  flex: none;
+}
+/* What the shared parts say about their own paragraphs goes before this. */
+:where(.sc-review) p {
+  margin: 0;
+}
+@media (max-width: 999px) {
+  .sc-review {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 15;
+    max-width: 100%;
+    box-shadow: var(--shadow-lg);
+  }
+}
+.sc-review .dc-sent-to-claude {
+  margin-bottom: var(--space-2);
+}
+.sc-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+}
+.sc-review-head:not(:first-child) {
+  margin-top: var(--space-3);
+}
+.sc-review-head h2 {
+  margin: 0;
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+.sc-review-head:first-child h2 {
+  font-size: var(--size-md);
+}
+.sc-review-empty {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+.sc-review-all {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.sc-suggestion {
+  position: static;
+  box-sizing: border-box;
+  width: 100%;
+}
+.sc-suggestion .dc-comment-time {
+  font-weight: 400;
+}
+.sc-review button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+.sc-changes {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-changes > li {
+  display: grid;
+  gap: 2px;
+}
+.sc-change-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.sc-change-place {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+.sc-change-cell {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+}
+.sc-change-at,
+.sc-change-more {
+  color: var(--color-text-muted);
+}
+.sc-change-at {
+  flex: none;
+  min-width: 3ch;
+}
+.sc-impact,
+.sc-part {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+.sc-part > div:last-child {
+  display: flex;
+  gap: var(--space-2);
+}
+:is(.sc-review-all, .sc-part) .sc-impact {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sc-impact[data-old] {
+  opacity: 0.6;
+}
+.sc-impact-outputs {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.sc-impact-outputs :is(th, td) {
+  padding: 1px 0 1px var(--space-2);
+  font-weight: 400;
+  text-align: right;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+.sc-impact-outputs th[scope='row'] {
+  padding-left: 0;
+  text-align: left;
+}
+.sc-impact-outputs td:nth-of-type(1) {
+  color: var(--color-text-muted);
+}
+.sc-impact-outputs td:nth-of-type(2) {
+  font-weight: 600;
+}
+.sc-impact-quiet {
+  color: var(--color-text-muted);
+}
+.sc-suggestion > .sc-impact-quiet {
+  margin-top: var(--space-2);
+}
+.sc-impact-bad {
+  color: var(--color-danger);
+}
+.sc-comment-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sc-comment-body > p {
+  margin: 0;
+}
+.sc-comment-body > * + * {
+  margin-top: var(--space-2);
+}
+.sc-comment-body code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+.sc-said-list {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+.sc-hover {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 320px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+  line-height: var(--leading-snug);
+  pointer-events: none;
+}
+.sc-hover p {
+  margin: 0;
+}
+.sc-hover-who {
+  font-weight: 600;
+}
+.sc-hover .sc-hover-body {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow-wrap: anywhere;
+}
+.sc-hover .sc-hover-more {
+  color: var(--color-text-muted);
+}
+.sc-hover .sc-link {
+  justify-self: start;
+  pointer-events: auto;
+}
+.sc-hover [data-author='claude'] .sc-hover-who {
+  color: var(--color-claude);
+}
+
+/* A walkthrough: what a stop is about stands out, and a card beside it says a few words. */
+.sc-main:has(> .sc-walk-layer) {
+  position: relative;
+}
+.sc-walk-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sc-walk-lights {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.sc-walk-veil {
+  fill: var(--color-surface);
+  fill-opacity: 0.6;
+}
+.sc-walk-ring {
+  fill: none;
+  stroke: var(--color-claude);
+  stroke-width: 2;
+}
+.sc-walk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: min(340px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: var(--space-3) var(--space-4);
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-claude);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+  line-height: var(--leading-snug);
+  pointer-events: auto;
+}
+.sc-walk > header,
+.sc-walk > footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sc-walk > header > button {
+  margin: 0 calc(-1 * var(--space-2)) 0 auto;
+}
+.sc-walk-count {
+  color: var(--color-claude);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sc-walk-name {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-walk > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sc-walk .sc-walk-say {
+  font-size: var(--size-md);
+}
+.sc-walk .sc-walk-gone {
+  color: var(--color-text-muted);
+}
+.sc-walk-chip {
+  padding: 0 0.4em;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-claude-soft);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-walk-chip:hover {
+  background: color-mix(in srgb, var(--color-claude) 25%, var(--color-claude-soft));
+}
+.sc-walk-chip:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.sc-walk-where {
+  justify-self: start;
+}
+.sc-walk > footer > button {
+  margin-left: calc(-1 * var(--space-2));
+}
+.sc-walk-steps {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+/* What became of an export stands over the sheet, and not over the panel beside it. */
+@media (min-width: 1000px) {
+  .sc-page:has(.sc-explain, .sc-review:not([hidden])) .dc-export {
+    left: calc((100vw - 340px) / 2);
+  }
+}
+
+/* What the person needs of a new workbook, where the ways to begin were. */
+.sc-draft {
+  flex: none;
+  max-height: 50vh;
+  padding: var(--space-4);
+  overflow: auto;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+}
+.sc-draft[data-over] {
+  background: var(--color-accent-soft);
+}
+.sc-draft form {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 44rem;
+  margin: 0 auto;
+}
+.sc-draft :is(h2, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+.sc-draft h2 {
+  font-size: var(--size-md);
+  font-weight: 600;
+}
+.sc-draft p {
+  color: var(--color-text-muted);
+}
+.sc-draft [role='alert'] {
+  color: var(--color-danger);
+}
+.sc-draft textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 4.75rem;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--size-md);
+  resize: vertical;
+}
+.sc-draft li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.sc-draft-keep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+.sc-draft-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sc-draft-acts [role='status'] {
+  flex: 1;
+  color: var(--color-text-muted);
+}
+
+.sc-left-behind {
+  flex: 1;
+}
+.sc-left-behind ul {
+  max-height: 30vh;
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  overflow: auto;
+}
+
+/* Claude's answer has a ground of its own, which the field would touch. */
+.sc-reply {
+  margin-top: var(--space-2);
+}
+
+/* The notice has a line of its own, since the tools under it are needed while the canvas is stopped. */
+.sc-page .dc-connection-banner-slot {
+  position: static;
+  width: auto;
+  margin-inline: 0;
+}
+.sc-page .dc-connection-banner {
+  justify-content: center;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+.sc-tab[data-dragged] {
+  opacity: 0.5;
+}
+.sc-tab[data-drop='before'] {
+  box-shadow: inset 2px 0 var(--color-accent);
+}
+.sc-tab[data-drop='after'] {
+  box-shadow: inset -2px 0 var(--color-accent);
+}
+
+/* A small window at a high zoom. The cells come first: what the format bar does is in the menus too. */
+@media (max-height: 420px) {
+  .sc-page .sc-format,
+  .sc-page .dc-statusbar:not(:has(.sc-refused:not(:empty), .sc-busy:not(:empty), .sc-notice)) {
+    display: none;
+  }
+  .sc-page .dc-topbar {
+    min-height: 0;
+    height: 36px;
+  }
+}
+
+@media (forced-colors: active) {
+  /* What a color to choose is for is only seen in itself. */
+  .sc-swatch,
+  .sc-sample {
+    forced-color-adjust: none;
+  }
+  .sc-tab[aria-selected='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* A tool with other ways to do the same behind an arrow. */
+.sc-split {
+  display: inline-flex;
+}
+.sc-split > :last-child {
+  width: 18px;
+  min-width: 18px;
+  padding: 0;
+}
+
+/* Any color, by eye. */
+.sc-color-picker {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.sc-color-area,
+.sc-color-hue {
+  position: relative;
+  border-radius: var(--radius-sm);
+  cursor: crosshair;
+  touch-action: none;
+}
+.sc-color-area {
+  height: 160px;
+  background:
+    linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, currentcolor);
+}
+.sc-color-hue {
+  height: 14px;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+.sc-color-area,
+.sc-color-hue,
+.sc-color-handle {
+  forced-color-adjust: none;
+}
+.sc-color-handle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 45%);
+  translate: -50% -50%;
+}
+.sc-ask .sc-ask-end .sc-swatch {
+  width: 28px;
+  height: 20px;
+}
+
+/* Two short fields side by side. */
+.sc-chart-ends {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.sc-rule-form .sc-link + .sc-link {
+  display: block;
+  margin-top: var(--space-1);
+}

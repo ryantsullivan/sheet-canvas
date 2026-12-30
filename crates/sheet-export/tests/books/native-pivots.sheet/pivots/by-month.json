@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "ByMonth",
+  "source": "Trips",
+  "at": "'ByMonth sheet'!B4",
+  "rows": [
+    {
+      "column": "Day",
+      "by": "month"
+    }
+  ],
+  "values": [
+    {
+      "column": "Trips",
+      "as": "sum"
+    }
+  ],
+  "totals": true
+}

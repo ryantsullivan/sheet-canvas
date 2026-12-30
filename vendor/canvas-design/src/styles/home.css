@@ -1,0 +1,1090 @@
+/* The page of all files: a title to begin a new one, and a card for each. */
+
+.dc-home {
+  box-sizing: border-box;
+  min-height: 100vh;
+  /* As wide as the window, so that the margins have the page's menu too. Below the last card there is room
+     for the note about a deleted file. */
+  padding: var(--space-7) max(var(--space-5), 50% - 560px + var(--space-5))
+    calc(var(--space-7) + 3rem);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+.dc-home > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+.dc-home h1 {
+  flex: 1;
+  margin: 0;
+  font-size: var(--size-h2);
+  white-space: nowrap;
+  font-weight: 600;
+}
+.dc-home > header > form:not(.dc-new-file) {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.dc-home > header > form:not(.dc-new-file) p {
+  /* Under the field, and no reason for the form to be wider. */
+  width: 0;
+  min-width: 100%;
+}
+/* Where the header is one line, it does not move for that. */
+@media (min-width: 1100px) {
+  .dc-home:not([data-empty]) > header > form:not(.dc-new-file) {
+    position: relative;
+  }
+  .dc-home:not([data-empty]) > header > form:not(.dc-new-file) p {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+  }
+}
+.dc-home form:not(.dc-new-file) .dc-button {
+  flex: none;
+}
+.dc-home form:not(.dc-new-file) .dc-field {
+  min-width: 0;
+  width: 16rem;
+  height: 32px;
+}
+/* With nothing to list, the way to begin is what the page shows. */
+.dc-home[data-empty] > header {
+  flex-direction: column;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+.dc-home[data-empty] h1 {
+  flex: none;
+  font-size: var(--size-h1);
+}
+.dc-home[data-empty] form:not(.dc-new-file) {
+  justify-content: center;
+  width: 100%;
+}
+.dc-home[data-empty] form:not(.dc-new-file) .dc-field {
+  max-width: 24rem;
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-3);
+  font-size: var(--size-md);
+}
+.dc-home[data-empty] form:not(.dc-new-file) .dc-button {
+  height: 40px;
+}
+.dc-home-none {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.dc-home-find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.dc-home-search {
+  position: relative;
+  flex: 0 1 20rem;
+}
+.dc-home-search input {
+  width: 100%;
+  height: 32px;
+}
+/* In our look: the browser's own cross is blue, or missing. */
+.dc-home-find input::-webkit-search-cancel-button {
+  width: 14px;
+  height: 14px;
+  appearance: none;
+  background: var(--color-text-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  cursor: pointer;
+}
+/* Over the cards, so that they stay where they are. */
+.dc-home-recent {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: min(26rem, calc(100vw - 2 * var(--space-5)));
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+}
+.dc-home :is(.dc-home-recent, .dc-found) h2 {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 500;
+}
+.dc-home-recent h2 {
+  padding: var(--space-1) var(--space-2);
+}
+.dc-home-recent ul,
+.dc-found ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-home-recent a {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  align-items: center;
+  column-gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--size-md);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.dc-home-recent a > svg {
+  grid-row: span 2;
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-muted);
+}
+.dc-home-recent a > span {
+  grid-column: 2;
+}
+.dc-home-recent .dc-file-path {
+  color: var(--color-text-muted);
+}
+.dc-home-recent a:hover,
+.dc-found a:hover {
+  background: var(--color-surface-hover);
+}
+:is(.dc-home-recent, .dc-found) a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* What a search finds inside files: under each file the places in it. */
+.dc-found {
+  margin-top: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-found > ul {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+.dc-found h3 {
+  position: relative;
+  display: flex;
+  /* The button of its menu is higher than the words, which are centered with it and with the icon. */
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  color: var(--color-text);
+  font-size: var(--size-md);
+  font-weight: 600;
+}
+.dc-found h3 > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-muted);
+}
+.dc-found h3 .dc-file-open {
+  display: flex;
+  align-items: baseline;
+  flex: 0 1 auto;
+  gap: var(--space-2);
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+.dc-found h3 :is(span, .dc-file-open > span):not(.dc-file-path, .dc-file-more) {
+  overflow-wrap: anywhere;
+}
+.dc-found h3 .dc-file-path {
+  flex: 1;
+  min-width: 4rem;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+.dc-found li li a {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: var(--space-3);
+  /* Under the title and not its icon. */
+  margin-left: calc(18px + var(--space-2));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.dc-found a strong {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+.dc-found a span {
+  grid-column: 2;
+}
+.dc-found li p {
+  margin: 0 0 0 calc(18px + var(--space-4));
+  padding: var(--space-1) 0;
+}
+.dc-found li > button {
+  margin-left: calc(18px + var(--space-3));
+}
+.dc-found > p {
+  margin: var(--space-3) 0 0;
+}
+.dc-found > p:empty {
+  display: none;
+}
+:is(.dc-found, .dc-command-about) mark {
+  background: none;
+  color: var(--color-text);
+  font-weight: 700;
+}
+.dc-home-find .dc-mode-switch {
+  flex-wrap: wrap;
+}
+.dc-home-find .dc-mode-item {
+  height: 26px;
+}
+.dc-mode-item:focus-visible,
+.dc-home-lines :is(button, input):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+/* A new file of any kind: its title, what it is, and one button. */
+.dc-new-file {
+  display: grid;
+  gap: var(--space-3);
+}
+.dc-new-file-menu {
+  width: 22rem;
+  padding: var(--space-4);
+}
+.dc-home > header > .dc-new-file {
+  width: min(24rem, 100%);
+}
+.dc-new-file .dc-field {
+  height: 36px;
+  padding: 0 var(--space-3);
+  font-size: var(--size-md);
+}
+.dc-new-file .dc-button {
+  justify-content: center;
+  height: 36px;
+}
+.dc-home form p,
+.dc-new-file p {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--size-sm);
+}
+.dc-new-kinds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+.dc-new-kinds label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-new-kinds label:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+.dc-new-kinds label:has(:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+  color: var(--color-text);
+  font-weight: 600;
+}
+.dc-new-kinds label:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* The files that Claude works from. */
+.dc-new-file-menu {
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+}
+.dc-give {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.dc-give-drop {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-give[data-over] .dc-give-drop {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+.dc-new-file .dc-give .dc-button {
+  height: auto;
+  min-height: 28px;
+}
+.dc-give > ul > li > div {
+  flex: 1;
+  min-width: 0;
+}
+.dc-give-named {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.dc-new-file .dc-give .dc-field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  padding: 0 var(--space-2);
+  font-size: var(--size-sm);
+}
+.dc-new-file .dc-give textarea.dc-field {
+  field-sizing: content;
+  height: auto;
+  min-height: 48px;
+  max-height: 160px;
+  padding: var(--space-2);
+  resize: none;
+}
+.dc-give ul {
+  display: grid;
+  gap: var(--space-1);
+  max-height: 11rem;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  font-size: var(--size-sm);
+}
+.dc-give ul[hidden] {
+  display: none;
+}
+.dc-give li {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.dc-give > ul > li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.dc-give [role='option'] {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.dc-give [role='option']:is(:hover, [aria-selected='true']) {
+  background: var(--color-accent-soft);
+}
+.dc-give-about,
+.dc-new-file p:is(.dc-give-about, .dc-give-note) {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+/* A file of another program that is held over the page. */
+.dc-home-drop {
+  position: fixed;
+  inset: var(--space-4);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-accent-soft) 92%, transparent);
+  pointer-events: none;
+}
+.dc-home-drop p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--size-md);
+}
+
+/* Beside the form for a new file, which is over it on the right. */
+.dc-home-drop[data-beside] {
+  justify-items: start;
+}
+.dc-home-drop[data-beside] p {
+  max-width: min(24rem, calc(100vw - 30rem));
+  margin-left: var(--space-6);
+}
+
+/* Asking Claude: the button and its field, and what was asked with how it stands. */
+.dc-ask-button svg,
+.dc-copy-for-claude .lucide-sparkles {
+  color: var(--color-claude);
+}
+.dc-ask-menu {
+  box-sizing: border-box;
+  width: min(24rem, calc(100vw - 16px));
+  padding: var(--space-4);
+}
+.dc-ask-menu p {
+  margin: 0;
+  font-size: var(--size-sm);
+}
+.dc-ask-menu [role='alert'] {
+  color: var(--color-danger);
+}
+.dc-ask-about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 0 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-claude-soft);
+  color: var(--color-claude);
+  overflow-wrap: anywhere;
+}
+.dc-asks {
+  display: grid;
+  gap: var(--space-2);
+  max-height: 40vh;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.dc-ask {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-claude);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--size-sm);
+  overflow-wrap: anywhere;
+}
+.dc-ask > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.dc-ask-acts {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.dc-ask p {
+  margin: 0;
+}
+.dc-ask-file,
+.dc-ask .dc-question-status {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-ask-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  white-space: pre-wrap;
+}
+.dc-ask .dc-ask-answer {
+  margin-top: var(--space-2);
+  white-space: pre-wrap;
+}
+.dc-ask-answer strong {
+  margin-right: var(--space-1);
+  color: var(--color-claude);
+}
+
+/* On the page of a new file, how its first version by Claude stands. */
+.dc-first-version {
+  position: fixed;
+  bottom: calc(var(--space-6) + var(--dc-export-foot, var(--space-3)));
+  left: 50%;
+  z-index: 38;
+  display: flex;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: min(28rem, calc(100vw - 2 * var(--space-4)));
+  max-height: 40vh;
+  overflow: auto;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-claude);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  font-size: var(--size-sm);
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
+}
+.dc-shell:has(.dc-review-bar) .dc-first-version {
+  bottom: calc(var(--space-6) + 3.75rem + var(--dc-export-foot, var(--space-3)));
+}
+/* Claude has been asked for a draft already, so other ways to begin wait until the card is closed. */
+.dc-shell:has(.dc-first-version) .dc-first-steps[data-where='under'] {
+  display: none;
+}
+.dc-first-version > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.dc-first-version p {
+  margin: 0;
+}
+@media print {
+  .dc-first-version {
+    display: none;
+  }
+}
+
+/* What is out of the way: a quiet line for each, which opens on a list of names. */
+.dc-home-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin: calc(-1 * var(--space-2)) 0 var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-home-lines > button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+/* The one line that asks for something. */
+.dc-home-lines > button[data-waiting] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.dc-home-lines > button:hover {
+  color: var(--color-text);
+}
+.dc-home-lines > [aria-expanded='true'] svg {
+  rotate: 90deg;
+}
+.dc-home-lines ul {
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  max-height: min(24rem, 50vh);
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1) var(--space-3);
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  list-style: none;
+}
+.dc-home-lines li {
+  content-visibility: auto;
+  contain-intrinsic-height: auto 48px;
+}
+.dc-home-lines li + li {
+  border-top: 1px solid var(--color-border);
+}
+.dc-file-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* On a narrow page the buttons go under the words. */
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0;
+}
+.dc-file-row > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.dc-file-row > .dc-file-title {
+  flex: 1;
+  width: 0;
+}
+.dc-file-row > :is(.dc-file-open, .dc-file-words) {
+  display: grid;
+  flex: 1 1 10rem;
+  gap: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dc-file-row > .dc-copy-for-claude {
+  flex: none;
+  margin: 0;
+}
+.dc-file-row strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.dc-file-row a:hover strong {
+  text-decoration: underline;
+}
+.dc-file-row .dc-button {
+  flex: none;
+}
+/* Inside, as the list cuts off what is around it. */
+.dc-file-row:has(> .dc-file-open:focus-visible) {
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+/* Over the page, so that no card moves under the pointer as a note comes and goes. */
+.dc-home-notes {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: min(32rem, calc(100% - 2 * var(--space-5)));
+  transform: translateX(-50%);
+}
+.dc-home-note,
+.dc-home-notes p {
+  box-sizing: border-box;
+  margin: 0 0 var(--space-5);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--size-sm);
+}
+.dc-home-notes p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  box-shadow: var(--shadow-md);
+  overflow-wrap: anywhere;
+}
+.dc-home-notes > * {
+  max-width: 100%;
+}
+.dc-home-notes button {
+  flex: none;
+}
+.dc-home-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-file {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  overflow-wrap: anywhere;
+}
+.dc-file-open {
+  display: grid;
+  gap: var(--space-2);
+  border-radius: var(--radius-lg);
+  color: inherit;
+  text-decoration: none;
+}
+.dc-file-open:focus-visible {
+  outline: none;
+}
+/* Around all of the card, words included. */
+.dc-file:has(> .dc-file-open:focus-visible) {
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+.dc-file strong {
+  color: var(--color-text);
+  font-size: var(--size-md);
+  font-weight: 600;
+}
+.dc-file-title {
+  position: relative;
+  margin: var(--space-1) 0;
+  color: var(--color-text);
+  font-size: var(--size-md);
+  font-weight: 600;
+}
+.dc-file-picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  color: var(--color-text-faint);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 1px var(--color-border),
+    var(--shadow-sm);
+  transition: box-shadow var(--duration-fast) var(--easing-standard);
+}
+/* A press anywhere on the card opens the file, but for what can be used by itself. */
+a.dc-file-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+:is(.dc-file, .dc-file-row, .dc-found h3)
+  > :is(.dc-file-title, .dc-file-more, .dc-copy-for-claude) {
+  z-index: 1;
+}
+.dc-file:hover a.dc-file-open .dc-file-picture {
+  box-shadow:
+    0 0 0 1px var(--color-border-strong),
+    var(--shadow-md);
+}
+.dc-file-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Of a tall page or a wide sheet, its beginning. */
+  object-fit: cover;
+  object-position: top left;
+}
+/* What is beside a tall one is not a part of it. */
+.dc-file-picture[data-whole]:has(img) {
+  background: var(--color-surface-active);
+}
+.dc-file-picture[data-whole] img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  object-position: center;
+}
+.dc-file-picture > svg {
+  width: 28px;
+  height: 28px;
+}
+.dc-file-damaged {
+  color: var(--color-warning);
+}
+/* While it is being deleted. */
+:is(.dc-file, .dc-file-row)[aria-busy] {
+  opacity: 0.5;
+}
+/* Held back until all of it is there. */
+.dc-file-fetched {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.dc-file-path {
+  overflow: hidden;
+  font-size: var(--size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-file-note {
+  font-size: var(--size-xs);
+  overflow-wrap: anywhere;
+}
+.dc-file-more {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+}
+:is(.dc-file-row, .dc-found h3) > .dc-file-more {
+  position: relative;
+  top: 0;
+  right: 0;
+  background: none;
+  box-shadow: none;
+}
+:is(.dc-file, .dc-file-row, .dc-found h3):is(:hover, :focus-within) .dc-file-more,
+.dc-file-more:has([data-state='open']) {
+  opacity: 1;
+}
+/* A finger does not hover. */
+@media (hover: none) {
+  .dc-file-more {
+    opacity: 1;
+  }
+}
+.dc-copy-for-claude {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+@media (forced-colors: active) {
+  .dc-new-kinds label:has(:checked) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .dc-file-picture,
+  .dc-file-more {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* The ways to go on where there is nothing yet. */
+.dc-first-steps {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+}
+.dc-first-steps p {
+  margin: 0;
+  text-wrap: balance;
+  color: var(--color-text-muted);
+}
+/* The question stays on one line where there is room; the buttons take another line first. */
+.dc-first-steps:not([data-where='instead']) p:first-child {
+  flex-shrink: 0;
+}
+.dc-first-steps > div {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.dc-first-steps[data-where='instead'] {
+  flex-direction: column;
+  justify-content: center;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+.dc-first-steps[data-where='instead'] h2 {
+  margin: 0;
+  font-size: var(--size-h2);
+  font-weight: 600;
+}
+/* In a narrow place a long name takes a second line, and its button grows with it. */
+.dc-first-steps .dc-button {
+  height: auto;
+  min-height: 26px;
+  padding-block: 3px;
+  line-height: 1.3;
+}
+.dc-first-steps .dc-button > svg {
+  flex: none;
+}
+.dc-first-steps[data-where='instead'] > div {
+  flex: none;
+  justify-content: center;
+}
+
+/* Where a file is used, and placing a part of it in another. */
+.dc-file-dialog {
+  display: flex;
+  flex-direction: column;
+  top: 10vh;
+  max-height: 80vh;
+  font-size: var(--size-sm);
+}
+.dc-file-dialog .dc-dialog-header {
+  gap: var(--space-3);
+}
+.dc-file-dialog .dc-dialog-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dc-file-dialog p {
+  margin: 0;
+}
+.dc-dialog-body {
+  display: grid;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: var(--space-4) var(--space-5);
+  overflow-y: auto;
+}
+/* It says nothing yet, and leaves no gap. It stays, so that what it says later is read out. */
+.dc-dialog-body > [role='status']:empty {
+  position: absolute;
+}
+.dc-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.dc-dialog-footer p {
+  flex: 1 1 12rem;
+  color: var(--color-danger);
+}
+.dc-used {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-used :is(a, div),
+.dc-place-files label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.dc-used a:hover {
+  background: var(--color-surface-hover);
+}
+.dc-used a:hover strong {
+  text-decoration: underline;
+}
+.dc-used a:focus-visible,
+.dc-place-files label:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+:is(.dc-used, .dc-place-files) svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.dc-used :is(a, div) > span,
+.dc-place-files label > span {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is(.dc-used, .dc-place-files) strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.dc-place {
+  width: min(760px, calc(100vw - 2 * var(--space-4)));
+}
+.dc-place form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.dc-place .dc-dialog-body {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+.dc-place-part,
+.dc-place-into {
+  display: grid;
+  /* A long name in the list of parts does not make it wider. */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.dc-place-look {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  /* What is shown elsewhere is drawn for a light page. */
+  background: white;
+  color: #55554f;
+  text-align: center;
+}
+.dc-place-look:has(p) {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+}
+.dc-place-look img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.dc-place-files {
+  display: grid;
+  gap: 2px;
+  max-height: min(20rem, 42vh);
+  overflow-y: auto;
+}
+.dc-place-files label {
+  position: relative;
+  background: none;
+  cursor: pointer;
+}
+.dc-place-files label:hover {
+  background: var(--color-surface-hover);
+}
+.dc-place-files label:has(:checked) {
+  background: var(--color-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+@media (max-width: 560px) {
+  .dc-place .dc-dialog-body {
+    grid-template-columns: 1fr;
+  }
+}
+@media (forced-colors: active) {
+  .dc-place-files label:has(:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+/* Over the lines of what is there, and as wide as it needs to be. */
+.dc-home .dc-home-began {
+  max-width: none;
+  margin-bottom: var(--space-4);
+}

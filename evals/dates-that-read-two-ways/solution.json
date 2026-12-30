@@ -1,0 +1,19 @@
+[
+  [
+    "new_workbook",
+    {
+      "path": "plans/orders.sheet",
+      "name": "Orders in 2026",
+      "sheets": ["Summary"]
+    }
+  ],
+  [
+    "link_data",
+    {
+      "path": "plans/orders.sheet",
+      "version": "$version",
+      "file": "data/orders.csv",
+      "name": "Orders"
+    }
+  ]
+]

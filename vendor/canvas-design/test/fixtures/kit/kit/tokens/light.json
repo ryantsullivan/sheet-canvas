@@ -1,0 +1,10 @@
+{
+  "color": {
+    "$type": "color",
+    "accent": { "$value": "#0b5d4b", "$description": "The brand green" },
+    "accent-hover": { "$value": "#084a3c" },
+    "accent-soft": { "$value": "#e2f1ec" },
+    "focus": { "$value": "#0b5d4b" },
+    "canvas": { "$value": "#f4f6f5" }
+  }
+}

@@ -1,0 +1,22 @@
+# sheet: Costs
+# rows: r1..r8
+# cols: c1..c3
+A1   "Item"  @header
+B1   "Cost"  @header
+C1   "Month"  @header
+A2   "Tea"  @label
+B2   420  @input fmt:currency0
+C2   "April"  @label
+A3   "Cups"  @label
+B3   80  @input fmt:currency0
+C3   "April"  @label
+A4   "Old sign"  @label
+B4   0  @input fmt:currency0
+A5   "Rent"  @label
+B5   900  @input fmt:currency0
+C5   "May"  @label
+A6   "Milk"  @label
+B6   150  @input fmt:currency0
+C6   "May"  @label
+A8   "Total"  @total
+B8   =SUM(CostList[Cost])  @total fmt:currency0

@@ -1,0 +1,37 @@
+{
+  "name": "sheet-canvas-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "schemas": "node scripts/check-schemas.mjs",
+    "typecheck": "pnpm -r --filter \"!@canvas/design\" --if-present run typecheck",
+    "test": "node --test scripts/*.test.mjs && pnpm -r --filter \"!@canvas/design\" --if-present run test",
+    "test:e2e": "pnpm -r --filter \"!@canvas/design\" --if-present run test:e2e",
+    "canvas": "node scripts/build-wasm.mjs && pnpm -C canvas build",
+    "plugin": "cargo build --locked --release --target x86_64-unknown-linux-musl --target-dir target -p sheet-canvas --bins && pnpm canvas && node scripts/plugin.mjs assemble --out out/plugin --engine target/x86_64-unknown-linux-musl/release/sheet-canvas-engine --web canvas/dist --require-built",
+    "screenshots": "cargo build --locked --target-dir target -p sheet-canvas --bins && pnpm canvas && pnpm -C canvas screenshots",
+    "test:live": "pnpm -C canvas test:live",
+    "check": "pnpm format:check && pnpm lint && pnpm schemas && pnpm typecheck && pnpm test",
+    "evals": "node scripts/evals.mjs",
+    "evals:check": "node scripts/evals-check.mjs",
+    "evals:scores": "node scripts/evals-scores.mjs",
+    "design:sync": "node scripts/design-sync.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "ajv": "8.17.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
+  }
+}

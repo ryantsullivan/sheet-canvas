@@ -1,0 +1,427 @@
+/* The frame around the content: shell, top bar, rails, side panel, status bar and connection notices. */
+
+.dc-shell {
+  min-height: 100vh;
+  display: grid;
+  /* One column as wide as the window: the page column's width is a maximum, never a minimum. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+}
+.dc-skip {
+  position: absolute;
+  left: var(--space-3);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.dc-skip:focus {
+  top: var(--space-3);
+}
+/* While someone types, the bars lose their colour. They keep their contrast, since they still work. A part that
+   shows the AI's name or mark keeps its color, since that is how people know the AI. */
+.dc-topbar > *,
+.dc-statusbar > *,
+.dc-rail {
+  transition: filter var(--duration-slow) var(--easing-standard);
+}
+.dc-shell[data-typing] .dc-topbar:not(:focus-within) > *,
+.dc-shell[data-typing] .dc-statusbar:not(:focus-within) > *,
+.dc-shell[data-typing] .dc-rail-left {
+  filter: grayscale(1);
+}
+.dc-shell[data-typing]
+  :is(.dc-topbar, .dc-statusbar)
+  > :has(.dc-claude-mode, .dc-status-claude[data-active]) {
+  filter: none;
+}
+.dc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 48px;
+  padding: 0 var(--space-4);
+  background: color-mix(in srgb, var(--color-canvas) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.dc-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-breadcrumb [aria-current] {
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-breadcrumb-home {
+  flex: none;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.dc-breadcrumb-home:hover {
+  color: var(--color-text);
+}
+.dc-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.dc-connection {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.dc-connection-words {
+  display: inline-grid;
+}
+.dc-connection-words::after {
+  content: attr(data-room);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.dc-connection-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+}
+.dc-connection[data-status='connecting'] .dc-connection-dot,
+.dc-connection[data-status='saving'] .dc-connection-dot {
+  background: var(--color-text-faint);
+}
+.dc-connection[data-status='offline'] .dc-connection-dot {
+  background: var(--color-warning);
+}
+.dc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--page-width, var(--measure-page))) minmax(
+      0,
+      1fr
+    );
+  gap: var(--space-6);
+  padding: 0 var(--space-5);
+}
+.dc-main {
+  min-width: 0;
+}
+.dc-shell[data-width='wide'] {
+  /* Wide, but never so wide that the outline and the comment rail lose their room, nor narrower than
+     the standard page. */
+  --page-width: max(var(--measure-page), min(var(--measure-wide), calc(100vw - 32rem)));
+}
+.dc-rail {
+  min-width: 0;
+  position: relative;
+}
+.dc-statusbar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 32px;
+  padding: 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  /* Not see-through: the page's words would run through the bar's own. */
+  background: var(--color-canvas);
+}
+.dc-statusbar:empty {
+  display: none;
+}
+
+/* A window this low is one zoomed in to 400%: the bars scroll away with the page, or they would leave
+   it a line or two. A canvas that gives its top bar's height has none to keep clear of. */
+@media (max-height: 360px) {
+  :root {
+    --dc-topbar-height: 0px !important;
+  }
+  .dc-topbar,
+  .dc-statusbar {
+    position: static;
+  }
+}
+
+/* Rails and the side panel */
+/* Rail: one absolutely placed layer per feature; useRailLayout keeps cards apart. */
+.dc-rail-layer {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0;
+}
+.dc-side-panel {
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+}
+/* Narrow screens: a side panel, opened from a button. */
+.dc-panel-toggle {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-6) + var(--space-3));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+/* In a low window, such as one zoomed in, the button would cover the words beside it: its picture and
+   its count do. At 400% nothing floats, and it is at the end of the page. */
+@media (max-height: 520px) {
+  .dc-panel-toggle > span:not(.dc-panel-toggle-count) {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-height: 360px) and (max-width: 720px) {
+  .dc-rail-right {
+    grid-column: 1 / -1;
+  }
+  .dc-panel-toggle {
+    position: static;
+    margin: var(--space-3) var(--space-4);
+  }
+}
+.dc-panel-toggle:hover {
+  background: var(--color-surface-hover);
+}
+.dc-panel-toggle-count {
+  min-width: 1.5em;
+  padding: 0 0.4em;
+  border-radius: var(--radius-full);
+  background: var(--color-comment-active);
+  color: var(--color-text);
+  font-size: var(--size-xs);
+  font-weight: 650;
+  text-align: center;
+}
+.dc-side-panel[data-mode='panel'] {
+  position: fixed;
+  top: 48px;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  box-sizing: border-box;
+  width: min(var(--dc-panel-width), 100vw);
+  padding: 0 var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow-y: auto;
+  background: var(--color-canvas);
+  border-left: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  animation: dc-panel-in var(--duration-base) var(--easing-standard);
+}
+/* The status bar stays in sight below it. */
+.dc-shell:has(> .dc-statusbar:not(:empty)) .dc-side-panel[data-mode='panel'] {
+  bottom: 32px;
+}
+@media (max-height: 360px) {
+  .dc-shell .dc-side-panel[data-mode='panel'] {
+    top: 0;
+    bottom: 0 !important;
+  }
+}
+.dc-side-panel[data-mode='panel'][hidden] {
+  display: none;
+}
+.dc-side-panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0 var(--space-2);
+  background: var(--color-canvas);
+}
+.dc-side-panel-header h2 {
+  margin: 0;
+  font-size: var(--size-md);
+  font-weight: 600;
+}
+@keyframes dc-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+/* Status bar contents and the connection banner */
+.dc-status-claude {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  margin-right: auto;
+  color: var(--color-text-muted);
+}
+.dc-status-claude-name {
+  color: var(--color-claude);
+  font-weight: 600;
+}
+.dc-status-claude-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-status-claude-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-claude);
+  animation: dc-status-breathe 1.8s ease-in-out infinite;
+}
+@keyframes dc-status-breathe {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+.dc-status-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: none;
+}
+.dc-status-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 24px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.dc-status-counts:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+.dc-status-counts > span + span::before {
+  content: '·';
+  margin-right: var(--space-3);
+  color: var(--color-text-faint);
+}
+.dc-status-scope {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.dc-status-connection {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.dc-status-connection::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+}
+.dc-status-connection[data-status='connecting']::before {
+  background: var(--color-text-faint);
+}
+.dc-status-connection[data-status='offline']::before {
+  background: var(--color-warning);
+}
+.dc-connection-banner-slot {
+  position: fixed;
+  top: 56px;
+  right: var(--space-4);
+  left: var(--space-4);
+  z-index: 25;
+  width: fit-content;
+  margin-inline: auto;
+}
+.dc-connection-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  /* Half of the height of one line, so that it is a pill, and a card with more lines. */
+  border-radius: 20px;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+  animation: dc-pop-in var(--duration-base) var(--easing-standard);
+}
+.dc-connection-banner > :is(svg, .dc-button) {
+  flex: none;
+}
+.dc-connection-banner[data-tone='offline'] > svg {
+  color: var(--color-warning);
+}
+.dc-connection-banner[data-tone='back'] > svg {
+  color: var(--color-success);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-status-claude-dot,
+  .dc-connection-banner {
+    animation: none;
+  }
+}
+
+/* On paper there is only the content: what is there to work on it stays behind. */
+@media print {
+  /* Whatever a canvas gives them: room below the content would print as an empty page. */
+  .dc-shell,
+  .dc-body {
+    display: block;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  :is(
+    .dc-sr-only,
+    .dc-skip,
+    .dc-topbar,
+    .dc-statusbar,
+    .dc-rail,
+    .dc-side-panel,
+    .dc-panel-toggle,
+    .dc-review-bar,
+    .dc-notice,
+    .dc-tooltip,
+    .dc-menu
+  ) {
+    display: none !important;
+  }
+}

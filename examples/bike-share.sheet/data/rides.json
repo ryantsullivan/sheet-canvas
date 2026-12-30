@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "Rides",
+  "source": { "path": "examples/data/bike-rides.csv", "format": "csv" },
+  "columns": [
+    { "name": "Day", "type": "date" },
+    { "name": "Station", "type": "text" },
+    { "name": "Rider", "type": "text" },
+    { "name": "Rides", "type": "number", "format": "integer" }
+  ],
+  "confirmed": true
+}

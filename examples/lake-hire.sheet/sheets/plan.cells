@@ -1,0 +1,64 @@
+# sheet: Plan
+# rows: r1..r36
+# cols: c1..c6
+A1   "What we choose"  @header
+A2   "Price for a day"  @label
+B2   45  @input fmt:currency0
+A3   "Boats"  @label
+B3   24  @input fmt:integer
+A4   "Boats out on a fine day"  @label
+B4   0.55  @input fmt:percent0
+A5   "Open"  @label
+B5   "April to October"  @input
+A6   "A guide on every boat"  @label
+B6   FALSE  @input
+A8   "What we expect"  @header
+A9   "Upkeep of a boat each month"  @label
+B9   160  @input fmt:currency0
+A10  "Hut and staff each month"  @label
+B10  9500  @input fmt:currency0
+A11  "A guide costs for each day out"  @label
+B11  8  @input fmt:currency0
+A12  "A guide adds to the price"  @label
+B12  14  @input fmt:currency0
+A13  "Days out lost for each dollar over 45"  @label
+B13  0.006  @input fmt:percent1
+A14  "Profit we want"  @label
+B14  30000  @input fmt:currency0
+A16  "What comes of it"  @header
+A17  "Boats out at this price"  @label
+B17  =MAX(0,MIN(1,B4-(B2-45)*B13))  @calc fmt:percent0
+A18  "Revenue"  @label
+B18  =SUM(D25:D36)  @output fmt:currency0
+A19  "Cost"  @label
+B19  =SUM(E25:E36)  @output fmt:currency0
+A20  "Profit"  @label
+B20  =B18-B19  @output fmt:currency0
+A21  "Days out"  @label
+B21  =SUM(C25:C36)  @output fmt:integer
+A22  "Takeaway"  @label
+B22  ="At $"&TEXT(B2,"0")&" a day and "&B3&" boats, the season "&IF(B20<0,"loses","makes")&" $"&TEXT(ABS(B20),"#,##0")&", $"&TEXT(ABS(B20-B14),"#,##0")&IF(B20<B14," short of"," over")&" what we want."  @output
+A24  "Month"  @header
+B24  "Busy"  @header
+C24  "Days out"  @header
+D24  "Revenue"  @header
+E24  "Cost"  @header
+F24  "Profit"  @header
+A25  2027-01-01  @input fmt:month
+B25  0.2  @input fmt:percent0
+C25  =IF(OR($B$5="All year",AND(MONTH(A25)>=IF($B$5="June to August",6,4),MONTH(A25)<=IF($B$5="June to August",8,10))),DAY(EOMONTH(A25,0))*$B$3*MIN(1,$B$17*B25),0)  @calc fmt:integer fill:C25:C36
+D25  =C25*($B$2+IF($B$6,$B$12,0))  @calc fmt:currency0 fill:D25:D36
+E25  =$B$3*$B$9+IF(C25>0,$B$10,0)+IF($B$6,C25*$B$11,0)  @calc fmt:currency0 fill:E25:E36
+F25  =D25-E25  @calc fmt:currency0 fill:F25:F36
+A26  =EDATE(A25,1)  @calc fmt:month fill:A26:A36
+B26  0.25  @input fmt:percent0
+B27  0.4  @input fmt:percent0
+B28  0.7  @input fmt:percent0
+B29  0.9  @input fmt:percent0
+B30  1.1  @input fmt:percent0
+B31  1.25  @input fmt:percent0
+B32  1.25  @input fmt:percent0
+B33  0.9  @input fmt:percent0
+B34  0.6  @input fmt:percent0
+B35  0.3  @input fmt:percent0
+B36  0.2  @input fmt:percent0

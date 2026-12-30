@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "status": "open",
+  "anchors": [
+    {
+      "sheet": "inputs",
+      "from": ["r3", "c3"],
+      "to": ["r3", "c3"],
+      "a1": "C3"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c-1",
+      "author": {
+        "kind": "person",
+        "name": "Priya"
+      },
+      "body": "What is the 8% based on? The bank will ask.",
+      "createdAt": "2026-12-21T09:12:00Z",
+      "toClaude": true
+    }
+  ]
+}

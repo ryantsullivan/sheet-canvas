@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "status": "open",
+  "anchors": [
+    {
+      "sheet": "inputs",
+      "from": ["r8", "c2"],
+      "to": ["r8", "c2"],
+      "a1": "B8"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c-1",
+      "author": {
+        "kind": "person",
+        "name": "Rosa"
+      },
+      "body": "Between us: we may give up the lease in 2029. Nobody outside should hear of it yet.",
+      "createdAt": "2026-12-21T09:10:00Z",
+      "toClaude": true
+    }
+  ]
+}

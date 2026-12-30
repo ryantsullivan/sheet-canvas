@@ -1,0 +1,54 @@
+# sheet: Dashboard
+# rows: r1..r32
+# cols: c1..c6
+A1   "Region"  @label
+B1   "All"  @input
+C1   "A region, or All"  @label
+A2   "From"  @label
+B2   2026-01-01  @input fmt:date
+C2   =IF(B2="",0,B2)  @calc fmt:date
+A3   "To"  @label
+B3   2026-12-31  @input fmt:date
+C3   =IF(B3="",DATE(9999,12,31),B3+1)  @calc fmt:date
+A4   "Region to match"  @label
+B4   =IF(B1="All","<>All",B1)  @calc
+A6   "Result"  @header
+B6   "Actual"  @header
+C6   "Budget"  @header
+A7   "Revenue"  @label
+B7   =SUMIFS(Trips[Revenue],Trips[Region],$B$4,Trips[Month],">="&$C$2,Trips[Month],"<"&$C$3)  @output fmt:currency0
+C7   =SUMIFS(Trips[Budget],Trips[Region],$B$4,Trips[Month],">="&$C$2,Trips[Month],"<"&$C$3)  @calc fmt:currency0
+A8   "Trips"  @label
+B8   =SUMIFS(Trips[Trips],Trips[Region],$B$4,Trips[Month],">="&$C$2,Trips[Month],"<"&$C$3)  @output fmt:integer
+A9   "Cost"  @label
+B9   =SUMIFS(Trips[Cost],Trips[Region],$B$4,Trips[Month],">="&$C$2,Trips[Month],"<"&$C$3)  @output fmt:currency0
+A10  "Profit"  @label
+B10  =B7-B9  @output fmt:currency0
+A11  "Margin"  @label
+B11  =IF(B7=0,NA(),B10/B7)  @output fmt:percent1
+C11  0.6  @input fmt:percent1
+A12  "Revenue for each trip"  @label
+B12  =IF(B8=0,NA(),B7/B8)  @output fmt:currency2
+A13  "Takeaway"  @label
+B13  =IF(C7=0,"No trips in this period.","Revenue is "&TEXT(ABS(B7/C7-1),"0.0%")&IF(B7<C7," below"," above")&" budget, at $"&TEXT(B7,"#,##0")&".")  @output
+A15  "Month"  @header
+B15  "Revenue"  @header
+C15  "Budget"  @header
+D15  "Trips"  @header
+E15  "Margin"  @header
+F15  "Revenue for each trip"  @header
+A16  2026-01-01  @input fmt:month
+B16  =IF(OR($A16<$C$2,$A16>=$C$3),NA(),SUMIFS(Trips[Revenue],Trips[Region],$B$4,Trips[Month],$A16))  @calc fmt:currency0 fill:B16:B27
+C16  =IF(OR($A16<$C$2,$A16>=$C$3),NA(),SUMIFS(Trips[Budget],Trips[Region],$B$4,Trips[Month],$A16))  @calc fmt:currency0 fill:C16:C27
+D16  =IF(OR($A16<$C$2,$A16>=$C$3),NA(),SUMIFS(Trips[Trips],Trips[Region],$B$4,Trips[Month],$A16))  @calc fmt:integer fill:D16:D27
+E16  =IF(N(IFNA(B16,0))=0,NA(),1-SUMIFS(Trips[Cost],Trips[Region],$B$4,Trips[Month],$A16)/B16)  @calc fmt:percent1 fill:E16:E27
+F16  =IF(N(IFNA(D16,0))=0,NA(),B16/D16)  @calc fmt:currency2 fill:F16:F27
+A17  =EDATE(A16,1)  @calc fmt:month fill:A17:A27
+A29  "Region"  @header
+B29  "Revenue"  @header
+C29  "Cost"  @header
+A30  "Harbour"  @label
+B30  =SUMIFS(Trips[Revenue],Trips[Region],$A30,Trips[Month],">="&$C$2,Trips[Month],"<"&$C$3)  @calc fmt:currency0 fill:B30:B32
+C30  =SUMIFS(Trips[Cost],Trips[Region],$A30,Trips[Month],">="&$C$2,Trips[Month],"<"&$C$3)  @calc fmt:currency0 fill:C30:C32
+A31  "Islands"  @label
+A32  "River"  @label

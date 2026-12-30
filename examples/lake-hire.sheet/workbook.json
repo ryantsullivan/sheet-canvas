@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "name": "Lakeside boat hire: next season",
+  "sheets": [{ "id": "plan" }],
+  "names": [{ "name": "Profit", "ref": "Plan!$B$20" }],
+  "watched": ["Profit"]
+}

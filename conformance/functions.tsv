@@ -1,0 +1,524 @@
+# Every worksheet function in Excel: group, name, and "scope" for the ones the plan covers.
+# From Microsoft's alphabetical function list. Add-in and macro functions (CALL, EUROCONVERT,
+# REGISTER.ID) are left out.
+Lookup and reference	ADDRESS	scope
+Lookup and reference	AREAS	scope
+Lookup and reference	CHOOSE	scope
+Lookup and reference	CHOOSECOLS	scope
+Lookup and reference	CHOOSEROWS	scope
+Lookup and reference	COLUMN	scope
+Lookup and reference	COLUMNS	scope
+Lookup and reference	DROP	scope
+Lookup and reference	EXPAND	scope
+Lookup and reference	FILTER	scope
+Lookup and reference	FORMULATEXT	scope
+Lookup and reference	GETPIVOTDATA	scope
+Lookup and reference	GROUPBY	scope
+Lookup and reference	HLOOKUP	scope
+Lookup and reference	HSTACK	scope
+Lookup and reference	HYPERLINK	scope
+Lookup and reference	INDEX	scope
+Lookup and reference	INDIRECT	scope
+Lookup and reference	LOOKUP	scope
+Lookup and reference	MATCH	scope
+Lookup and reference	OFFSET	scope
+Lookup and reference	PIVOTBY	scope
+Lookup and reference	ROW	scope
+Lookup and reference	ROWS	scope
+Lookup and reference	SORT	scope
+Lookup and reference	SORTBY	scope
+Lookup and reference	TAKE	scope
+Lookup and reference	TOCOL	scope
+Lookup and reference	TOROW	scope
+Lookup and reference	TRANSPOSE	scope
+Lookup and reference	TRIMRANGE	scope
+Lookup and reference	UNIQUE	scope
+Lookup and reference	VLOOKUP	scope
+Lookup and reference	VSTACK	scope
+Lookup and reference	WRAPCOLS	scope
+Lookup and reference	WRAPROWS	scope
+Lookup and reference	XLOOKUP	scope
+Lookup and reference	XMATCH	scope
+Date and time	DATE	scope
+Date and time	DATEDIF	scope
+Date and time	DATEVALUE	scope
+Date and time	DAY	scope
+Date and time	DAYS	scope
+Date and time	DAYS360	scope
+Date and time	EDATE	scope
+Date and time	EOMONTH	scope
+Date and time	HOUR	scope
+Date and time	ISOWEEKNUM	scope
+Date and time	MINUTE	scope
+Date and time	MONTH	scope
+Date and time	NETWORKDAYS	scope
+Date and time	NETWORKDAYS.INTL	scope
+Date and time	NOW	scope
+Date and time	SECOND	scope
+Date and time	TIME	scope
+Date and time	TIMEVALUE	scope
+Date and time	TODAY	scope
+Date and time	WEEKDAY	scope
+Date and time	WEEKNUM	scope
+Date and time	WORKDAY	scope
+Date and time	WORKDAY.INTL	scope
+Date and time	YEAR	scope
+Date and time	YEARFRAC	scope
+Financial	ACCRINT	scope
+Financial	ACCRINTM	scope
+Financial	AMORDEGRC	scope
+Financial	AMORLINC	scope
+Financial	COUPDAYBS	scope
+Financial	COUPDAYS	scope
+Financial	COUPDAYSNC	scope
+Financial	COUPNCD	scope
+Financial	COUPNUM	scope
+Financial	COUPPCD	scope
+Financial	CUMIPMT	scope
+Financial	CUMPRINC	scope
+Financial	DB	scope
+Financial	DDB	scope
+Financial	DISC	scope
+Financial	DOLLARDE	scope
+Financial	DOLLARFR	scope
+Financial	DURATION	scope
+Financial	EFFECT	scope
+Financial	FV	scope
+Financial	FVSCHEDULE	scope
+Financial	INTRATE	scope
+Financial	IPMT	scope
+Financial	IRR	scope
+Financial	ISPMT	scope
+Financial	MDURATION	scope
+Financial	MIRR	scope
+Financial	NOMINAL	scope
+Financial	NPER	scope
+Financial	NPV	scope
+Financial	ODDFPRICE	scope
+Financial	ODDFYIELD	scope
+Financial	ODDLPRICE	scope
+Financial	ODDLYIELD	scope
+Financial	PDURATION	scope
+Financial	PMT	scope
+Financial	PPMT	scope
+Financial	PRICE	scope
+Financial	PRICEDISC	scope
+Financial	PRICEMAT	scope
+Financial	PV	scope
+Financial	RATE	scope
+Financial	RECEIVED	scope
+Financial	RRI	scope
+Financial	SLN	scope
+Financial	SYD	scope
+Financial	TBILLEQ	scope
+Financial	TBILLPRICE	scope
+Financial	TBILLYIELD	scope
+Financial	VDB	scope
+Financial	XIRR	scope
+Financial	XNPV	scope
+Financial	YIELD	scope
+Financial	YIELDDISC	scope
+Financial	YIELDMAT	scope
+Statistical	AVEDEV	scope
+Statistical	AVERAGE	scope
+Statistical	AVERAGEA	scope
+Statistical	AVERAGEIF	scope
+Statistical	AVERAGEIFS	scope
+Statistical	BETA.DIST	scope
+Statistical	BETA.INV	scope
+Statistical	BINOM.DIST	scope
+Statistical	BINOM.DIST.RANGE	scope
+Statistical	BINOM.INV	scope
+Statistical	CHISQ.DIST	scope
+Statistical	CHISQ.DIST.RT	scope
+Statistical	CHISQ.INV	scope
+Statistical	CHISQ.INV.RT	scope
+Statistical	CHISQ.TEST	scope
+Statistical	CONFIDENCE.NORM	scope
+Statistical	CONFIDENCE.T	scope
+Statistical	CORREL	scope
+Statistical	COUNT	scope
+Statistical	COUNTA	scope
+Statistical	COUNTBLANK	scope
+Statistical	COUNTIF	scope
+Statistical	COUNTIFS	scope
+Statistical	COVARIANCE.P	scope
+Statistical	COVARIANCE.S	scope
+Statistical	DEVSQ	scope
+Statistical	EXPON.DIST	scope
+Statistical	F.DIST	scope
+Statistical	F.DIST.RT	scope
+Statistical	F.INV	scope
+Statistical	F.INV.RT	scope
+Statistical	F.TEST	scope
+Statistical	FISHER	scope
+Statistical	FISHERINV	scope
+Statistical	FORECAST	scope
+Statistical	FORECAST.ETS	scope
+Statistical	FORECAST.ETS.CONFINT	scope
+Statistical	FORECAST.ETS.SEASONALITY	scope
+Statistical	FORECAST.ETS.STAT	scope
+Statistical	FORECAST.LINEAR	scope
+Statistical	FREQUENCY	scope
+Statistical	GAMMA	scope
+Statistical	GAMMA.DIST	scope
+Statistical	GAMMA.INV	scope
+Statistical	GAMMALN	scope
+Statistical	GAMMALN.PRECISE	scope
+Statistical	GAUSS	scope
+Statistical	GEOMEAN	scope
+Statistical	GROWTH	scope
+Statistical	HARMEAN	scope
+Statistical	HYPGEOM.DIST	scope
+Statistical	INTERCEPT	scope
+Statistical	KURT	scope
+Statistical	LARGE	scope
+Statistical	LINEST	scope
+Statistical	LOGEST	scope
+Statistical	LOGNORM.DIST	scope
+Statistical	LOGNORM.INV	scope
+Statistical	MAX	scope
+Statistical	MAXA	scope
+Statistical	MAXIFS	scope
+Statistical	MEDIAN	scope
+Statistical	MIN	scope
+Statistical	MINA	scope
+Statistical	MINIFS	scope
+Statistical	MODE.MULT	scope
+Statistical	MODE.SNGL	scope
+Statistical	NEGBINOM.DIST	scope
+Statistical	NORM.DIST	scope
+Statistical	NORM.INV	scope
+Statistical	NORM.S.DIST	scope
+Statistical	NORM.S.INV	scope
+Statistical	PEARSON	scope
+Statistical	PERCENTILE.EXC	scope
+Statistical	PERCENTILE.INC	scope
+Statistical	PERCENTRANK.EXC	scope
+Statistical	PERCENTRANK.INC	scope
+Statistical	PERMUT	scope
+Statistical	PERMUTATIONA	scope
+Statistical	PHI	scope
+Statistical	POISSON.DIST	scope
+Statistical	PROB	scope
+Statistical	QUARTILE.EXC	scope
+Statistical	QUARTILE.INC	scope
+Statistical	RANK.AVG	scope
+Statistical	RANK.EQ	scope
+Statistical	RSQ	scope
+Statistical	SKEW	scope
+Statistical	SKEW.P	scope
+Statistical	SLOPE	scope
+Statistical	SMALL	scope
+Statistical	STANDARDIZE	scope
+Statistical	STDEV.P	scope
+Statistical	STDEV.S	scope
+Statistical	STDEVA	scope
+Statistical	STDEVPA	scope
+Statistical	STEYX	scope
+Statistical	T.DIST	scope
+Statistical	T.DIST.2T	scope
+Statistical	T.DIST.RT	scope
+Statistical	T.INV	scope
+Statistical	T.INV.2T	scope
+Statistical	T.TEST	scope
+Statistical	TREND	scope
+Statistical	TRIMMEAN	scope
+Statistical	VAR.P	scope
+Statistical	VAR.S	scope
+Statistical	VARA	scope
+Statistical	VARPA	scope
+Statistical	WEIBULL.DIST	scope
+Statistical	Z.TEST	scope
+Statistical, older names	BETADIST	scope
+Statistical, older names	BETAINV	scope
+Statistical, older names	BINOMDIST	scope
+Statistical, older names	CHIDIST	scope
+Statistical, older names	CHIINV	scope
+Statistical, older names	CHITEST	scope
+Statistical, older names	CONFIDENCE	scope
+Statistical, older names	COVAR	scope
+Statistical, older names	CRITBINOM	scope
+Statistical, older names	EXPONDIST	scope
+Statistical, older names	FDIST	scope
+Statistical, older names	FINV	scope
+Statistical, older names	FTEST	scope
+Statistical, older names	GAMMADIST	scope
+Statistical, older names	GAMMAINV	scope
+Statistical, older names	HYPGEOMDIST	scope
+Statistical, older names	LOGINV	scope
+Statistical, older names	LOGNORMDIST	scope
+Statistical, older names	MODE	scope
+Statistical, older names	NEGBINOMDIST	scope
+Statistical, older names	NORMDIST	scope
+Statistical, older names	NORMINV	scope
+Statistical, older names	NORMSDIST	scope
+Statistical, older names	NORMSINV	scope
+Statistical, older names	PERCENTILE	scope
+Statistical, older names	PERCENTRANK	scope
+Statistical, older names	POISSON	scope
+Statistical, older names	QUARTILE	scope
+Statistical, older names	RANK	scope
+Statistical, older names	STDEV	scope
+Statistical, older names	STDEVP	scope
+Statistical, older names	TDIST	scope
+Statistical, older names	TINV	scope
+Statistical, older names	TTEST	scope
+Statistical, older names	VAR	scope
+Statistical, older names	VARP	scope
+Statistical, older names	WEIBULL	scope
+Statistical, older names	ZTEST	scope
+Math	ABS	scope
+Math	ACOS	scope
+Math	ACOSH	scope
+Math	ACOT	scope
+Math	ACOTH	scope
+Math	AGGREGATE	scope
+Math	ARABIC	scope
+Math	ASIN	scope
+Math	ASINH	scope
+Math	ATAN	scope
+Math	ATAN2	scope
+Math	ATANH	scope
+Math	BASE	scope
+Math	CEILING	scope
+Math	CEILING.MATH	scope
+Math	CEILING.PRECISE	scope
+Math	COMBIN	scope
+Math	COMBINA	scope
+Math	COS	scope
+Math	COSH	scope
+Math	COT	scope
+Math	COTH	scope
+Math	CSC	scope
+Math	CSCH	scope
+Math	DECIMAL	scope
+Math	DEGREES	scope
+Math	EVEN	scope
+Math	EXP	scope
+Math	FACT	scope
+Math	FACTDOUBLE	scope
+Math	FLOOR	scope
+Math	FLOOR.MATH	scope
+Math	FLOOR.PRECISE	scope
+Math	GCD	scope
+Math	INT	scope
+Math	ISO.CEILING	scope
+Math	LCM	scope
+Math	LN	scope
+Math	LOG	scope
+Math	LOG10	scope
+Math	MDETERM	scope
+Math	MINVERSE	scope
+Math	MMULT	scope
+Math	MOD	scope
+Math	MROUND	scope
+Math	MULTINOMIAL	scope
+Math	MUNIT	scope
+Math	ODD	scope
+Math	PERCENTOF	scope
+Math	PI	scope
+Math	POWER	scope
+Math	PRODUCT	scope
+Math	QUOTIENT	scope
+Math	RADIANS	scope
+Math	RAND	scope
+Math	RANDARRAY	scope
+Math	RANDBETWEEN	scope
+Math	ROMAN	scope
+Math	ROUND	scope
+Math	ROUNDDOWN	scope
+Math	ROUNDUP	scope
+Math	SEC	scope
+Math	SECH	scope
+Math	SEQUENCE	scope
+Math	SERIESSUM	scope
+Math	SIGN	scope
+Math	SIN	scope
+Math	SINH	scope
+Math	SQRT	scope
+Math	SQRTPI	scope
+Math	SUBTOTAL	scope
+Math	SUM	scope
+Math	SUMIF	scope
+Math	SUMIFS	scope
+Math	SUMPRODUCT	scope
+Math	SUMSQ	scope
+Math	SUMX2MY2	scope
+Math	SUMX2PY2	scope
+Math	SUMXMY2	scope
+Math	TAN	scope
+Math	TANH	scope
+Math	TRUNC	scope
+Logical	AND	scope
+Logical	BYCOL	scope
+Logical	BYROW	scope
+Logical	FALSE	scope
+Logical	IF	scope
+Logical	IFERROR	scope
+Logical	IFNA	scope
+Logical	IFS	scope
+Logical	LAMBDA	scope
+Logical	LET	scope
+Logical	MAKEARRAY	scope
+Logical	MAP	scope
+Logical	NOT	scope
+Logical	OR	scope
+Logical	REDUCE	scope
+Logical	SCAN	scope
+Logical	SWITCH	scope
+Logical	TRUE	scope
+Logical	XOR	scope
+Text	ARRAYTOTEXT	scope
+Text	CHAR	scope
+Text	CLEAN	scope
+Text	CODE	scope
+Text	CONCAT	scope
+Text	CONCATENATE	scope
+Text	DOLLAR	scope
+Text	EXACT	scope
+Text	FIND	scope
+Text	FIXED	scope
+Text	LEFT	scope
+Text	LEN	scope
+Text	LOWER	scope
+Text	MID	scope
+Text	NUMBERVALUE	scope
+Text	PROPER	scope
+Text	REGEXEXTRACT	scope
+Text	REGEXREPLACE	scope
+Text	REGEXTEST	scope
+Text	REPLACE	scope
+Text	REPT	scope
+Text	RIGHT	scope
+Text	SEARCH	scope
+Text	SUBSTITUTE	scope
+Text	T	scope
+Text	TEXT	scope
+Text	TEXTAFTER	scope
+Text	TEXTBEFORE	scope
+Text	TEXTJOIN	scope
+Text	TEXTSPLIT	scope
+Text	TRIM	scope
+Text	UNICHAR	scope
+Text	UNICODE	scope
+Text	UPPER	scope
+Text	VALUE	scope
+Text	VALUETOTEXT	scope
+Information	CELL	scope
+Information	ERROR.TYPE	scope
+Information	INFO	scope
+Information	ISBLANK	scope
+Information	ISERR	scope
+Information	ISERROR	scope
+Information	ISEVEN	scope
+Information	ISFORMULA	scope
+Information	ISLOGICAL	scope
+Information	ISNA	scope
+Information	ISNONTEXT	scope
+Information	ISNUMBER	scope
+Information	ISODD	scope
+Information	ISOMITTED	scope
+Information	ISREF	scope
+Information	ISTEXT	scope
+Information	N	scope
+Information	NA	scope
+Information	SHEET	scope
+Information	SHEETS	scope
+Information	TYPE	scope
+Database	DAVERAGE	scope
+Database	DCOUNT	scope
+Database	DCOUNTA	scope
+Database	DGET	scope
+Database	DMAX	scope
+Database	DMIN	scope
+Database	DPRODUCT	scope
+Database	DSTDEV	scope
+Database	DSTDEVP	scope
+Database	DSUM	scope
+Database	DVAR	scope
+Database	DVARP	scope
+Engineering	BESSELI
+Engineering	BESSELJ
+Engineering	BESSELK
+Engineering	BESSELY
+Engineering	BIN2DEC
+Engineering	BIN2HEX
+Engineering	BIN2OCT
+Engineering	BITAND
+Engineering	BITLSHIFT
+Engineering	BITOR
+Engineering	BITRSHIFT
+Engineering	BITXOR
+Engineering	COMPLEX
+Engineering	CONVERT
+Engineering	DEC2BIN
+Engineering	DEC2HEX
+Engineering	DEC2OCT
+Engineering	DELTA
+Engineering	ERF
+Engineering	ERF.PRECISE
+Engineering	ERFC
+Engineering	ERFC.PRECISE
+Engineering	GESTEP
+Engineering	HEX2BIN
+Engineering	HEX2DEC
+Engineering	HEX2OCT
+Engineering	IMABS
+Engineering	IMAGINARY
+Engineering	IMARGUMENT
+Engineering	IMCONJUGATE
+Engineering	IMCOS
+Engineering	IMCOSH
+Engineering	IMCOT
+Engineering	IMCSC
+Engineering	IMCSCH
+Engineering	IMDIV
+Engineering	IMEXP
+Engineering	IMLN
+Engineering	IMLOG10
+Engineering	IMLOG2
+Engineering	IMPOWER
+Engineering	IMPRODUCT
+Engineering	IMREAL
+Engineering	IMSEC
+Engineering	IMSECH
+Engineering	IMSIN
+Engineering	IMSINH
+Engineering	IMSQRT
+Engineering	IMSUB
+Engineering	IMSUM
+Engineering	IMTAN
+Engineering	OCT2BIN
+Engineering	OCT2DEC
+Engineering	OCT2HEX
+Online and language-specific	ASC
+Online and language-specific	BAHTTEXT
+Online and language-specific	COPILOT
+Online and language-specific	CUBEKPIMEMBER
+Online and language-specific	CUBEMEMBER
+Online and language-specific	CUBEMEMBERPROPERTY
+Online and language-specific	CUBERANKEDMEMBER
+Online and language-specific	CUBESET
+Online and language-specific	CUBESETCOUNT
+Online and language-specific	CUBEVALUE
+Online and language-specific	DBCS
+Online and language-specific	DETECTLANGUAGE
+Online and language-specific	ENCODEURL
+Online and language-specific	FIELDVALUE
+Online and language-specific	FILTERXML
+Online and language-specific	FINDB
+Online and language-specific	IMAGE
+Online and language-specific	JIS
+Online and language-specific	LEFTB
+Online and language-specific	LENB
+Online and language-specific	MIDB
+Online and language-specific	PHONETIC
+Online and language-specific	REPLACEB
+Online and language-specific	RIGHTB
+Online and language-specific	RTD
+Online and language-specific	SEARCHB
+Online and language-specific	STOCKHISTORY
+Online and language-specific	TRANSLATE
+Online and language-specific	WEBSERVICE
+Online and language-specific	YEN

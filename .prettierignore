@@ -1,0 +1,13 @@
+vendor/
+target/
+out/
+dist/
+Cargo.lock
+pnpm-lock.yaml
+playwright-report/
+test-results/
+conformance/known.json
+conformance/REPORT.md
+
+# The example is laid out the way the writer writes, which `tests/book.rs` checks.
+examples

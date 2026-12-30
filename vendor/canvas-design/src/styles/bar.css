@@ -1,0 +1,115 @@
+/* The top bar that every canvas has: CanvasBar. `data-fold` on the bar names what it gave up for room. */
+.dc-bar-start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.dc-bar-start > .dc-breadcrumb {
+  min-width: 0;
+}
+.dc-bar-state {
+  flex: none;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  white-space: nowrap;
+}
+.dc-bar-state::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-warning);
+}
+.dc-bar-state[data-state='approved']::before {
+  background: var(--color-success);
+}
+.dc-topbar:has(.dc-bar-start) > .dc-topbar-actions {
+  flex: none;
+  gap: var(--space-1);
+}
+.dc-topbar:has(.dc-bar-start) .dc-button-sm {
+  height: 28px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.dc-bar-pair,
+.dc-bar-own,
+.dc-bar-export,
+.dc-bar-views {
+  display: inline-flex;
+  align-items: center;
+}
+.dc-bar-own {
+  gap: var(--space-1);
+}
+.dc-bar-own .dc-button:is([aria-pressed='true'], [aria-expanded='true']),
+.dc-bar-pair > .dc-button[aria-expanded='true'] {
+  background: var(--color-surface-active);
+}
+/* An answer that nobody has read yet. The name and the tooltip say it in words. */
+.dc-bar-pair[data-news] > .dc-button:first-child > svg {
+  color: var(--color-claude);
+}
+/* The menu beside Review is part of it. */
+/* As wide as the least that a finger can press. */
+.dc-bar-more {
+  min-width: 24px;
+  padding: 0 4px;
+}
+.dc-bar-claude {
+  color: var(--color-claude);
+}
+/* While Claude is not listening its picture is faint. The name and the tooltip say it in words. */
+.dc-bar-claude[data-deaf] > svg:first-child {
+  opacity: 0.45;
+}
+.dc-bar-hears {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 21rem;
+  margin-top: var(--space-1);
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  line-height: var(--leading-snug);
+}
+.dc-bar-hears > strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+.dc-bar-saved {
+  padding-left: var(--space-1);
+}
+
+.dc-topbar[data-fold~='views'] .dc-bar-views,
+.dc-topbar[data-fold~='export'] :is(.dc-bar-export, .dc-bar-more),
+.dc-topbar[data-fold~='export'] .dc-topbar-actions .dc-button > svg:nth-of-type(2) {
+  display: none;
+}
+.dc-bar-saved-short {
+  display: none;
+}
+.dc-bar-saved-short::before {
+  content: attr(data-word);
+  content: attr(data-word) / '';
+}
+.dc-topbar[data-fold~='saved'] .dc-connection[data-status='offline'] .dc-bar-saved-short {
+  display: inline;
+}
+.dc-topbar[data-fold~='words'] .dc-bar-word,
+.dc-topbar[data-fold~='saved'] .dc-connection:not([data-status='offline']) .dc-connection-words,
+.dc-topbar[data-fold~='saved'] .dc-connection[data-status='offline'] .dc-bar-saved-word {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}

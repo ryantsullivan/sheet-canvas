@@ -1,0 +1,61 @@
+/* A live part of another file in a page (`LiveBlock`). */
+.dc-block {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+/* The drawings are made for a white page, in both themes. */
+.dc-block-drawing {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  outline: 1px solid var(--color-border);
+  outline-offset: -1px;
+  background: #fff;
+}
+.dc-block-gone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.dc-block-gone > svg {
+  flex: none;
+}
+.dc-block-gone p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dc-block-gone b {
+  display: block;
+  font-weight: 600;
+}
+.dc-block-about {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+.dc-block-about span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-block-about a {
+  flex: none;
+  color: inherit;
+  text-decoration: underline;
+}
+.dc-block-about a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

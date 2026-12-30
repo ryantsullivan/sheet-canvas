@@ -1,0 +1,21 @@
+{
+  "name": "sheet-canvas",
+  "owner": {
+    "name": "ryantsullivan",
+    "url": "https://github.com/ryantsullivan"
+  },
+  "metadata": {
+    "description": "sheet-canvas, a live spreadsheet for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "sheet-canvas",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ryantsullivan/sheet-canvas.git",
+        "ref": "release"
+      },
+      "description": "Build and question spreadsheets with AI in a live canvas, and export native Excel files with live formulas."
+    }
+  ]
+}

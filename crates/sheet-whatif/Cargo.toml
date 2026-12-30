@@ -1,0 +1,19 @@
+[package]
+name = "sheet-whatif"
+description = "What-if on a workbook: scenarios side by side, goal seek and sensitivity, all on shadow copies. No I/O."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sheet-live = { path = "../sheet-live" }
+sheet-model = { path = "../sheet-model" }
+sheet-trace = { path = "../sheet-trace" }
+
+[dev-dependencies]
+sheet-calc = { path = "../sheet-calc" }
+sheet-kit = { path = "../sheet-kit" }
+yrs = { path = "../../vendor/canvas-design/engine/patches/yrs" }

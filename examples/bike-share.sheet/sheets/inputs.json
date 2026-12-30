@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "columns": [
+    { "range": "A", "size": 220 },
+    { "range": "C", "size": 200 }
+  ],
+  "validation": [
+    {
+      "range": "B4",
+      "type": "decimal",
+      "op": "between",
+      "value": 0,
+      "to": 24,
+      "message": "Enter the average number of rides, from 0 to 24."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Across",
+  "source": "Trips",
+  "at": "'Across sheet'!B4",
+  "rows": [
+    {
+      "column": "Region"
+    }
+  ],
+  "columns": [
+    {
+      "column": "Boat"
+    }
+  ],
+  "values": [
+    {
+      "column": "Revenue",
+      "as": "sum"
+    }
+  ],
+  "totals": true
+}

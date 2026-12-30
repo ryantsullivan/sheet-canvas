@@ -1,0 +1,67 @@
+[workspace]
+resolver = "3"
+members = ["crates/canvas-engine", "crates/canvas-calc", "crates/canvas-calc-wasm", "crates/canvas-tsx", "crates/canvas-look", "crates/canvas-motion", "crates/canvas-sound", "crates/canvas-talk"]
+exclude = ["patches"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+rust-version = "1.90"
+
+[workspace.dependencies]
+anyhow = "1"
+async-trait = "0.1"
+axum = { version = "0.8", default-features = false, features = ["http1", "ws", "query", "tokio", "json"] }
+base64 = "0.22"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+notify = { version = "8", default-features = false }
+rand = "0.9"
+resvg = { version = "0.45", default-features = false, features = ["text", "raster-images"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "io-util", "net", "sync", "time", "signal", "process", "fs"] }
+windows-sys = "0.61"
+# With fixes for undo: see its PATCHES.md.
+yrs = { path = "patches/yrs", features = ["sync"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"
+
+# Without these, canvas-look's tests spend minutes in an unoptimised JavaScript engine.
+[profile.dev.package.boa_engine]
+opt-level = 1
+[profile.dev.package.boa_gc]
+opt-level = 1
+[profile.dev.package.boa_parser]
+opt-level = 1
+[profile.dev.package.boa_string]
+opt-level = 1
+[profile.dev.package.takumi-core]
+opt-level = 1
+# The same for the painter of canvas-motion.
+[profile.dev.package."resvg@0.51.0"]
+opt-level = 1
+[profile.dev.package."usvg@0.51.0"]
+opt-level = 1
+[profile.dev.package."tiny-skia@0.12.0"]
+opt-level = 1
+[profile.dev.package."tiny-skia-path@0.12.0"]
+opt-level = 1
+[profile.dev.package.canvas-motion]
+opt-level = 1
+# The same for canvas-sound, whose tests mix whole clips.
+[profile.dev.package.canvas-sound]
+opt-level = 2
+
+# The painter in canvas-look asks for a C library to write WebP, which it never does. A workspace that
+# depends on canvas-look needs this line too, with the path to this folder.
+[patch.crates-io]
+libwebp-sys = { path = "patches/libwebp-sys" }

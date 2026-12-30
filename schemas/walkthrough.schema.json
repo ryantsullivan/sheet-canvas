@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "walkthrough.schema.json",
+  "title": "walkthroughs/<id>.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "stops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 12,
+            "description": "What lights up, all on one sheet: ranges, names, tables, `chart:<id>` or `tile:<sheet id>/<tile id>`."
+          },
+          "say": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Plain text. `[words](Plan!B4)` shows that cell's value beside the words."
+          }
+        },
+        "required": ["at", "say"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 30
+    }
+  },
+  "required": ["version", "name", "stops"],
+  "additionalProperties": false
+}

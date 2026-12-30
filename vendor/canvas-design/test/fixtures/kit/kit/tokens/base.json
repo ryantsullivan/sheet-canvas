@@ -1,0 +1,11 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "sans": { "$value": ["Fixture Sans", "system-ui", "sans-serif"] },
+    "serif": { "$value": ["Fixture Serif", "Georgia", "serif"] }
+  },
+  "radius": {
+    "$type": "dimension",
+    "md": { "$value": "8px" }
+  }
+}

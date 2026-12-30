@@ -1,0 +1,77 @@
+/* What became of an export. A canvas with more at its foot than a status bar, such as tabs, raises it
+   with --dc-export-foot. */
+.dc-export {
+  position: fixed;
+  bottom: calc(var(--space-6) + var(--dc-export-foot, var(--space-3)));
+  left: 50%;
+  z-index: 46;
+  display: grid;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: min(30rem, calc(100vw - 2 * var(--space-4)));
+  max-height: min(24rem, 60vh);
+  overflow: auto;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  font-size: var(--size-sm);
+  transform: translateX(-50%);
+}
+.dc-shell:has(.dc-review-bar) .dc-export {
+  bottom: calc(var(--space-6) + 3.75rem + var(--dc-export-foot, var(--space-3)));
+}
+/* Where it would lie over an open side panel, it stands beside it. */
+@media (max-width: 1280px) {
+  body:has(.dc-side-panel[data-over]) .dc-export {
+    left: calc((100vw - var(--dc-panel-width)) / 2);
+    max-width: calc(100vw - var(--dc-panel-width) - 2 * var(--space-4));
+  }
+}
+/* With no room there, the panel is over it until it is closed, or until the keys go to the card. */
+@media (max-width: 640px) {
+  body:has(.dc-side-panel[data-over]) .dc-export {
+    left: 50%;
+    z-index: 39;
+    max-width: none;
+  }
+  body:has(.dc-side-panel[data-over]) .dc-export:focus-within {
+    z-index: 46;
+  }
+}
+/* Folded away, it is a line that says what is still to look at. */
+.dc-export[data-folded] {
+  width: auto;
+  padding-block: var(--space-1);
+}
+.dc-export header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.dc-export :is(h2, h3, p, ul) {
+  margin: 0;
+}
+.dc-export :is(h2, h3) {
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+.dc-export code {
+  overflow-wrap: anywhere;
+}
+.dc-export ul {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+}
+/* In a sentence a button reads as a link, and lines up with the words when it wraps. */
+.dc-export :is(p, li) .dc-button {
+  height: auto;
+  min-height: 24px;
+  padding: 0;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

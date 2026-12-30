@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": { "kind": "claude", "name": "AI" },
+  "createdAt": "2026-12-28T09:30:00Z",
+  "reason": "The insurance was missing",
+  "frame": { "costs": { "name": "Costs", "rows": "r1..r8", "cols": "c1..c3" } },
+  "changes": [
+    {
+      "kind": "arrange",
+      "sheet": "costs",
+      "edit": {
+        "do": "insert",
+        "lines": "rows",
+        "at": 6,
+        "count": 1,
+        "after": ["A6 \"Insurance\"  @label", "B6 210  @input fmt:currency0", "C6 \"May\"  @label"]
+      }
+    }
+  ]
+}

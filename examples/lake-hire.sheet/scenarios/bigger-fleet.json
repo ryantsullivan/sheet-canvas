@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Bigger fleet",
+  "note": "Sixteen more boats, let for a little less.",
+  "order": 2,
+  "overrides": [
+    { "ref": "Plan!B2", "id": "plan/r2/c2", "value": 40 },
+    { "ref": "Plan!B3", "id": "plan/r3/c2", "value": 40 }
+  ]
+}

@@ -1,0 +1,28 @@
+[package]
+name = "canvas-look"
+version = "0.1.0"
+description = "Draws a React artboard to a PNG with no browser, so Claude can see a design while no page is open."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+base64.workspace = true
+boa_engine = { version = "0.22", features = ["annex-b"] }
+fontdb = "0.23"
+image-webp = "0.2"
+png = "0.18"
+serde.workspace = true
+serde_json.workspace = true
+# 2.23 needs newer Unicode tables than Boa 0.22 accepts. Move both when Boa does.
+takumi = { version = "=2.22.1", default-features = false, features = ["font-face", "from-html", "gif", "jpeg", "png", "raster-backend", "rayon", "svg-backend", "svg-source", "woff", "woff2"] }
+# The layout tree that `takumi` measures, which says which box belongs to which element.
+takumi-core = { version = "=0.39.0", default-features = false }
+ttf-parser = "0.25"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[target.'cfg(windows)'.dependencies]
+iana-time-zone = "0.1"
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects"] }

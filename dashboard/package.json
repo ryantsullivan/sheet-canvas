@@ -1,0 +1,38 @@
+{
+  "name": "@sheet-canvas/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The dashboard view of a sheet: tiles, filters and charts.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/dashboard.css"
+  },
+  "scripts": {
+    "workbook": "node scripts/build-workbook.mjs",
+    "demo": "vite",
+    "build:demo": "pnpm run workbook && vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@canvas/design": "workspace:*",
+    "@sheet-canvas/grid": "workspace:*",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "clsx": "2.1.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

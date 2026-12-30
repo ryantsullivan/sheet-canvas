@@ -1,0 +1,386 @@
+name: CI
+
+# The slow checks run once: when a pull request has the label "ready to merge".
+# `plan` leaves out what passed before on the same files (scripts/checks.mjs). `Ready to merge` fails until every
+# check has passed. After a squash merge main has the same files, so there only what is new runs.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+  # Only on main. Runs everything, whatever passed before, and fills the caches that pull requests start from.
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Another label does not stop checks that are running. It waits for them, and then finds that they passed.
+  cancel-in-progress: ${{ github.event.action != 'labeled' || github.event.label.name == 'ready to merge' }}
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: What is left to check
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      # To look for the marks of checks that passed.
+      actions: read
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+      waiting: ${{ steps.plan.outputs.waiting }}
+      keys: ${{ steps.plan.outputs.keys }}
+    steps:
+      - name: Started by hand, only on main
+        # On a branch it would say "Ready to merge" about files without what is new on main.
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo '::error::Add the label "ready to merge" to the pull request instead.'
+          exit 1
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/checks.mjs
+
+  rust:
+    name: Rust format, lint and tests
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'rust')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Both would fill the runner's disk before the last step.
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-wasip1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: rust-lines-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      # Without --all, which would also format the vendored crates that ours depend on by path.
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - name: The model as WebAssembly, for the page
+        run: cargo build --locked -p sheet-model -p sheet-kit -p sheet-chart -p sheet-calc -p sheet-live -p sheet-trace -p sheet-data -p sheet-whatif -p sheet-wasm --target wasm32-wasip1
+      - name: Mark it as passed for these files
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: passed-rust-${{ fromJSON(needs.plan.outputs.keys).rust }}
+          path: rustfmt.toml
+          retention-days: 30
+          overwrite: true
+
+  web:
+    name: Schemas, page types and tests
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'web')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - name: Mark it as passed for these files
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: passed-web-${{ fromJSON(needs.plan.outputs.keys).web }}
+          path: rustfmt.toml
+          retention-days: 30
+          overwrite: true
+
+  e2e:
+    name: End-to-end tests in Chromium
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'e2e')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain, for the workbook as WebAssembly
+        run: rustup toolchain install stable --profile minimal --target wasm32-wasip1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: wasm-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: wasm-${{ runner.os }}-
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Chromium
+        run: |
+          for package in canvas dashboard grid; do
+            if [ -f "$package/playwright.config.ts" ]; then
+              pnpm -C "$package" exec playwright install --with-deps chromium
+            fi
+          done
+      - name: Build the dashboard's demo
+        # Without a cache this takes longer than Playwright waits for a server.
+        run: pnpm --filter @sheet-canvas/dashboard run build:demo
+      - run: pnpm test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: '*/playwright-report'
+          if-no-files-found: ignore
+      - name: Mark it as passed for these files
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: passed-e2e-${{ fromJSON(needs.plan.outputs.keys).e2e }}
+          path: rustfmt.toml
+          retention-days: 30
+          overwrite: true
+
+  engine:
+    name: Static engine binary, offline start and plugin tree
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'engine')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal --target x86_64-unknown-linux-musl --target wasm32-wasip1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: musl-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: musl-${{ runner.os }}-
+      - name: Build the static binary
+        run: |
+          cargo build --locked --release --target x86_64-unknown-linux-musl -p sheet-canvas --bins --example notes-engine
+          file target/x86_64-unknown-linux-musl/release/sheet-canvas-engine | tee /dev/stderr | grep -q 'static'
+      - name: Starts with no network
+        # A network namespace with only loopback: anything the engine fetched would fail here.
+        run: sudo unshare --net -- sh -c 'ip link set lo up && target/x86_64-unknown-linux-musl/release/sheet-canvas-engine --self-check'
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: The third-party notices match what is built in
+        run: node scripts/plugin.mjs notices --check
+      - name: Build the page
+        run: pnpm canvas
+      - name: Assemble the plugin tree
+        run: node scripts/plugin.mjs assemble --out out/plugin --engine target/x86_64-unknown-linux-musl/release/sheet-canvas-engine --web canvas/dist --require-built
+      - name: claude plugin validate --strict
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.353
+          claude plugin validate --strict out/plugin
+      - name: Evals, rehearsed with a stand-in for the model
+        # Nothing is billed: a script on the runner plays Claude, once idle and once with the solutions.
+        run: node scripts/evals.mjs --rehearse
+      - name: Another canvas's engine can serve its page
+        # Without a page the check passes and says so, which would be a mistake here.
+        run: |
+          said=$(out/plugin/scripts/sheet-canvas-engine --self-check)
+          echo "$said"
+          case "$said" in *"no canvas page"*) exit 1 ;; esac
+      - name: Finds kits where Claude Code installs them
+        run: node scripts/check-kits.mjs out/plugin
+      - name: Chromium
+        run: pnpm -C canvas exec playwright install --with-deps chromium
+      - name: The page of the assembled plugin, on its own engine
+        env:
+          SHEET_CANVAS_ENGINE: ${{ github.workspace }}/out/plugin/scripts/sheet-canvas-engine
+          SHEET_CANVAS_WEB: ${{ github.workspace }}/out/plugin/web
+          NEIGHBOUR_ENGINE: ${{ github.workspace }}/target/x86_64-unknown-linux-musl/release/examples/notes-engine
+        run: pnpm test:live
+      - name: The README's screenshots can still be taken
+        env:
+          SHEET_CANVAS_ENGINE: ${{ github.workspace }}/out/plugin/scripts/sheet-canvas-engine
+          SHEET_CANVAS_WEB: ${{ github.workspace }}/out/plugin/web
+          SCREENSHOTS: ${{ github.workspace }}/out/screenshots
+        run: pnpm -C canvas screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: readme-screenshots
+          path: out/screenshots
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-report
+          path: canvas/playwright-report
+          if-no-files-found: ignore
+      - name: Mark it as passed for these files
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: passed-engine-${{ fromJSON(needs.plan.outputs.keys).engine }}
+          path: rustfmt.toml
+          retention-days: 30
+          overwrite: true
+
+  fidelity:
+    name: Excel files pass the Office schemas and recalculate in LibreOffice
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'fidelity')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: rust-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Readers
+        run: |
+          # This takes some 20 seconds, unless a package server stops answering. Another try mostly
+          # works then, so none may last long. Only the downloads are cut off, never an installation.
+          get() {
+            for _ in 1 2 3 4 5; do
+              sudo timeout 75 apt-get -qq -o Acquire::Retries=3 -o Acquire::http::Timeout=15 "$@" && return
+              echo "Trying again: apt-get $1"
+            done
+            return 1
+          }
+          get update
+          get install -y --no-install-recommends --download-only libreoffice-calc
+          sudo apt-get -qq install -y --no-install-recommends --no-download libreoffice-calc
+          pip install --quiet openpyxl==3.1.5
+      - name: Write the example workbooks
+        run: |
+          for book in model edges layout pivots; do
+            cargo run --locked -p sheet-export --example write_xlsx -- "$book" "out/fidelity/$book.xlsx"
+          done
+          for folder in examples/*.sheet crates/sheet-export/tests/books/*.sheet; do
+            book=$(basename "$folder" .sheet)
+            cargo run --locked -p sheet-export --example write_xlsx -- "$folder" "out/fidelity/$book.xlsx"
+          done
+      - name: Solve the eval tasks, and export what that leaves
+        run: |
+          cargo build --locked -p sheet-canvas
+          node scripts/evals-check.mjs --exports out/fidelity/evals
+      - name: Check them against the Office schemas
+        run: dotnet run --project scripts/validate-xlsx -- "$PWD"/out/fidelity/*.xlsx "$PWD"/out/fidelity/evals/*.xlsx
+      - name: Recalculate them in LibreOffice and compare with IronCalc
+        run: |
+          for file in out/fidelity/*.xlsx; do
+            python3 scripts/fidelity.py "$file" "out/fidelity/work/$(basename "$file" .xlsx)"
+          done
+          for file in out/fidelity/evals/*.xlsx; do
+            python3 scripts/fidelity.py --own-values "$file" "out/fidelity/work/$(basename "$file" .xlsx)"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: excel-files
+          path: |
+            out/fidelity/*.xlsx
+            out/fidelity/evals/*.xlsx
+            out/fidelity/work/*/*.pdf
+          if-no-files-found: ignore
+      - name: Mark it as passed for these files
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: passed-fidelity-${{ fromJSON(needs.plan.outputs.keys).fidelity }}
+          path: rustfmt.toml
+          retention-days: 30
+          overwrite: true
+
+  conformance:
+    name: Calculated values against Excel's
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'conformance')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: conformance
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            conformance/target
+          key: conformance-${{ runner.os }}-${{ hashFiles('conformance/Cargo.lock') }}
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - name: Mark it as passed for these files
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: passed-conformance-${{ fromJSON(needs.plan.outputs.keys).conformance }}
+          path: rustfmt.toml
+          retention-days: 30
+          overwrite: true
+
+  package:
+    name: Plugin
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'package')
+    uses: ./.github/workflows/package.yml
+    with:
+      mark: passed-package-${{ fromJSON(needs.plan.outputs.keys).package }}
+
+  ready:
+    name: Ready to merge
+    needs: [plan, web, rust, e2e, engine, fidelity, conformance, package]
+    # Also when the run was stopped: GitHub takes a check that was skipped for one that passed.
+    if: always()
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Every check has passed on these files
+        env:
+          PLAN: ${{ needs.plan.result }}
+          WAITING: ${{ needs.plan.outputs.waiting }}
+          BAD: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          if [ "$PLAN" != success ] || [ "$BAD" != false ]; then
+            echo '::error::A check failed or did not finish.'
+            exit 1
+          fi
+          if [ -n "$WAITING" ]; then
+            echo "::error::Still to run: $WAITING. Bring main in, then add the label \"ready to merge\"."
+            exit 1
+          fi

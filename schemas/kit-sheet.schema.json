@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kit-sheet.schema.json",
+  "title": "A kit's sheet.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "font": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "excel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 409
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:\\./)?[^./\\\\:][^/\\\\:]*(?:/[^./\\\\:][^/\\\\:]*)*\\.ttf$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "roles": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "$ref": "styles.schema.json#/properties/styles/additionalProperties"
+        },
+        "calc": {
+          "$ref": "styles.schema.json#/properties/styles/additionalProperties"
+        },
+        "output": {
+          "$ref": "styles.schema.json#/properties/styles/additionalProperties"
+        },
+        "link": {
+          "$ref": "styles.schema.json#/properties/styles/additionalProperties"
+        },
+        "check": {
+          "$ref": "styles.schema.json#/properties/styles/additionalProperties"
+        },
+        "label": {
+          "$ref": "styles.schema.json#/properties/styles/additionalProperties"
+        },
+        "header": {
+          "$ref": "styles.schema.json#/properties/styles/additionalProperties"
+        },
+        "total": {
+          "$ref": "styles.schema.json#/properties/styles/additionalProperties"
+        }
+      },
+      "additionalProperties": false
+    },
+    "failedCheck": {
+      "$ref": "styles.schema.json#/properties/styles/additionalProperties"
+    },
+    "formats": {
+      "$ref": "styles.schema.json#/properties/formats"
+    },
+    "charts": {
+      "type": "object",
+      "properties": {
+        "palette": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/color"
+          },
+          "minItems": 1
+        },
+        "highlight": {
+          "$ref": "common.schema.json#/$defs/color"
+        },
+        "muted": {
+          "$ref": "common.schema.json#/$defs/color"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/color"
+        },
+        "title": {
+          "type": "object",
+          "properties": {
+            "bold": {
+              "type": "boolean"
+            },
+            "size": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 409
+            },
+            "color": {
+              "$ref": "common.schema.json#/$defs/color"
+            }
+          },
+          "additionalProperties": false
+        },
+        "axis": {
+          "$ref": "common.schema.json#/$defs/color"
+        },
+        "gridlines": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/color"
+            },
+            {
+              "const": false
+            }
+          ]
+        },
+        "size": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 409
+        },
+        "lineWidth": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 20
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "legend": {
+          "enum": ["none", "top", "right", "bottom"]
+        },
+        "maxSeries": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255
+        }
+      },
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "circular-reference": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "failed-check": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "formula-error": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "broken-pattern": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "short-total": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "hard-coded-number": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "empty-reference": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "text-reference": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "mixed-units": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "input-not-styled": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "input-without-source": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "unused-input": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "unnamed-input": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "direct-formatting": {
+          "enum": ["off", "note", "warning", "error"]
+        },
+        "too-many-series": {
+          "enum": ["off", "note", "warning", "error"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "template": {
+      "type": "string",
+      "pattern": "^(?:\\./)?[^./\\\\:][^/\\\\:]*(?:/[^./\\\\:][^/\\\\:]*)*\\.xlsx$"
+    },
+    "reviewer": {
+      "type": "string",
+      "pattern": "^(?:\\./)?[^./\\\\:][^/\\\\:]*(?:/[^./\\\\:][^/\\\\:]*)*\\.md$"
+    }
+  },
+  "additionalProperties": false,
+  "required": ["version"]
+}

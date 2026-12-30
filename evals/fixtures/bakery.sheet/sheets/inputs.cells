@@ -1,0 +1,30 @@
+# sheet: Inputs
+# rows: r1..r9
+# cols: c1..c3
+A1   "Assumption"  @header
+B1   "Value"  @header
+C1   "Source"  @header
+A2   "Loaves per day, first year"  @label
+B2   320  @input fmt:integer
+C2   "Till report, autumn 2026"  @label
+A3   "Growth in loaves each year"  @label
+B3   0.08  @input fmt:percent1
+C3   "Owner's estimate"  @label
+A4   "Price per loaf"  @label
+B4   4.2  @input fmt:currency2
+C4   "Price list, November 2026"  @label
+A5   "Ingredients per loaf"  @label
+B5   1.35  @input fmt:currency2
+C5   "Supplier invoices, October 2026"  @label
+A6   "Open days per year"  @label
+B6   300  @input fmt:integer
+C6   "Opening calendar"  @label
+A7   "Staff cost, first year"  @label
+B7   210000  @input fmt:currency0
+C7   "Payroll"  @label
+A8   "Rent per year"  @label
+B8   48000  @input fmt:currency0
+C8   "Lease"  @label
+A9   "Pay rise each year"  @label
+B9   0.03  @input fmt:percent1
+C9   "Wage agreement"  @label

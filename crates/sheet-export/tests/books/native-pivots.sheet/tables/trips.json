@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "Trips",
+  "ref": "Trips!A1:F41",
+  "columns": ["Day", "Region", "Boat", "Trips", "Revenue", "Season"]
+}

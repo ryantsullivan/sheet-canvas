@@ -1,0 +1,80 @@
+{
+  "name": "@canvas/design",
+  "version": "0.4.5",
+  "private": true,
+  "license": "MIT",
+  "description": "The shared look and feel of the canvas plugins: tokens, fonts, icons, components, the Claude-collaboration patterns and the brand kit format.",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./icons": "./src/icons.ts",
+    "./kit": "./src/kit/index.ts",
+    "./calc": "./src/calc/index.ts",
+    "./view": "./src/view/index.ts",
+    "./view/one-file": "./src/view/one-file.ts",
+    "./motion": "./src/motion/index.ts",
+    "./motion/scene": "./src/motion/scene.ts",
+    "./motion/timeline.v1.schema.json": "./src/motion/timeline.v1.schema.json",
+    "./theme-first.js": "./src/theme-first.js",
+    "./styles.css": "./src/styles/index.css",
+    "./tokens.css": "./src/styles/tokens.css",
+    "./tokens/*": "./tokens/*",
+    "./testing": "./e2e/harness.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "tokens": "node --no-warnings=ExperimentalWarning scripts/build-tokens.mjs",
+    "look:runtime": "node scripts/look-runtime.mjs",
+    "home:page": "node scripts/home-page.mjs",
+    "notices": "node scripts/notices.mjs",
+    "suite": "node scripts/suite.mjs",
+    "gallery": "vite",
+    "build:gallery": "vite build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "clsx": "2.1.1",
+    "cmdk": "1.1.1",
+    "lucide-react": "1.94.0",
+    "radix-ui": "1.9.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "ajv": "8.17.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "linkedom": "0.18.15",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

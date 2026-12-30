@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chart.schema.json",
+  "title": "charts/<id>.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "type": {
+      "enum": [
+        "column",
+        "column-stacked",
+        "column-stacked-100",
+        "bar",
+        "bar-stacked",
+        "bar-stacked-100",
+        "line",
+        "area",
+        "area-stacked",
+        "combo",
+        "scatter",
+        "pie",
+        "doughnut",
+        "waterfall"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alt": {
+      "description": "What a screen reader says. Without it, the title.",
+      "type": "string",
+      "minLength": 1
+    },
+    "place": {
+      "description": "Where it floats. A chart that only dashboards show has none.",
+      "type": "object",
+      "properties": {
+        "sheet": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "cell": {
+          "$ref": "common.schema.json#/$defs/cell"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": ["sheet", "cell", "width", "height"],
+      "additionalProperties": false
+    },
+    "categories": {
+      "$ref": "common.schema.json#/$defs/cells"
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "ref": {
+                    "$ref": "common.schema.json#/$defs/range"
+                  }
+                },
+                "required": ["ref"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "values": {
+            "$ref": "common.schema.json#/$defs/cells"
+          },
+          "x": {
+            "description": "Scatter charts only.",
+            "$ref": "common.schema.json#/$defs/cells"
+          },
+          "as": {
+            "description": "Combo charts only.",
+            "enum": ["column", "line", "area"]
+          },
+          "axis": {
+            "enum": ["primary", "secondary"]
+          },
+          "color": {
+            "$ref": "common.schema.json#/$defs/color"
+          },
+          "labels": {
+            "type": "boolean"
+          },
+          "highlight": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "The points to stand out, counted from 1.",
+            "uniqueItems": true
+          },
+          "slices": {
+            "description": "Pie and doughnut charts only: the colors of single slices, by their place from 1.",
+            "type": "object",
+            "patternProperties": {
+              "^[1-9][0-9]*$": {
+                "$ref": "common.schema.json#/$defs/color"
+              }
+            },
+            "additionalProperties": false
+          },
+          "totals": {
+            "description": "Waterfall charts only: the cells of `values` that hold a total. Every other one is a step from the level that the one before it reached.",
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/range"
+            },
+            "uniqueItems": true
+          },
+          "good": {
+            "description": "The direction that is good. In a waterfall it is up unless it says down, as for costs. In a column, bar or combo chart, the columns of a series that says it are green on the good side of zero and red on the other; without it they have one color.",
+            "enum": ["up", "down"]
+          }
+        },
+        "required": ["values"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "axes": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "format": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "hidden": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "format": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "hidden": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "secondary": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "format": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "hidden": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "legend": {
+      "enum": ["none", "top", "right", "bottom"]
+    }
+  },
+  "required": ["version", "type", "series"],
+  "additionalProperties": false
+}

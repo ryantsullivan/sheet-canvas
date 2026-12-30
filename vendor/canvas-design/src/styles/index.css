@@ -1,0 +1,25 @@
+/*
+ * The design system's one stylesheet: fonts, tokens, base styles, components and the shared
+ * Claude-collaboration patterns. Import it once, before the product's own CSS:
+ *
+ *   import '@canvas/design/styles.css';
+ */
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/source-serif-4/index.css';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+@import './tokens.css';
+@import './base.css';
+@import './chrome.css';
+@import './ui.css';
+@import './controls.css';
+@import './bar.css';
+@import './export.css';
+@import './video.css';
+@import './block.css';
+@import './claude.css';
+@import './comments.css';
+@import './suggestions.css';
+@import './toolbar.css';
+@import './home.css';
+@import './forced-colors.css';

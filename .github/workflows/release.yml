@@ -1,0 +1,45 @@
+name: Release
+
+# Builds and checks the plugin (package.yml). Nothing is published unless someone runs this by hand on main
+# with "publish" ticked: then the tree becomes the next commit of the `release` branch, which the marketplace
+# entry in .claude-plugin/marketplace.json points at.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to the release branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  package:
+    name: Plugin
+    uses: ./.github/workflows/package.yml
+
+  publish:
+    name: Publish to the release branch
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sheet-canvas-plugin
+          path: out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Make it the next commit of the release branch
+        run: |
+          unzip -q out/sheet-canvas.zip -d out/plugin
+          node scripts/plugin.mjs publish out/plugin

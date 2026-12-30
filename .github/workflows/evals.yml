@@ -1,0 +1,78 @@
+name: Evals
+
+# The eval suite against a real model. Started by hand when a new Claude model comes out, and before a
+# release. It needs the ANTHROPIC_API_KEY secret, and every run is billed to that key. The scores are in
+# the artifact, to be committed under evals/scores/.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: The model to run the spreadsheet tasks on
+        required: true
+      runs:
+        description: Runs of each case
+        default: '3'
+      tag:
+        description: Only cases with this tag, such as parity
+        default: ''
+      max_cost_usd:
+        description: Stop starting runs once this much is spent
+        default: '40'
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    name: Spreadsheet tasks on a real model
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: The key is there
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: test -n "$ANTHROPIC_API_KEY" || { echo '::error::Add the ANTHROPIC_API_KEY secret first.'; exit 1; }
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add x86_64-unknown-linux-musl wasm32-wasip1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: musl-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm canvas
+      - run: cargo build --locked --release --target x86_64-unknown-linux-musl -p sheet-canvas
+      - name: LibreOffice, to recalculate what Claude exports
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-calc
+          pip install --quiet --break-system-packages openpyxl==3.1.5
+      - run: npm install --global @anthropic-ai/claude-code@2.1.353
+      - name: Run them
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          RUNS: ${{ inputs.runs }}
+          TAG: ${{ inputs.tag }}
+          COST: ${{ inputs.max_cost_usd }}
+        run: >
+          node scripts/evals.mjs --model "$MODEL" --runs "$RUNS" --max-cost-usd "$COST"
+          --concurrency 4 --output-dir out/evals ${TAG:+--tag "$TAG"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: |
+            out/evals
+            evals/scores
+          if-no-files-found: ignore

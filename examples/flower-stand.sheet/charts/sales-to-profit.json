@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "type": "waterfall",
+  "title": "Workshops paid for the tax",
+  "subtitle": "From sales to profit, this season",
+  "place": { "sheet": "season", "cell": "D8", "width": 620, "height": 320 },
+  "categories": "Season!A9:A15",
+  "series": [
+    {
+      "values": "Season!B9:B15",
+      "labels": true,
+      "totals": ["Season!B9", "Season!B12", "Season!B15"]
+    }
+  ]
+}

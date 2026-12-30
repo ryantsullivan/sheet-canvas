@@ -1,0 +1,39 @@
+{
+  "name": "@sheet-canvas/canvas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The canvas page: a workbook's sheets, the grid, and Claude's place in it.",
+  "type": "module",
+  "scripts": {
+    "build": "vite build --config vite.page.config.ts && vite build --config vite.offline.config.ts && vite build --config vite.view.config.ts",
+    "demo": "vite",
+    "build:demo": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:live": "playwright test --config playwright.live.config.ts",
+    "screenshots": "playwright test --config playwright.screenshots.config.ts"
+  },
+  "dependencies": {
+    "@canvas/design": "workspace:*",
+    "@sheet-canvas/dashboard": "workspace:*",
+    "@sheet-canvas/grid": "workspace:*",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "y-protocols": "1.0.7",
+    "y-websocket": "3.1.0",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

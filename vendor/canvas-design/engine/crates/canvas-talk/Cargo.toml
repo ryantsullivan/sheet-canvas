@@ -1,0 +1,15 @@
+[package]
+name = "canvas-talk"
+version = "0.1.0"
+description = "Comments on a canvas: their threads, which of them wait for Claude, and the hook that wakes it."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+canvas-engine = { path = "../canvas-engine" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

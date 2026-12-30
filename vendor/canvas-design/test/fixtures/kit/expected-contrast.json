@@ -1,0 +1,273 @@
+{
+  "pairs": [
+    {
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text",
+      "background": "canvas",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text-muted",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text-muted",
+      "background": "surface-raised",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text-muted",
+      "background": "canvas",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text-faint",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text-faint",
+      "background": "surface-raised",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "accent-text",
+      "background": "accent",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "claude",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "claude-text",
+      "background": "claude",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "insert",
+      "background": "insert-soft",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "delete",
+      "background": "delete-soft",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text",
+      "background": "comment",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text",
+      "background": "comment-active",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text",
+      "background": "highlight",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "text",
+      "background": "selection",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "danger",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "warning",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "callout-note",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "callout-tip",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "callout-important",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "callout-warning",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "callout-caution",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "focus",
+      "background": "surface",
+      "minimum": 3
+    },
+    {
+      "foreground": "focus",
+      "background": "canvas",
+      "minimum": 3
+    },
+    {
+      "foreground": "border-strong",
+      "background": "surface",
+      "minimum": 1.5
+    },
+    {
+      "foreground": "syntax-comment",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-keyword",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-string",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-number",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-function",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-type",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-attr",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-tag",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-meta",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-inserted",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "syntax-deleted",
+      "background": "surface-sunken",
+      "minimum": 4.5
+    }
+  ],
+  "failures": [
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "surface",
+      "ratio": null,
+      "minimum": 4.5,
+      "message": "In the light theme, text or surface could not be read as a colour."
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "canvas",
+      "ratio": null,
+      "minimum": 4.5,
+      "message": "In the light theme, text or canvas could not be read as a colour."
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "surface-sunken",
+      "ratio": null,
+      "minimum": 4.5,
+      "message": "In the light theme, text or surface-sunken could not be read as a colour."
+    },
+    {
+      "theme": "light",
+      "foreground": "accent",
+      "background": "surface",
+      "ratio": 1.84,
+      "minimum": 4.5,
+      "message": "In the light theme, accent on surface reaches 1.84:1; it needs 4.5:1."
+    },
+    {
+      "theme": "light",
+      "foreground": "accent-text",
+      "background": "accent",
+      "ratio": 1.84,
+      "minimum": 4.5,
+      "message": "In the light theme, accent-text on accent reaches 1.84:1; it needs 4.5:1."
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "comment",
+      "ratio": null,
+      "minimum": 4.5,
+      "message": "In the light theme, text or comment could not be read as a colour."
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "comment-active",
+      "ratio": null,
+      "minimum": 4.5,
+      "message": "In the light theme, text or comment-active could not be read as a colour."
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "highlight",
+      "ratio": null,
+      "minimum": 4.5,
+      "message": "In the light theme, text or highlight could not be read as a colour."
+    },
+    {
+      "theme": "light",
+      "foreground": "text",
+      "background": "selection",
+      "ratio": null,
+      "minimum": 4.5,
+      "message": "In the light theme, text or selection could not be read as a colour."
+    }
+  ]
+}

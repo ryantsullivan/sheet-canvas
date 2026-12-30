@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "title": "What next season can make",
+  "subtitle": "Boat hire on the lake, 2027",
+  "takeaway": { "ref": "Plan!B22" },
+  "controls": [
+    {
+      "cell": "Plan!B2",
+      "control": "slider",
+      "label": "Price for a day",
+      "min": 20,
+      "max": 90,
+      "step": 1,
+      "start": 45
+    },
+    {
+      "cell": "Plan!B4",
+      "control": "slider",
+      "label": "Boats out on a fine day",
+      "min": 0.2,
+      "max": 0.95,
+      "step": 0.01,
+      "start": 0.55
+    },
+    {
+      "cell": "Plan!B3",
+      "control": "number",
+      "label": "Boats",
+      "min": 1,
+      "max": 80,
+      "step": 1,
+      "start": 24
+    },
+    {
+      "cell": "Plan!B5",
+      "control": "choice",
+      "label": "Open",
+      "options": ["June to August", "April to October", "All year"],
+      "start": "April to October"
+    },
+    { "cell": "Plan!B6", "control": "toggle", "label": "A guide on every boat", "start": false }
+  ],
+  "tiles": [
+    {
+      "id": "profit",
+      "width": 4,
+      "title": "Profit",
+      "type": "kpi",
+      "value": "Plan!B20",
+      "compare": { "to": "Plan!B14", "label": "against what we want", "show": "change" },
+      "good": "up"
+    },
+    { "id": "revenue", "width": 4, "title": "Revenue", "type": "kpi", "value": "Plan!B18" },
+    { "id": "cost", "width": 4, "title": "Cost", "type": "kpi", "value": "Plan!B19" },
+    { "id": "by-month", "width": 12, "type": "chart", "chart": "profit-by-month" },
+    {
+      "id": "about",
+      "type": "note",
+      "text": "Each dollar over 45 keeps a few more people ashore. The shares are guesses from last season."
+    }
+  ]
+}

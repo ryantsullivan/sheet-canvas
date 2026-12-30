@@ -1,0 +1,56 @@
+[package]
+name = "sheet-canvas"
+description = "The sheet module of the canvas engine (MCP tools, persistence, embeds) and the sheet-canvas engine binary."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "sheet-canvas-engine"
+path = "src/main.rs"
+
+# The smallest canvas, from the shared engine: another canvas for the live tests to run beside.
+[[example]]
+name = "notes-engine"
+path = "../../vendor/canvas-design/engine/crates/canvas-engine/examples/notes-engine.rs"
+
+[dependencies]
+anyhow.workspace = true
+base64 = "0.22"
+canvas-engine = { path = "../../vendor/canvas-design/engine/crates/canvas-engine" }
+flate2 = "1"
+# The version the engine watches the workbooks with.
+notify = { version = "8", default-features = false }
+# The version the calculation library asks for the time zone with.
+iana-time-zone = "0.1"
+rand = "0.9"
+serde.workspace = true
+serde_json.workspace = true
+# The version the engine takes its hashes with.
+sha2 = "0.10"
+sheet-calc = { path = "../sheet-calc" }
+sheet-chart = { path = "../sheet-chart" }
+sheet-data = { path = "../sheet-data" }
+sheet-export = { path = "../sheet-export" }
+sheet-import = { path = "../sheet-import" }
+sheet-kit = { path = "../sheet-kit" }
+sheet-live = { path = "../sheet-live" }
+sheet-model = { path = "../sheet-model" }
+sheet-source = { path = "../sheet-source" }
+sheet-trace = { path = "../sheet-trace" }
+sheet-whatif = { path = "../sheet-whatif" }
+# The version the engine draws with, to measure text the same way.
+ttf-parser = "0.25"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+# The version the engine asks Windows with.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Wdk_System_Threading", "Win32_Foundation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Kernel", "Win32_System_Threading", "Win32_UI_Shell"] }
+
+[dev-dependencies]
+canvas-engine = { path = "../../vendor/canvas-design/engine/crates/canvas-engine", features = ["testing"] }
+rust_xlsxwriter = "0.107"
+sheet-calc = { path = "../sheet-calc" }
+tempfile = "3"
+zip = { version = "9", default-features = false, features = ["deflate"] }

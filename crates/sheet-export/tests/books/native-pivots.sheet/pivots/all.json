@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "All",
+  "source": "Trips",
+  "at": "'All sheet'!B4",
+  "values": [
+    {
+      "column": "Trips",
+      "as": "sum"
+    },
+    {
+      "column": "Revenue",
+      "as": "min"
+    }
+  ]
+}

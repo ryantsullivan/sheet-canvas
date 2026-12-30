@@ -1,0 +1,404 @@
+/* The grid and its formula bar. Colours, type and spacing come from @canvas/design's tokens. */
+
+/* Inter's digits, all of one width, so columns of numbers line up on a canvas. */
+@font-face {
+  font-family: 'Sheet Figures';
+  src: url('../fonts/sheet-figures.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range: U+0030-0039;
+}
+
+.sg-grid {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--color-surface);
+  /* Placed parts keep to themselves, so menus and cards of the page stay above them. */
+  isolation: isolate;
+}
+.sg-scroller {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: none;
+  outline: none;
+  touch-action: pan-x pan-y;
+}
+.sg-canvas {
+  position: sticky;
+  top: 0;
+  left: 0;
+  display: block;
+}
+.sg-extent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+/* What floats over the cells. It lies in what scrolls, so the wheel over it still scrolls the sheet,
+   and is kept in sight, so that the grid places it as it draws. */
+.sg-floats {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 0;
+  height: 0;
+}
+.sg-floats-layer {
+  position: absolute;
+  overflow: clip;
+  pointer-events: none;
+}
+.sg-float,
+.sg-float-target {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+}
+.sg-float {
+  border-radius: var(--radius-md);
+  outline: none;
+  cursor: move;
+  pointer-events: auto;
+}
+.sg-float[data-fixed] {
+  cursor: default;
+}
+.sg-float:focus-within {
+  z-index: 1;
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+.sg-float:focus-within:not([data-fixed]) {
+  touch-action: none;
+}
+.sg-float[data-dragged] {
+  z-index: 2;
+  box-shadow:
+    0 0 0 2px var(--color-accent),
+    var(--shadow-lg);
+}
+.sg-float-target {
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-md);
+}
+.sg-float-grip {
+  position: absolute;
+}
+.sg-float-grip[data-edge='right'] {
+  top: 0;
+  right: -4px;
+  width: 8px;
+  height: 100%;
+  cursor: ew-resize;
+}
+.sg-float-grip[data-edge='bottom'] {
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  cursor: ns-resize;
+}
+.sg-float-grip[data-edge='corner'] {
+  right: -6px;
+  bottom: -6px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+}
+.sg-float:focus-within > .sg-float-grip[data-edge='corner']::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--color-surface);
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+.sg-guide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+.sg-guide[data-axis='col'] {
+  width: 1px;
+  height: 100%;
+}
+.sg-guide[data-axis='row'] {
+  width: 100%;
+  height: 1px;
+}
+
+/* For screen readers. Every cell but the active one is clipped away; the canvas shows them all. */
+.sg-mirror {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sg-mirror [role='rowheader'],
+.sg-mirror [role='columnheader'],
+.sg-mirror [role='gridcell']:not(:has(.sg-editor)),
+.sg-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The active cell's text field: there all along, and seen once something is typed. */
+.sg-editor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: max-content;
+  opacity: 0;
+}
+.sg-editor[data-editing] {
+  opacity: 1;
+  overflow: auto;
+  pointer-events: auto;
+  background: var(--color-surface-raised);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  box-shadow: var(--shadow-md);
+}
+
+.sg-over {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* Beside a cell that takes its value from a list. */
+.sg-list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 18px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.sg-list:hover {
+  background: var(--color-surface-hover);
+}
+
+.sg-input {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  font-family: 'Sheet Figures', var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+}
+.sg-input-colors,
+.sg-input-field {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 3px 6px;
+  border: 0;
+  font: inherit;
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sg-input-colors {
+  color: var(--color-text);
+  pointer-events: none;
+}
+/* As wide as the same words in the field, so that the caret is where they are. */
+.sg-input-words[data-bold] {
+  -webkit-text-stroke: 0.045em currentcolor;
+}
+.sg-input-words[data-italic] {
+  font-style: oblique 12deg;
+}
+.sg-input-field {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--color-text);
+}
+.sg-input-field::selection {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.sg-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.sg-bar-place {
+  position: relative;
+  flex: none;
+}
+.sg-bar-wrong:not(:empty) {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: 280px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  color: var(--color-danger);
+  font-size: var(--size-sm);
+}
+.sg-bar-name {
+  width: 7.5rem;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-size: var(--size-sm);
+  font-variant-numeric: tabular-nums;
+}
+.sg-bar-name:hover {
+  background: var(--color-surface-hover);
+}
+.sg-bar-name:focus {
+  border-color: var(--color-focus);
+  background: var(--color-surface);
+  outline: 1px solid var(--color-focus);
+  outline-offset: 0;
+}
+.sg-bar-name[aria-invalid] {
+  border-color: var(--color-danger);
+  outline-color: var(--color-danger);
+}
+.sg-bar-actions {
+  display: flex;
+}
+.sg-bar-fx {
+  flex: none;
+  padding: 0 var(--space-1);
+  border-left: 1px solid var(--color-border);
+  padding-left: var(--space-3);
+  color: var(--color-text-muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  line-height: 28px;
+}
+.sg-bar-input {
+  flex: 1;
+  max-height: 118px;
+  padding: 2px 0;
+  border-radius: var(--radius-md);
+  overflow: hidden auto;
+}
+.sg-bar-input:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+
+/* Beside a formula as it is typed. */
+.sg-help {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: max-content;
+  max-width: min(32rem, calc(100vw - 8px));
+}
+.sg-help-list {
+  max-height: 15.5rem;
+  overflow-y: auto;
+  scroll-padding: var(--space-1);
+}
+.sg-help-item {
+  min-height: 28px;
+  font-size: var(--size-sm);
+}
+.sg-help-item:hover {
+  background: var(--color-surface-hover);
+}
+.sg-help-kind {
+  flex: none;
+  width: 1rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-align: center;
+}
+.sg-help-name {
+  flex: none;
+  min-width: 6.5rem;
+  font-weight: 500;
+}
+.sg-pill {
+  min-width: 0;
+  padding: 0 7px;
+  border-radius: 10px;
+  color: var(--color-text);
+}
+.sg-help-about {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sg-help-call {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  /* Cells under it can still be pointed at. */
+  pointer-events: none;
+}
+.sg-help-refused {
+  max-width: 20rem;
+  border-color: var(--color-danger);
+  color: var(--color-text);
+}
+.sg-help-call .sg-help-about {
+  white-space: normal;
+}
+.sg-help-arg[data-now] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  .sg-input-field {
+    color: FieldText;
+  }
+  .sg-input-colors {
+    visibility: hidden;
+  }
+}

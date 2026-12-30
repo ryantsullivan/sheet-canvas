@@ -1,0 +1,243 @@
+# sheet: Trips
+# rows: r1..r41
+# cols: c1..c6
+A1   "Day"  @header
+B1   "Region"  @header
+C1   "Boat"  @header
+D1   "Trips"  @header
+E1   "Revenue"  @header
+F1   "Season"  @header
+A2   2026-05-01  @input fmt:date
+B2   "Islands"  @label
+C2   "Double"  @label
+D2   2  @input fmt:integer
+E2   120  @input fmt:currency0
+F2   2026  @input
+A3   2026-05-02  @input fmt:date
+B3   "North & East"  @label
+C3   "Double"  @label
+D3   3  @input fmt:integer
+E3   105  @input fmt:currency0
+F3   2027  @input
+A4   2026-05-03  @input fmt:date
+B4   "Harbour"  @label
+C4   "Single"  @label
+D4   7  @input fmt:integer
+E4   420  @input fmt:currency0
+F4   2026  @input
+A5   2026-05-04  @input fmt:date
+B5   "harbour"  @label
+C5   "Single"  @label
+D5   4  @input fmt:integer
+E5   240  @input fmt:currency0
+F5   2027  @input
+A6   2026-05-05  @input fmt:date
+C6   "Double"  @label
+D6   5  @input fmt:integer
+E6   175  @input fmt:currency0
+F6   2026  @input
+A7   2026-05-01  @input fmt:date
+B7   "Harbour"  @label
+C7   "Double"  @label
+D7   4  @input fmt:integer
+E7   140  @input fmt:currency0
+F7   2027  @input
+A8   2026-05-02  @input fmt:date
+B8   "harbour"  @label
+C8   "Double"  @label
+D8   4  @input fmt:integer
+E8   140  @input fmt:currency0
+F8   2026  @input
+A9   2026-05-03  @input fmt:date
+B9   "harbour"  @label
+C9   "Double"  @label
+D9   6  @input fmt:integer
+E9   210  @input fmt:currency0
+F9   2027  @input
+A10   2026-05-04  @input fmt:date
+C10   "Double"  @label
+D10   7  @input fmt:integer
+E10   420  @input fmt:currency0
+F10   2026  @input
+A11   2026-05-05  @input fmt:date
+B11   "Islands"  @label
+C11   "Double"  @label
+D11   4  @input fmt:integer
+E11   170  @input fmt:currency0
+F11   2027  @input
+A12   2026-05-01  @input fmt:date
+B12   "harbour"  @label
+C12   "Single"  @label
+D12   5  @input fmt:integer
+E12   175  @input fmt:currency0
+F12   2026  @input
+A13   2026-05-02  @input fmt:date
+B13   "harbour"  @label
+C13   "Double"  @label
+D13   4  @input fmt:integer
+E13   170  @input fmt:currency0
+F13   2027  @input
+A14   2026-05-03  @input fmt:date
+B14   "North & East"  @label
+C14   "Double"  @label
+D14   7  @input fmt:integer
+E14   297.5  @input fmt:currency0
+F14   2026  @input
+A15   2026-05-04  @input fmt:date
+B15   "Islands"  @label
+C15   "Double"  @label
+D15   5  @input fmt:integer
+E15   212.5  @input fmt:currency0
+F15   2027  @input
+A16   2026-05-05  @input fmt:date
+B16   "Harbour"  @label
+C16   "Single"  @label
+D16   1  @input fmt:integer
+E16   42.5  @input fmt:currency0
+F16   2026  @input
+A17   2026-05-01  @input fmt:date
+B17   "harbour"  @label
+C17   "Double"  @label
+D17   6  @input fmt:integer
+E17   210  @input fmt:currency0
+F17   2027  @input
+A18   2026-05-02  @input fmt:date
+B18   "Islands"  @label
+C18   "Double"  @label
+D18   7  @input fmt:integer
+E18   245  @input fmt:currency0
+F18   2026  @input
+A19   2026-05-03  @input fmt:date
+B19   "North & East"  @label
+C19   "Double"  @label
+D19   3  @input fmt:integer
+E19   127.5  @input fmt:currency0
+F19   2027  @input
+A20   2026-05-04  @input fmt:date
+B20   "North & East"  @label
+C20   "Double"  @label
+D20   4  @input fmt:integer
+E20   170  @input fmt:currency0
+F20   2026  @input
+A21   2026-05-05  @input fmt:date
+B21   "Harbour"  @label
+C21   "Single"  @label
+D21   4  @input fmt:integer
+E21   170  @input fmt:currency0
+F21   2027  @input
+A22   2026-05-01  @input fmt:date
+C22   "Single"  @label
+D22   2  @input fmt:integer
+E22   85  @input fmt:currency0
+F22   2026  @input
+A23   2026-05-02  @input fmt:date
+B23   "Islands"  @label
+C23   "Double"  @label
+D23   8  @input fmt:integer
+E23   280  @input fmt:currency0
+F23   2027  @input
+A24   2026-05-03  @input fmt:date
+B24   "Harbour"  @label
+C24   "Double"  @label
+D24   2  @input fmt:integer
+E24   85  @input fmt:currency0
+F24   2026  @input
+A25   2026-05-04  @input fmt:date
+B25   "harbour"  @label
+C25   "Single"  @label
+D25   6  @input fmt:integer
+E25   255  @input fmt:currency0
+F25   2027  @input
+A26   2026-05-05  @input fmt:date
+B26   "harbour"  @label
+C26   "Single"  @label
+D26   7  @input fmt:integer
+E26   420  @input fmt:currency0
+F26   2026  @input
+A27   2026-05-01  @input fmt:date
+B27   "Harbour"  @label
+C27   "Double"  @label
+D27   4  @input fmt:integer
+E27   170  @input fmt:currency0
+F27   2027  @input
+A28   2026-05-02  @input fmt:date
+B28   "harbour"  @label
+C28   "Single"  @label
+D28   5  @input fmt:integer
+E28   212.5  @input fmt:currency0
+F28   2026  @input
+A29   2026-05-03  @input fmt:date
+C29   "Single"  @label
+D29   6  @input fmt:integer
+E29   360  @input fmt:currency0
+F29   2027  @input
+A30   2026-05-04  @input fmt:date
+B30   "Harbour"  @label
+C30   "Double"  @label
+D30   1  @input fmt:integer
+E30   42.5  @input fmt:currency0
+F30   2026  @input
+A31   2026-05-05  @input fmt:date
+B31   "Islands"  @label
+C31   "Double"  @label
+D31   6  @input fmt:integer
+E31   255  @input fmt:currency0
+F31   2027  @input
+A32   2026-05-01  @input fmt:date
+C32   "Single"  @label
+D32   8  @input fmt:integer
+E32   280  @input fmt:currency0
+F32   2026  @input
+A33   2026-05-02  @input fmt:date
+B33   "North & East"  @label
+C33   "Single"  @label
+D33   2  @input fmt:integer
+E33   70  @input fmt:currency0
+F33   2027  @input
+A34   2026-05-03  @input fmt:date
+B34   "Harbour"  @label
+C34   "Single"  @label
+D34   3  @input fmt:integer
+E34   180  @input fmt:currency0
+F34   2026  @input
+A35   2026-05-04  @input fmt:date
+B35   "Islands"  @label
+C35   "Double"  @label
+D35   8  @input fmt:integer
+E35   480  @input fmt:currency0
+F35   2027  @input
+A36   2026-05-05  @input fmt:date
+B36   "Islands"  @label
+C36   "Double"  @label
+D36   1  @input fmt:integer
+E36   35  @input fmt:currency0
+F36   2026  @input
+A37   2026-05-01  @input fmt:date
+C37   "Double"  @label
+D37   7  @input fmt:integer
+E37   420  @input fmt:currency0
+F37   2027  @input
+A38   2026-05-02  @input fmt:date
+B38   "Islands"  @label
+C38   "Double"  @label
+D38   4  @input fmt:integer
+E38   140  @input fmt:currency0
+F38   2026  @input
+A39   2026-05-03  @input fmt:date
+B39   "North & East"  @label
+C39   "Double"  @label
+D39   8  @input fmt:integer
+E39   280  @input fmt:currency0
+F39   2027  @input
+A40   2026-05-04  @input fmt:date
+B40   "Islands"  @label
+C40   "Double"  @label
+D40   8  @input fmt:integer
+E40   280  @input fmt:currency0
+F40   2026  @input
+A41   2026-05-05  @input fmt:date
+B41   "North & East"  @label
+C41   "Single"  @label
+D41   8  @input fmt:integer
+E41   280  @input fmt:currency0
+F41   2027  @input

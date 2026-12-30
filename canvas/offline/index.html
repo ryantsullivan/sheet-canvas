@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Nothing in here can reach a network, whatever the workbook holds. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Dashboard</title>
+  </head>
+  <body>
+    <div id="root"><p class="so-said" role="status">Opening the dashboard</p></div>
+    <noscript>
+      <style>
+        #root {
+          display: none;
+        }
+      </style>
+      <!--picture-->
+    </noscript>
+    <script type="text/plain" id="saved"></script>
+    <script type="text/plain" id="module"></script>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

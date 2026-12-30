@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "table.schema.json",
+  "title": "tables/<id>.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "ref": {
+      "$ref": "common.schema.json#/$defs/range"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "totals": {
+      "type": "boolean"
+    },
+    "banded": {
+      "type": "boolean"
+    },
+    "filters": {
+      "description": "The rows that show are those that every filter lets through.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "column": {
+            "type": "string",
+            "minLength": 1
+          },
+          "op": {
+            "enum": [
+              "equal",
+              "notEqual",
+              "greater",
+              "less",
+              "greaterOrEqual",
+              "lessOrEqual",
+              "between",
+              "notBetween"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/value"
+              },
+              {
+                "description": "Any of them, for equal; none of them, for notEqual.",
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/value"
+                },
+                "minItems": 1
+              }
+            ]
+          },
+          "to": {
+            "description": "The upper end, for between and notBetween.",
+            "$ref": "#/$defs/value"
+          }
+        },
+        "required": ["column", "op", "value"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["version", "name", "ref", "columns"],
+  "additionalProperties": false,
+  "$defs": {
+    "value": {
+      "anyOf": [
+        {
+          "type": ["number", "string", "boolean"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "date": {
+              "$ref": "common.schema.json#/$defs/date"
+            }
+          },
+          "required": ["date"],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

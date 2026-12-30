@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "name": "Rainy summer",
+  "note": "Fewer people on the water, at the same price.",
+  "order": 1,
+  "overrides": [{ "ref": "Plan!B4", "id": "plan/r4/c2", "value": 0.38 }]
+}

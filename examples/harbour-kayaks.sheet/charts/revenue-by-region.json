@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "type": "bar",
+  "title": "Revenue and cost by region",
+  "subtitle": "In the period chosen, every region",
+  "categories": "Dashboard!A30:A32",
+  "series": [
+    { "name": { "ref": "Dashboard!B29" }, "values": "Dashboard!B30:B32", "labels": true },
+    { "name": { "ref": "Dashboard!C29" }, "values": "Dashboard!C30:C32", "labels": true }
+  ]
+}

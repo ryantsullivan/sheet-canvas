@@ -1,0 +1,536 @@
+/* Controls for a side panel: fields, lists, ticks, switches, sliders and colours, drawn as the rest of
+   the page is and never as the browser's own. The elements underneath are native, for their keys and
+   screen reader support. */
+
+.dc-property {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dc-property-label {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.dc-property-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.dc-property-group:not(:first-child) {
+  margin-top: var(--space-2);
+}
+
+.dc-property-group-label {
+  font-size: var(--size-xs);
+  font-weight: 600;
+}
+
+.dc-field {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--size-sm);
+}
+
+.dc-field:focus-visible,
+.dc-swatches input:focus-visible + .dc-swatch {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.dc-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--size-sm);
+}
+
+select.dc-field {
+  /* The arrow and a little room, so that the last letter never goes under it. */
+  padding-right: 26px;
+  appearance: none;
+  background: var(--color-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23858078' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 7px center;
+  text-overflow: ellipsis;
+}
+
+:is(select, button).dc-field:hover:enabled {
+  border-color: var(--color-border-strong);
+}
+
+@supports (appearance: base-select) {
+  select.dc-field,
+  select.dc-field::picker(select) {
+    appearance: base-select;
+  }
+
+  select.dc-field {
+    display: block;
+    /* Words that are too long end before the arrow. */
+    overflow: clip;
+    overflow-clip-margin: content-box;
+    /* In the middle, also of a taller one. */
+    align-content: center;
+    white-space: nowrap;
+  }
+
+  select.dc-field::picker-icon {
+    display: none;
+  }
+
+  select.dc-field::picker(select) {
+    max-height: min(360px, 60vh);
+    margin: var(--space-1) 0;
+    padding: var(--space-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-lg);
+    color: var(--color-text);
+  }
+
+  select.dc-field option {
+    min-height: 28px;
+    padding: 0 var(--space-3) 0 var(--space-2);
+    border-radius: var(--radius-md);
+    outline: none;
+  }
+
+  select.dc-field option:is(:hover, :focus-visible):enabled {
+    background: var(--color-surface-hover);
+  }
+
+  select.dc-field option:disabled {
+    color: var(--color-text-faint);
+  }
+
+  select.dc-field option::checkmark {
+    width: 14px;
+    color: var(--color-text-muted);
+  }
+}
+
+.dc-check input,
+.dc-switch {
+  flex: none;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--color-text-faint);
+  background: var(--color-surface);
+}
+
+.dc-check input {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-sm);
+}
+
+.dc-check input:checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.dc-check input:checked::before {
+  display: block;
+  width: 4px;
+  height: 8px;
+  margin: 1px auto 0;
+  border: solid var(--color-accent-text);
+  border-width: 0 2px 2px 0;
+  content: '';
+  transform: rotate(45deg);
+}
+
+/* A choice of one that has none chosen yet is indeterminate too, and shows no dash. */
+.dc-check input[type='checkbox']:indeterminate::before {
+  display: block;
+  width: 8px;
+  height: 2px;
+  margin: 6px auto 0;
+  background: var(--color-text-muted);
+  content: '';
+}
+
+/* One of a few: on the input itself, so that a card can be a choice too. */
+input.dc-radio {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--color-text-faint);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+input.dc-radio:checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+input.dc-radio:checked::before {
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent-text);
+  content: '';
+  transform: none;
+}
+
+.dc-switch {
+  width: 30px;
+  height: 18px;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  transition: background var(--duration-fast) var(--easing-standard);
+}
+
+.dc-switch::before {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-text-faint);
+  content: '';
+  transition: transform var(--duration-fast) var(--easing-standard);
+}
+
+.dc-switch:indeterminate::before {
+  transform: translateX(6px);
+}
+
+.dc-switch:checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.dc-switch:checked::before {
+  background: var(--color-accent-text);
+  transform: translateX(12px);
+}
+
+:is(.dc-check input, input.dc-radio, .dc-switch):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* What cannot be changed now, dimmed as buttons are. */
+.dc-field:disabled,
+.dc-range:disabled,
+.dc-switch:disabled,
+.dc-check:has(:disabled) {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-switch,
+  .dc-switch::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .dc-check input,
+  input.dc-radio,
+  .dc-switch {
+    appearance: auto;
+  }
+
+  .dc-check input::before,
+  input.dc-radio::before,
+  .dc-switch::before {
+    display: none;
+  }
+}
+
+.dc-color-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: left;
+  cursor: default;
+}
+
+.dc-color-field .dc-swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.dc-color-field svg {
+  flex: none;
+  color: var(--color-text-faint);
+}
+
+.dc-color-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dc-swatch-menu {
+  min-width: 0;
+  padding: var(--space-3);
+}
+
+.dc-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 22px);
+  gap: 10px;
+}
+
+.dc-swatches label {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.dc-swatches input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.dc-color-other {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.dc-picker-open {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-text) 45%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+/* The sign keeps a ground of its own, so that it shows on every colour. */
+.dc-picker-open svg {
+  box-sizing: content-box;
+  padding: 2px;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.dc-picker {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.dc-picker-area {
+  position: relative;
+  height: 112px;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(transparent, #000), linear-gradient(90deg, #fff, transparent),
+    hsl(var(--hue) 100% 50%);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  forced-color-adjust: none;
+}
+
+.dc-picker-area:focus-visible,
+.dc-picker-open:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.dc-picker-area span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 55%);
+  pointer-events: none;
+}
+
+.dc-picker .dc-picker-hue::-webkit-slider-runnable-track {
+  height: 10px;
+  background: linear-gradient(90deg, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00);
+}
+.dc-picker .dc-picker-hue::-moz-range-track {
+  height: 10px;
+  background: linear-gradient(90deg, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00);
+}
+.dc-picker .dc-picker-hue::-webkit-slider-thumb {
+  margin-top: -3px;
+  background: hsl(var(--hue) 100% 50%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 55%);
+}
+.dc-picker .dc-picker-hue::-moz-range-thumb {
+  background: hsl(var(--hue) 100% 50%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 55%);
+}
+
+.dc-color-other .dc-field {
+  flex: 1;
+  width: 0;
+}
+
+.dc-swatch {
+  width: 22px;
+  height: 22px;
+  /* An edge that shows a dark colour on the dark theme and a light one on the light theme. */
+  border: 1px solid color-mix(in srgb, var(--color-text) 45%, transparent);
+  border-radius: 50%;
+}
+
+.dc-swatch[data-none] {
+  background: linear-gradient(
+    to top left,
+    transparent calc(50% - 1px),
+    var(--color-text-muted) calc(50% - 0.5px) calc(50% + 0.5px),
+    transparent calc(50% + 1px)
+  );
+}
+
+.dc-swatch[data-mixed] {
+  background: conic-gradient(
+    var(--color-surface-active) 25%,
+    var(--color-text-faint) 0 50%,
+    var(--color-surface-active) 0 75%,
+    var(--color-text-faint) 0
+  );
+}
+
+.dc-swatches :checked + .dc-swatch {
+  box-shadow:
+    0 0 0 2px var(--color-canvas),
+    0 0 0 4px var(--color-accent);
+}
+
+.dc-range {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  background: none;
+}
+.dc-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-active);
+}
+.dc-range::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-active);
+}
+.dc-range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  appearance: none;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.dc-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.dc-range:focus-visible {
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .dc-range {
+    appearance: auto;
+  }
+
+  .dc-swatch {
+    forced-color-adjust: none;
+  }
+
+  .dc-swatches :checked + .dc-swatch {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .dc-swatches input:focus-visible + .dc-swatch {
+    outline: 3px double CanvasText;
+    outline-offset: 2px;
+  }
+
+  select.dc-field option:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* A button and the menu of its other ways, side by side as one. */
+.dc-split {
+  display: inline-flex;
+}
+.dc-split > .dc-button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.dc-split > .dc-split-more {
+  min-width: 0;
+  margin-left: -1px;
+  padding: 0 5px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* A title retyped where it stands: it reads as text until it is pointed at or typed in. */
+.dc-title-field {
+  field-sizing: content;
+  box-sizing: border-box;
+  min-width: 2rem;
+  max-width: 22rem;
+  height: 26px;
+  margin-left: -3px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.dc-title-field:not(:read-only):hover {
+  border-color: var(--color-border-strong);
+}
+.dc-title-field:focus {
+  border-color: var(--color-focus);
+  outline: 1px solid var(--color-focus);
+  background: var(--color-surface);
+}

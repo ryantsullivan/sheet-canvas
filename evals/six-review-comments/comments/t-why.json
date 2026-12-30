@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "status": "open",
+  "anchors": [
+    {
+      "sheet": "plan",
+      "from": ["r8", "c4"],
+      "to": ["r8", "c4"],
+      "a1": "D8"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c-1",
+      "author": {
+        "kind": "person",
+        "name": "Priya"
+      },
+      "body": "Why is this so much higher than 2027?",
+      "createdAt": "2026-12-21T09:13:00Z",
+      "toClaude": true
+    }
+  ]
+}

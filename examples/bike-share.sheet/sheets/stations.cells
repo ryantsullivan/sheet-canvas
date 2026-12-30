@@ -1,0 +1,20 @@
+# sheet: Stations
+# rows: r1..r5
+# cols: c1..c4
+A1   "Station"  @header
+B1   "Bikes"  @header
+C1   "Rides per day"  @header
+D1   "Rides per bike"  @header
+A2   "Harbour Square"  @label
+B2   160  @input fmt:integer
+C2   624  @input fmt:integer
+D2   =C2/B2  @calc fmt:decimal2 fill:D2:D5
+A3   "Mill Lane"  @label
+B3   90  @input fmt:integer
+C3   288  @input fmt:integer
+A4   "North Gate"  @label
+B4   80  @input fmt:integer
+C4   264  @input fmt:integer
+A5   "University"  @label
+B5   70  @input fmt:integer
+C5   224  @input fmt:integer

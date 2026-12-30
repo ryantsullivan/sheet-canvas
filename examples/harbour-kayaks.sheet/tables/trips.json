@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "name": "Trips",
+  "ref": "Trips!A1:F37",
+  "columns": ["Month", "Region", "Trips", "Revenue", "Budget", "Cost"],
+  "filters": [{ "column": "Trips", "op": "greaterOrEqual", "value": 35 }]
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "formats": { "currency0": "$#,##0;($#,##0)" },
+  "styles": {
+    "headline": { "bold": true, "size": 14 },
+    "loss": { "color": "danger" }
+  }
+}

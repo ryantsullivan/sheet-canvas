@@ -1,0 +1,1 @@
+Cobble & Chain makes $47,312 in 2027, $56,183 in 2028 and $66,066 in 2029, or $169,562 over the three years (`Summary!B2`). Every figure rests on the ones you gave. The plan is in `plans/repair-van.sheet`.

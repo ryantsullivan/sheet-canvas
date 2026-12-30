@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "type": "column",
+  "title": "Revenue passes $1.9 million in the third year",
+  "place": { "sheet": "plan", "cell": "F1", "width": 560, "height": 320 },
+  "categories": "Plan!B1:D1",
+  "series": [
+    { "name": { "ref": "Plan!A4" }, "values": "Plan!B4:D4", "labels": true },
+    { "name": { "ref": "Plan!A7" }, "values": "Plan!B7:D7" }
+  ],
+  "axes": { "value": { "title": "US dollars", "format": "currency0" } },
+  "source": "Plan sheet"
+}

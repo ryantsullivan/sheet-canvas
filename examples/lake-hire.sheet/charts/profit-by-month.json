@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "type": "column",
+  "title": "Profit by month",
+  "subtitle": "What a month brings in, less its upkeep, hut and staff",
+  "categories": "Plan!A25:A36",
+  "series": [{ "name": { "ref": "Plan!F24" }, "values": "Plan!F25:F36", "good": "up" }],
+  "axes": {
+    "category": { "format": "month" },
+    "value": { "format": "currency0" }
+  }
+}

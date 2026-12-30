@@ -1,0 +1,12 @@
+/* What the home page needs of the design system, with the one font that it uses. */
+@import '@fontsource-variable/inter/index.css';
+@import '../src/styles/tokens.css';
+@import '../src/styles/base.css';
+@import '../src/styles/ui.css';
+@import '../src/styles/controls.css';
+@import '../src/styles/toolbar.css';
+@import '../src/styles/comments.css';
+@import '../src/styles/claude.css';
+@import '../src/styles/suggestions.css';
+@import '../src/styles/home.css';
+@import '../src/styles/forced-colors.css';

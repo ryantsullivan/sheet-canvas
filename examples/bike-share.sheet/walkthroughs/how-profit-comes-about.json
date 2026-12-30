@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "How profit comes about",
+  "stops": [
+    {
+      "at": ["Inputs!A2:B4"],
+      "say": "It starts with the fleet: [bikes in the first year](Inputs!B2) and how often each is ridden."
+    },
+    {
+      "at": ["Plan!A3:D4"],
+      "say": "Rides times the [price of a ride](Inputs!B5) make the revenue, which reaches [this](Plan!D4) in the third year."
+    },
+    {
+      "at": ["Plan!A5:D7"],
+      "say": "Bike costs grow with the fleet. The [fixed costs](Inputs!B7) stay the same, so each new bike carries less of them."
+    },
+    { "at": ["TotalProfit"], "say": "That leaves [a profit](TotalProfit) over the three years." }
+  ]
+}

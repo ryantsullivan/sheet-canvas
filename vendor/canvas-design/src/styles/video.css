@@ -1,0 +1,240 @@
+/* A published clip inside another canvas's content. */
+.dc-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+.dc-video-frame,
+.dc-video-gone {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--dc-video-shape);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.dc-video-gone {
+  position: relative;
+  overflow: hidden;
+}
+.dc-video-gone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.dc-video-gone .dc-button {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+}
+.dc-video-gone p {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+.dc-video-newer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.dc-video-transcript summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: fit-content;
+  list-style: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.dc-video-transcript p {
+  margin: var(--space-2) 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.dc-video-transcript summary::-webkit-details-marker {
+  display: none;
+}
+.dc-video-transcript summary svg {
+  transition: transform var(--duration-fast) var(--easing-standard);
+}
+.dc-video-transcript[open] summary svg {
+  transform: rotate(90deg);
+}
+
+/* The controls lie over the picture, whose colors can be any, so they bring a dark ground of their own
+   in both themes. */
+.dc-video-frame {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.dc-video-frame > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+.dc-video-frame:fullscreen {
+  border-radius: 0;
+  background: #000;
+}
+.dc-video-begin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgb(20 20 19 / 78%);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.dc-video-bar {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  left: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-md);
+  background: rgb(20 20 19 / 82%);
+  color: #fff;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+/* Before it begins the poster is all there is to see, with a sign that it plays. */
+.dc-video-frame:is(:not([data-begun]), [data-playing]):not([data-near]):not(:has(:focus-visible))
+  > .dc-video-bar {
+  opacity: 0;
+  /* Out of sight it takes no press, which goes to the clip. */
+  pointer-events: none;
+}
+.dc-video-frame[data-playing]:not([data-near]) > video {
+  cursor: none;
+}
+.dc-video-bar .dc-icon-button {
+  flex: none;
+  color: inherit;
+}
+.dc-video-bar .dc-icon-button:hover,
+.dc-video-bar .dc-icon-button[aria-pressed='true'] {
+  background: rgb(255 255 255 / 20%);
+}
+.dc-video-bar :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.dc-video-time {
+  flex: none;
+  padding-right: var(--space-1);
+  font-size: var(--size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.dc-video-bar > input {
+  flex: 1;
+  min-width: 2rem;
+  height: 32px;
+  margin: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  appearance: none;
+  background: linear-gradient(to right, #fff var(--dc-done), rgb(255 255 255 / 40%) var(--dc-done))
+    center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+.dc-video-bar > input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: #fff;
+}
+.dc-video-bar > input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.dc-video-bar > select {
+  flex: none;
+  max-width: 8rem;
+  height: 28px;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--size-xs);
+}
+.dc-video-bar > select > option {
+  background: rgb(20 20 19);
+}
+.dc-video-caption {
+  position: absolute;
+  right: 6%;
+  bottom: 56px;
+  left: 6%;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.dc-video-caption > span {
+  padding: 0.15em 0.45em;
+  border-radius: var(--radius-sm);
+  background: rgb(20 20 19 / 82%);
+  box-decoration-break: clone;
+  color: #fff;
+  font-size: clamp(12px, 4cqi, 32px);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.dc-video-bar > .dc-video-next-captions {
+  display: none;
+}
+@container (max-width: 340px) {
+  .dc-video-bar > .dc-video-next-captions {
+    display: inline-flex;
+  }
+  .dc-video-time,
+  .dc-video-bar > select {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .dc-video-bar,
+  .dc-video-begin,
+  .dc-video-caption {
+    forced-color-adjust: none;
+  }
+  .dc-video-bar .dc-icon-button[aria-pressed='true'] {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .dc-video-bar .dc-icon-button:focus-visible {
+    outline-color: currentcolor;
+  }
+}

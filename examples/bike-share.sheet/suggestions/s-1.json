@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "author": { "kind": "claude", "name": "AI" },
+  "createdAt": "2026-12-22T09:42:00Z",
+  "reason": "Three rides a day is what the bikes did last year",
+  "frame": { "inputs": { "name": "Inputs", "rows": "r1..r9", "cols": "c1..c3" } },
+  "changes": [
+    {
+      "kind": "cells",
+      "sheet": "inputs",
+      "range": "B4",
+      "before": ["B4 3.5  @input fmt:decimal1"],
+      "after": ["B4 3  @input fmt:decimal1"]
+    }
+  ]
+}

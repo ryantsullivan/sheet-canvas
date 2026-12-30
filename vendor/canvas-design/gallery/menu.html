@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>A menu that opens and closes</title>
+    <!-- Slow enough for a test to choose from the menu, and open it again, while it still comes in. -->
+    <style>
+      :root {
+        --duration-fast: 0.4s !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./menu.tsx"></script>
+  </body>
+</html>

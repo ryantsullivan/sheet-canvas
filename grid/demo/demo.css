@@ -1,0 +1,19 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.demo-grid {
+  flex: 1;
+  min-height: 0;
+}
+
+.demo-float {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}

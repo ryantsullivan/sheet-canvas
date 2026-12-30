@@ -1,0 +1,5 @@
+{
+  "extends": "../vendor/canvas-design/tsconfig.base.json",
+  "compilerOptions": { "types": ["node", "vite/client"] },
+  "include": ["src", "demo", "test", "e2e", "*.config.ts"]
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "name": "Wet summer",
+  "note": "Fewer rides, and the first new bikes arrive late.",
+  "overrides": [
+    { "ref": "RidesPerBikeDay", "value": 2.9 },
+    { "ref": "Inputs!B3", "value": 100 }
+  ]
+}

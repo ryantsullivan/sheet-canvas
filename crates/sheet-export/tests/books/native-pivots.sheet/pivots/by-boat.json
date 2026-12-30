@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "ByBoat",
+  "source": "Trips",
+  "at": "'ByBoat sheet'!B4",
+  "rows": [
+    {
+      "column": "Region",
+      "label": "Where"
+    },
+    {
+      "column": "Boat"
+    }
+  ],
+  "values": [
+    {
+      "column": "Trips",
+      "as": "sum"
+    },
+    {
+      "column": "Revenue",
+      "as": "average"
+    },
+    {
+      "as": "count",
+      "label": "Bookings"
+    },
+    {
+      "column": "Revenue",
+      "as": "share"
+    }
+  ],
+  "totals": true
+}

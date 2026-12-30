@@ -1,0 +1,17 @@
+[package]
+name = "sheet-trace"
+description = "Where the numbers of a workbook come from: a formula reader, the graph of which cells read which, and explain, trace and find on top. No I/O."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+sheet-kit = { path = "../sheet-kit" }
+sheet-model = { path = "../sheet-model" }
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+sheet-calc = { path = "../sheet-calc" }
+serde_json.workspace = true

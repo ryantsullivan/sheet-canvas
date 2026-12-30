@@ -1,0 +1,248 @@
+/* Suggestions: the card in the rail, the review bar, and the mode and review-state controls. */
+
+.dc-suggestion-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(100%, 17rem);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--size-sm);
+  line-height: var(--leading-snug);
+  cursor: default;
+  transition:
+    transform var(--duration-base) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
+}
+.dc-suggestion-card[data-active] {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+.dc-suggestion-card:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-suggestion-card {
+    transition: none;
+  }
+}
+.dc-suggestion-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0 0;
+}
+.dc-suggestion-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  color: var(--color-text);
+}
+.dc-suggestion-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+.dc-suggestion-card[data-author='claude'] .dc-suggestion-dot {
+  background: var(--color-claude);
+}
+.dc-suggestion-card[data-author='claude'] .dc-suggestion-author {
+  color: var(--color-claude);
+}
+.dc-suggestion-card[data-author='claude'][data-active] {
+  border-color: color-mix(in srgb, var(--color-claude) 55%, var(--color-border));
+}
+.dc-suggestion-reason {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text);
+}
+.dc-suggestion-change {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+.dc-suggestion-change ins,
+.dc-suggestion-change del {
+  padding: 0 2px;
+  border-radius: 2px;
+}
+.dc-suggestion-change ins {
+  background: var(--color-insert-soft);
+  color: var(--color-insert);
+  text-decoration: none;
+}
+.dc-suggestion-change del {
+  background: var(--color-delete-soft);
+  color: var(--color-delete);
+}
+.dc-suggestion-place {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  overflow-wrap: anywhere;
+}
+.dc-suggestion-changes {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-suggestion-changes > li {
+  margin: 0;
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--color-border);
+}
+.dc-suggestion-where {
+  display: block;
+  color: var(--color-text);
+  font-weight: 500;
+}
+.dc-suggestion-blocked {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.dc-suggestion-actions {
+  display: flex;
+  gap: 2px;
+}
+.dc-suggestion-accept:hover {
+  background: var(--color-insert-soft);
+  color: var(--color-insert);
+}
+.dc-suggestion-reject:hover {
+  background: var(--color-delete-soft);
+  color: var(--color-delete);
+}
+/* Review bar: floats over the bottom of the page while suggestions are open, in the middle of the room that is
+   left. A panel that lies over the content makes it move aside. A canvas whose panels stand beside the content
+   says how wide they are with --dc-beside-left and --dc-beside-right, on the body or the shell. */
+.dc-review-bar {
+  position: fixed;
+  left: calc(50% + (var(--dc-beside-left, 0px) - var(--dc-beside-right, 0px)) / 2);
+  bottom: var(--space-7);
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  /* Placed from the middle of the window, it would otherwise get only half of its width. */
+  width: max-content;
+  max-width: calc(
+    100vw - var(--dc-beside-left, 0px) - var(--dc-beside-right, 0px) - 2 * var(--space-2)
+  );
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--size-sm);
+  transform: translateX(-50%);
+  animation: dc-fade-in var(--duration-base) var(--easing-standard);
+}
+/* With less room than this, the panel is over the bar until it is closed. */
+@media (min-width: 641px) {
+  body:has(.dc-side-panel[data-over]) {
+    --dc-beside-right: var(--dc-panel-width);
+  }
+}
+/* A window this low is one zoomed in to 400%: the bar would cover what it is about, so it takes its
+   place in the page. */
+@media (max-height: 360px) and (max-width: 720px) {
+  .dc-review-bar {
+    position: static;
+    width: fit-content;
+    margin: var(--space-3) auto;
+    transform: none;
+    animation: none;
+  }
+}
+.dc-review-bar .dc-button {
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.dc-review-count {
+  color: var(--color-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dc-review-nav {
+  display: inline-flex;
+  padding-right: var(--space-1);
+  border-right: 1px solid var(--color-border);
+}
+/* Top bar controls */
+.dc-review-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.dc-review-state,
+.dc-claude-mode {
+  color: var(--color-text-muted);
+}
+.dc-review-state-dot,
+.dc-claude-mode-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-faint);
+}
+.dc-review-state[data-state='in-review'] .dc-review-state-dot {
+  background: var(--color-warning);
+}
+.dc-review-state[data-state='approved'] .dc-review-state-dot {
+  background: var(--color-success);
+}
+.dc-claude-mode-dot {
+  background: var(--color-claude);
+}
+.dc-mode-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.dc-mode-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.dc-mode-item:hover {
+  color: var(--color-text);
+}
+/* The outline, since the fill alone can hardly be told from the rest in the dark. */
+.dc-mode-item[data-state='on'] {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+.dc-mode-item[value='suggesting'][data-state='on'] {
+  color: var(--color-insert);
+}
+@media (forced-colors: active) {
+  .dc-mode-switch > .dc-mode-item[data-state='on'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

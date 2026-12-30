@@ -1,0 +1,34 @@
+{
+  "canvasKit": 1,
+  "id": "fixture-kit",
+  "label": "Fixture kit",
+  "version": "1.2.0",
+  "tokens": {
+    "light": "tokens/light.json",
+    "dark": "./tokens/dark.json",
+    "base": "tokens/base.json"
+  },
+  "fonts": [
+    {
+      "family": "Fixture Sans",
+      "file": "fonts/fixture-sans.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    },
+    {
+      "family": "Fixture Sans",
+      "file": "fonts/fixture-sans-italic.woff2",
+      "weight": "100 900",
+      "style": "italic"
+    },
+    {
+      "family": "Fixture Serif",
+      "file": "fonts/fixture-serif.woff2",
+      "weight": 400,
+      "style": "normal"
+    }
+  ],
+  "logo": "logo.svg",
+  "icons": "icons/",
+  "canvases": { "doc": "canvases/doc" }
+}

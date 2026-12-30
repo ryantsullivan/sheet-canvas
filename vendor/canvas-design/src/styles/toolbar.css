@@ -1,0 +1,319 @@
+/* Floating toolbar, dialogs and the command palette. */
+
+.dc-bubble-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+  animation: dc-bubble-in var(--duration-base) var(--easing-standard);
+}
+.dc-bubble-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+.dc-bubble-button:hover,
+.dc-bubble-button[data-state='open'] {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+.dc-bubble-button[aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+/* On for some of what is selected: only an edge. */
+.dc-bubble-button[aria-pressed='mixed']:not(:focus-visible) {
+  outline: 1px dashed currentColor;
+  outline-offset: -3px;
+  color: var(--color-accent);
+}
+.dc-bubble-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.dc-bubble-button:disabled {
+  background: none;
+  cursor: default;
+  opacity: 0.45;
+}
+.dc-bubble-button-wide {
+  padding: 0 var(--space-2);
+  font-weight: 500;
+}
+.dc-bubble-claude {
+  color: var(--color-claude);
+}
+.dc-bubble-claude:hover {
+  background: var(--color-claude-soft);
+  color: var(--color-claude);
+}
+.dc-bubble-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--color-border);
+}
+/* Dialogs */
+.dc-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: color-mix(in srgb, var(--color-canvas) 55%, transparent);
+  animation: dc-fade-in var(--duration-base) var(--easing-standard);
+}
+.dc-command,
+.dc-dialog {
+  position: fixed;
+  left: 50%;
+  top: 14vh;
+  z-index: 71;
+  transform: translateX(-50%);
+  width: min(600px, calc(100vw - 2 * var(--space-4)));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  animation: dc-dialog-in var(--duration-base) var(--easing-standard);
+}
+/* However much it holds, all of it can be reached, also in a window that is low or zoomed in. */
+.dc-dialog {
+  max-height: 82vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dc-dialog > .dc-dialog-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: inherit;
+}
+@media (max-height: 560px) {
+  .dc-dialog {
+    top: 4vh;
+    max-height: 92vh;
+  }
+}
+/* A menu that is opened in a dialog lies over it. Both are at the end of the page. */
+.dc-dialog ~ [data-radix-popper-content-wrapper] {
+  z-index: 72 !important;
+}
+.dc-command:focus,
+.dc-dialog:focus {
+  outline: none;
+}
+.dc-command-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+/* The field gives way, not the icon. */
+.dc-command-search > svg {
+  flex: none;
+}
+.dc-command-input {
+  flex: 1;
+  height: 52px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--size-body);
+  outline: none;
+}
+.dc-command-input::placeholder {
+  color: var(--color-text-faint);
+}
+.dc-command-list {
+  max-height: min(420px, 56vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  scroll-padding: var(--space-6) 0 var(--space-1);
+}
+.dc-command-group [cmdk-group-heading] {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 500;
+}
+.dc-command-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--size-md);
+  cursor: default;
+  user-select: none;
+}
+.dc-command-item[data-selected='true'] {
+  background: color-mix(in srgb, var(--color-text) 12%, var(--color-surface-raised));
+}
+.dc-command-item[data-disabled='true'] {
+  color: var(--color-text-faint);
+}
+.dc-command-group[data-stale] .dc-command-item {
+  color: inherit;
+}
+/* A file, with where it is or the words in it. */
+.dc-command-item:has(.dc-command-about) {
+  padding-block: var(--space-1);
+}
+.dc-command-item .dc-menu-label {
+  min-width: 0;
+}
+.dc-command-item .dc-menu-icon {
+  flex: none;
+}
+.dc-command-about {
+  display: block;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dc-command-item .dc-menu-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.dc-command-item .dc-kbd {
+  font-size: var(--size-xs);
+}
+.dc-command-empty {
+  padding: var(--space-6) var(--space-4);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.dc-command-empty + .dc-command-empty {
+  padding-top: 0;
+}
+.dc-command-footer {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+/* Shortcuts dialog */
+.dc-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+.dc-dialog-title {
+  margin: 0;
+  font-size: var(--size-md);
+  font-weight: 600;
+}
+@keyframes dc-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes dc-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px) scale(0.99);
+  }
+}
+
+/* ShortcutSheet: every key, in as many columns as fit. */
+.dc-keys {
+  top: 8vh;
+  width: min(820px, calc(100vw - 2 * var(--space-4)));
+  max-height: 84vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dc-keys .dc-dialog-header {
+  position: sticky;
+  top: 0;
+  background: inherit;
+}
+
+.dc-keys-list {
+  padding: var(--space-4) var(--space-5);
+  columns: 20rem;
+  column-gap: var(--space-6);
+}
+
+.dc-keys section {
+  margin-bottom: var(--space-4);
+  break-inside: avoid;
+}
+
+.dc-keys h3 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 500;
+  break-after: avoid;
+}
+
+.dc-keys dl {
+  margin: 0;
+}
+
+.dc-keys dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 28px;
+  font-size: var(--size-sm);
+  break-inside: avoid;
+}
+
+.dc-keys dd {
+  margin: 0;
+}
+
+.dc-keys code {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--size-xs);
+}
+
+@media (forced-colors: active) {
+  .dc-command,
+  .dc-dialog {
+    border: 1px solid CanvasText;
+  }
+  .dc-command-item[data-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

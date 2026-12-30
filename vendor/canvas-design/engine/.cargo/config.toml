@@ -1,0 +1,3 @@
+# Tests start hubs, which keep their page in the person's state folder. This keeps them out of it.
+[env]
+XDG_STATE_HOME = { value = "target/state", relative = true }

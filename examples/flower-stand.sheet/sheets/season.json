@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "columns": [
+    { "range": "A", "size": 150 },
+    { "range": "B:G", "size": 72 },
+    { "range": "I:J", "size": 130 }
+  ]
+}

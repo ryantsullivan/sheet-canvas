@@ -1,0 +1,21 @@
+[package]
+name = "sheet-source"
+description = "Reads the data files a workbook links to: CSV, TSV, Parquet and the sheets of Excel workbooks, one row at a time."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+calamine = { version = "0.40", default-features = false }
+csv = "1.4"
+encoding_rs = "0.8"
+encoding_rs_io = "0.1"
+parquet = { version = "60.2", default-features = false, features = ["brotli", "flate2-rust_backend", "lz4", "snap", "zstd"] }
+sheet-data = { path = "../sheet-data" }
+sheet-model = { path = "../sheet-model" }
+
+[dev-dependencies]
+rust_xlsxwriter = "0.107"
+serde_json.workspace = true
+tempfile = "3"

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "ByDay",
+  "source": "Trips",
+  "at": "'ByDay sheet'!B4",
+  "rows": [
+    {
+      "column": "Day"
+    }
+  ],
+  "columns": [
+    {
+      "column": "Season"
+    }
+  ],
+  "values": [
+    {
+      "column": "Trips",
+      "as": "average"
+    }
+  ]
+}

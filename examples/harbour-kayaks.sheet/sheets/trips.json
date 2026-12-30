@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "rows": [{ "range": "37", "filtered": true }],
+  "freeze": { "rows": 1, "cols": 0 },
+  "print": { "columns": "A:B" }
+}

@@ -1,0 +1,87 @@
+/*
+ * With forced colors, such as high contrast on Windows, the browser takes away backgrounds and shadows.
+ * What only those show is drawn here with lines and the system's own colors. The inputs have their rules
+ * in controls.css.
+ */
+@media (forced-colors: active) {
+  .dc-menu,
+  .dc-tooltip,
+  .dc-popover,
+  .dc-side-panel[data-mode='panel'] {
+    border: 1px solid CanvasText;
+  }
+
+  /* The item that has the keys. */
+  .dc-menu-item:is([data-highlighted], [aria-selected='true']),
+  [role='option'][aria-selected='true'],
+  .dc-command-item[data-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .dc-menu-item[data-disabled],
+  .dc-command-item[data-disabled='true'] {
+    color: GrayText;
+  }
+
+  .dc-menu-separator,
+  .dc-bubble-sep {
+    background: CanvasText;
+  }
+
+  /* What is on or chosen, over the color that a list gives its own buttons. */
+  :root:root button[aria-pressed='true'],
+  .dc-mode-item[data-state='on'],
+  .dc-mode-item[value='suggesting'][data-state='on'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :is([role='tab'], [role='radio'], a, li):is(
+      [aria-checked='true'],
+      [aria-selected='true'],
+      [aria-current]:not([aria-current='false'])
+    ):not([role='option'], :has(button, input, textarea, [contenteditable='true'])) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  /* The parts of a row or a card with controls in it keep the system's colors, so a line says it is the one. */
+  li[aria-current]:not([aria-current='false']):has(
+      button,
+      input,
+      textarea,
+      [contenteditable='true']
+    ) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  :root button[aria-pressed='true'] * {
+    color: inherit;
+  }
+
+  /* Their ring is not forced either: around the button, and within it. */
+  button[aria-pressed='true']:focus-visible,
+  .dc-mode-item[data-state='on']:focus-visible {
+    outline-color: CanvasText;
+  }
+
+  .dc-bubble-button[aria-pressed='true']:focus-visible {
+    outline-color: HighlightText;
+  }
+
+  .dc-menu-pictures > .dc-menu-item[aria-current] {
+    border: 1px solid Highlight;
+  }
+
+  :is(.dc-thread, .dc-suggestion-card)[data-active]:not(:focus-visible) {
+    outline: 2px solid Highlight;
+  }
+
+  .dc-file-picture {
+    outline: 1px solid CanvasText;
+  }
+}

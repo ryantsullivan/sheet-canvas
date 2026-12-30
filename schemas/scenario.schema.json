@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scenario.schema.json",
+  "title": "scenarios/<id>.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "order": {
+      "description": "Its place among the scenarios.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/nameOrRange"
+              },
+              {
+                "description": "Its cell is gone, and the scenario is not calculated.",
+                "const": "#REF!"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[^/]+/r[0-9a-z]+/c[0-9a-z]+$"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": ["number", "string", "boolean"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "$ref": "common.schema.json#/$defs/date"
+                  }
+                },
+                "required": ["date"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": ["ref", "value"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["version", "name", "overrides"],
+  "additionalProperties": false
+}

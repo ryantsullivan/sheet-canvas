@@ -1,0 +1,15 @@
+[package]
+name = "sheet-calc"
+description = "The shared calculation engine behind sheet-model's CalcEngine interface."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+canvas-calc = { path = "../../vendor/canvas-design/engine/crates/canvas-calc" }
+sheet-model = { path = "../sheet-model" }
+
+[dev-dependencies]
+serde_json.workspace = true
+sheet-data = { path = "../sheet-data" }

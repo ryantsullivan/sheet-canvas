@@ -1,0 +1,18 @@
+# sheet: Notes
+# rows: r1..r7
+# cols: c1..c3
+A1   "Prices are for the season, from April to September"  @label
+A2   md"**New**: ask [the market](https://market.example/stalls) about the *closed* days"
+A3   "Before the season"  @header
+B3   "Status"  @header
+C3   "Done"  @header
+A4   "Order the tea"
+B4   "Ordered"
+C4   TRUE
+A5   "Renew the permit"
+B5   "In progress"
+C5   FALSE
+A6   "Repair the awning"
+B6   "Not started"
+A7   "Print the price list"
+B7   "Not started"

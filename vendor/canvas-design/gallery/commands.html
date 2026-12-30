@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Right-click menus and keys</title>
+    <!-- Slow enough for a test to open the menu again while it still comes in. -->
+    <script>
+      if (location.search === '?slow') {
+        const slow = document.createElement('style');
+        slow.textContent = ':root { --duration-fast: 0.4s !important }';
+        document.head.append(slow);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./commands.tsx"></script>
+  </body>
+</html>

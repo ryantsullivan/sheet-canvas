@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "comment.schema.json",
+  "title": "comments/<id>.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "status": {
+      "enum": ["open", "resolved"]
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "from": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "pattern": "^r[a-z0-9]{1,12}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^c[a-z0-9]{1,12}$"
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          },
+          "to": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "pattern": "^r[a-z0-9]{1,12}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^c[a-z0-9]{1,12}$"
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          },
+          "a1": {
+            "$ref": "common.schema.json#/$defs/localRange"
+          },
+          "formula": {
+            "type": "string",
+            "pattern": "^="
+          }
+        },
+        "required": ["sheet", "from", "to", "a1"],
+        "additionalProperties": false
+      },
+      "description": "None for a comment on the whole workbook."
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "author": {
+            "$ref": "common.schema.json#/$defs/author"
+          },
+          "body": {
+            "type": "string"
+          },
+          "createdAt": {
+            "$ref": "common.schema.json#/$defs/time"
+          },
+          "toClaude": {
+            "type": "boolean"
+          }
+        },
+        "required": ["id", "author", "body", "createdAt"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["version", "status", "anchors", "comments"],
+  "additionalProperties": false
+}

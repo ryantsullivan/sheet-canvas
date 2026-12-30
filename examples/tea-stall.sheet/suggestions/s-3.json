@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "author": {
+    "kind": "claude",
+    "name": "AI"
+  },
+  "createdAt": "2026-12-28T09:32:00Z",
+  "reason": "The largest costs first, under a name that says what they are",
+  "frame": {
+    "costs": {
+      "name": "Costs",
+      "rows": "r1..r8",
+      "cols": "c1..c3"
+    },
+    "notes": {
+      "name": "Notes",
+      "rows": "r1",
+      "cols": "c1"
+    }
+  },
+  "changes": [
+    {
+      "kind": "arrange",
+      "sheet": "costs",
+      "edit": {
+        "do": "sort",
+        "range": "A2:C6",
+        "table": "costs",
+        "by": [
+          {
+            "column": "Month"
+          },
+          {
+            "column": "Cost",
+            "descending": true
+          }
+        ]
+      }
+    },
+    {
+      "kind": "arrange",
+      "sheet": "costs",
+      "edit": {
+        "do": "move",
+        "lines": "columns",
+        "from": 3,
+        "to": 3,
+        "at": 2
+      }
+    },
+    {
+      "kind": "arrange",
+      "sheet": "costs",
+      "edit": {
+        "do": "table",
+        "table": "costs",
+        "name": "CostList",
+        "range": "A1:C6",
+        "to": {
+          "name": "SeasonCosts",
+          "banded": true
+        }
+      }
+    },
+    {
+      "kind": "arrange",
+      "sheet": "notes",
+      "edit": {
+        "do": "rename",
+        "before": "Notes",
+        "after": "About these costs"
+      }
+    },
+    {
+      "kind": "arrange",
+      "sheet": "notes",
+      "edit": {
+        "do": "place",
+        "to": 1
+      }
+    }
+  ]
+}

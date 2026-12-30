@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": { "kind": "claude", "name": "AI" },
+  "createdAt": "2026-12-28T09:31:00Z",
+  "reason": "The old sign costs nothing any more",
+  "frame": { "costs": { "name": "Costs", "rows": "r1..r8", "cols": "c1..c3" } },
+  "changes": [
+    {
+      "kind": "arrange",
+      "sheet": "costs",
+      "edit": {
+        "do": "delete",
+        "lines": "rows",
+        "from": 4,
+        "to": 4,
+        "before": ["A4 \"Old sign\"  @label", "B4 0  @input fmt:currency0"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Pivots",
+  "sheets": [
+    {
+      "id": "trips"
+    },
+    {
+      "id": "by-region"
+    },
+    {
+      "id": "by-boat"
+    },
+    {
+      "id": "across"
+    },
+    {
+      "id": "best"
+    },
+    {
+      "id": "by-day"
+    },
+    {
+      "id": "all"
+    },
+    {
+      "id": "by-month"
+    }
+  ]
+}

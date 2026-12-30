@@ -1,0 +1,71 @@
+{
+  "$description": "Colour roles for the light theme. Every colour in the canvas comes from a role here.",
+  "color": {
+    "$type": "color",
+    "canvas": { "$value": "#f7f6f3", "$description": "Behind the page" },
+    "surface": { "$value": "#ffffff", "$description": "The page, menus, popovers" },
+    "surface-raised": { "$value": "#ffffff", "$description": "Floating menus" },
+    "surface-sunken": { "$value": "#f1efea", "$description": "Code blocks, inputs, wells" },
+    "surface-hover": { "$value": "#efede8" },
+    "surface-active": { "$value": "#e7e4dd" },
+    "border": { "$value": "#e3e0d9" },
+    "border-strong": { "$value": "#c9c5bc" },
+    "text": { "$value": "#1f1e1c", "$description": "Body text" },
+    "text-muted": {
+      "$value": "#5f5c55",
+      "$description": "Secondary text, at least 4.5:1 on surface"
+    },
+    "text-faint": {
+      "$value": "#77736b",
+      "$description": "Placeholders and hints, at least 4.5:1 on surface"
+    },
+    "text-inverse": { "$value": "#ffffff" },
+    "accent": { "$value": "#2b5a87", "$description": "Links, focus, primary actions" },
+    "accent-hover": { "$value": "#224a70" },
+    "accent-soft": { "$value": "#e6eef6" },
+    "accent-text": { "$value": "#ffffff" },
+    "focus": { "$value": "#2b5a87" },
+    "claude": {
+      "$value": "#7a1078",
+      "$description": "The AI's presence: caret, label, working highlight"
+    },
+    "claude-soft": { "$value": "#f5e4f5" },
+    "claude-text": { "$value": "#ffffff" },
+    "insert": { "$value": "#1d6b3f", "$description": "Suggested insertion text" },
+    "insert-soft": { "$value": "#e1f1e7" },
+    "delete": { "$value": "#a1312b", "$description": "Suggested deletion text" },
+    "delete-soft": { "$value": "#f8e3e1" },
+    "comment": { "$value": "#fbeab0", "$description": "Commented text" },
+    "comment-active": { "$value": "#f5d66b" },
+    "highlight": { "$value": "#fdf1a8" },
+    "selection": { "$value": "#cfe0f1" },
+    "danger": { "$value": "#a1312b" },
+    "warning": { "$value": "#8a5a00" },
+    "success": { "$value": "#1d6b3f" },
+    "callout-note": { "$value": "#2b5a87" },
+    "callout-tip": { "$value": "#1d6b3f" },
+    "callout-important": { "$value": "#6b3fa0" },
+    "callout-warning": { "$value": "#8a5a00" },
+    "callout-caution": { "$value": "#a1312b" },
+    "chart-1": { "$value": "#2b5a87" },
+    "chart-2": { "$value": "#c0622f" },
+    "chart-3": { "$value": "#2f7d5b" },
+    "chart-4": { "$value": "#7062da" },
+    "chart-5": { "$value": "#b28a1e" },
+    "chart-6": { "$value": "#4d4a44" },
+    "syntax-comment": {
+      "$value": "#67635b",
+      "$description": "Code highlighting, at least 4.5:1 on surface-sunken"
+    },
+    "syntax-keyword": { "$value": "#8a3070" },
+    "syntax-string": { "$value": "#2e6a2a" },
+    "syntax-number": { "$value": "#97460f" },
+    "syntax-function": { "$value": "#285887" },
+    "syntax-type": { "$value": "#795400" },
+    "syntax-attr": { "$value": "#6a3d9e" },
+    "syntax-tag": { "$value": "#a02f29" },
+    "syntax-meta": { "$value": "#1f6070" },
+    "syntax-inserted": { "$value": "#1d6a3e" },
+    "syntax-deleted": { "$value": "#a02f29" }
+  }
+}

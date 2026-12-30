@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Harbour Kayaks: the 2026 season",
+  "sheets": [
+    { "id": "dashboard" },
+    { "id": "trips" }
+  ],
+  "names": [{ "name": "Revenue", "ref": "Dashboard!$B$7" }],
+  "watched": ["Revenue"]
+}

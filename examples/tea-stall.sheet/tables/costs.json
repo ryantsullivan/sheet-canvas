@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "CostList",
+  "ref": "Costs!A1:C6",
+  "columns": ["Item", "Cost", "Month"]
+}

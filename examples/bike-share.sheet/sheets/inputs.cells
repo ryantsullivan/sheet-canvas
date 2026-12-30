@@ -1,0 +1,30 @@
+# sheet: Inputs
+# rows: r1..r9
+# cols: c1..c3
+A1   "Assumption"  @header
+B1   "Value"  @header
+C1   "Source"  @header
+A2   "Bikes in service, first year"  @label
+B2   400  @input fmt:integer
+C2   "Fleet register"  @label
+A3   "Bikes added each year"  @label
+B3   150  @input fmt:integer
+C3   "Purchase plan"  @label
+A4   "Rides per bike per day"  @label
+B4   3.5  @input fmt:decimal1
+C4   "Assumed, needs a source"  @label
+A5   "Revenue per ride"  @label
+B5   2.4  @input fmt:currency2
+C5   "Fare table"  @label link:https://rides.example/fares
+A6   "Cost per bike per year"  @label
+B6   1150  @input fmt:currency0
+C6   "Maintenance contract"  @label
+A7   "Fixed cost per year"  @label
+B7   480000  @input fmt:currency0
+C7   "Budget"  @label
+A8   "Days in service per year"  @label
+B8   330  @input fmt:integer
+C8   "Winter closure"  @label
+A9   "First day of the plan"  @label
+B9   2027-01-01  @input fmt:date
+C9   "Board decision"  @label

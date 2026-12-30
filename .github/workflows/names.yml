@@ -1,0 +1,38 @@
+name: Names
+
+# Examples, tests and texts here use made-up names. This looks for the terms in the FORBIDDEN_TERMS secret, one
+# per line, in files, commit messages, branch names and the text of pull requests. It runs again when a pull
+# request's title or description is edited.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  names:
+    name: Made-up names only
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    env:
+      FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tracked files
+        run: node scripts/plugin.mjs names
+      - name: Commit messages, branch name and pull request text
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          {
+            if git cat-file -e "$BASE^{commit}" 2>/dev/null; then git log --format=%B "$BASE..HEAD"; fi
+            printf '%s\n%s\n%s\n' "$BRANCH" "$TITLE" "$BODY"
+          } | node scripts/plugin.mjs names --stdin

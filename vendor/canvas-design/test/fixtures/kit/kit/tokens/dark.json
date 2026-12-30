@@ -1,0 +1,10 @@
+{
+  "color": {
+    "$type": "color",
+    "accent": { "$value": "#6fd0b4" },
+    "accent-hover": { "$value": "#8ddcc5" },
+    "accent-soft": { "$value": "#16332b" },
+    "accent-text": { "$value": "#0d1a16" },
+    "focus": { "$value": "#6fd0b4" }
+  }
+}

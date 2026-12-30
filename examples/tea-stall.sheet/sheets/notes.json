@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "columns": [
+    { "range": "A", "size": 180 },
+    { "range": "B", "size": 120 },
+    { "range": "C", "size": 60 }
+  ],
+  "validation": [
+    {
+      "range": "B4:B7",
+      "type": "list",
+      "values": ["Not started", "In progress", "Ordered"],
+      "colors": { "In progress": "yellow", "Ordered": "green" }
+    },
+    { "range": "C4:C7", "type": "checkbox" }
+  ]
+}

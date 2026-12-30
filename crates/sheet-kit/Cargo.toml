@@ -1,0 +1,12 @@
+[package]
+name = "sheet-kit"
+description = "Brand kits for sheets: the sheet add-on, the neutral kit, and default styles for a kit without an add-on. No I/O, so it also builds to WebAssembly."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sheet-model = { path = "../sheet-model" }

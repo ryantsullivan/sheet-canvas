@@ -1,0 +1,33 @@
+[package]
+name = "canvas-motion"
+version = "0.1.0"
+description = "Animated scenes: the timeline file that says when and how things move."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+boa_engine = { version = "0.22", features = ["annex-b"] }
+indexmap = { version = "2", features = ["serde"] }
+serde.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+# Newer than the engine's own, because this one draws the weights of variable fonts.
+resvg = { version = "0.51", default-features = false, features = ["raster-images", "text"] }
+# What resvg reads pictures with. A GIF of several scenes is joined with the first.
+gif = "0.14"
+image-webp = "0.2"
+zune-jpeg = "0.5"
+# The fonts of a kit are WOFF2, which resvg does not read.
+wuff = "0.2"
+skrifa = { version = "0.50", default-features = false, features = ["std"] }
+harfrust = "0.16"
+base64.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[dev-dependencies]
+canvas-tsx = { path = "../canvas-tsx" }

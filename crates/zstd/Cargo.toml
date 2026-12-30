@@ -1,0 +1,17 @@
+[package]
+name = "zstd"
+description = "The part of the zstd crate that reading Parquet files needs, on a decoder in pure Rust, so the engine stays one static binary without C code. It does not compress."
+version = "0.14.99"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# Asked for by crates that depend on the real one. They change nothing here.
+arrays = []
+default = []
+legacy = []
+zdict_builder = []
+
+[dependencies]
+ruzstd = "0.9.1"

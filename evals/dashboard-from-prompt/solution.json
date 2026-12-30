@@ -1,0 +1,213 @@
+[
+  [
+    "open_workbook",
+    {
+      "path": "plans/kayaks.sheet"
+    }
+  ],
+  [
+    "add_dashboard",
+    {
+      "path": "plans/kayaks.sheet",
+      "version": "$version",
+      "sheet": "Dashboard",
+      "takeaway": {
+        "ref": "Dashboard!B12"
+      },
+      "filters": [
+        {
+          "cell": "Dashboard!B1",
+          "control": "choice",
+          "label": "Region",
+          "columns": ["Trips[Region]"]
+        },
+        {
+          "cell": "Dashboard!B2",
+          "to": "Dashboard!B3",
+          "control": "dates",
+          "label": "Period",
+          "columns": ["Trips[Month]"]
+        }
+      ],
+      "tiles": [
+        {
+          "id": "revenue",
+          "type": "kpi",
+          "title": "Revenue",
+          "value": "Dashboard!B7",
+          "compare": {
+            "to": "Dashboard!C7",
+            "label": "against budget"
+          },
+          "good": "up"
+        },
+        {
+          "id": "trips",
+          "type": "kpi",
+          "title": "Trips",
+          "value": "Dashboard!B8"
+        },
+        {
+          "id": "by-month",
+          "type": "chart",
+          "chart": "revenue-by-month",
+          "width": 12
+        },
+        {
+          "id": "rows",
+          "type": "table",
+          "source": "Trips",
+          "width": 12
+        }
+      ]
+    }
+  ],
+  [
+    "write_range",
+    {
+      "path": "plans/kayaks.sheet",
+      "version": "$version",
+      "blocks": [
+        {
+          "at": "Dashboard!A1",
+          "values": [
+            ["Region", "All", "=IF(B1=\"All\",\"<>All\",B1)"],
+            ["From", "2026-01-01", "=IF(B2=\"\",0,B2)"],
+            ["To", "2026-12-31", "=IF(B3=\"\",DATE(9999,12,31),B3+1)"]
+          ]
+        },
+        {
+          "at": "Dashboard!A6",
+          "values": [["Result", "Actual", "Budget"]],
+          "role": "header"
+        },
+        {
+          "at": "Dashboard!A7",
+          "values": [
+            [
+              "Revenue",
+              "=SUMIFS(Trips[Revenue],Trips[Region],$C$1,Trips[Month],\">=\"&$C$2,Trips[Month],\"<\"&$C$3)",
+              "=SUMIFS(Trips[Budget],Trips[Region],$C$1,Trips[Month],\">=\"&$C$2,Trips[Month],\"<\"&$C$3)"
+            ]
+          ],
+          "format": "currency0"
+        },
+        {
+          "at": "Dashboard!A8",
+          "values": [
+            [
+              "Trips",
+              "=SUMIFS(Trips[Trips],Trips[Region],$C$1,Trips[Month],\">=\"&$C$2,Trips[Month],\"<\"&$C$3)"
+            ]
+          ],
+          "format": "integer"
+        },
+        {
+          "at": "Dashboard!A12",
+          "values": [
+            [
+              "Takeaway",
+              "=IF(C7=0,\"No trips in this period.\",\"Revenue is \"&TEXT(ABS(B7/C7-1),\"0.0%\")&IF(B7<C7,\" below\",\" above\")&\" budget.\")"
+            ]
+          ]
+        },
+        {
+          "at": "Dashboard!A15",
+          "values": [["Month", "Revenue", "Budget"]],
+          "role": "header"
+        },
+        {
+          "at": "Dashboard!A16",
+          "values": [
+            ["2026-01-01"],
+            ["2026-02-01"],
+            ["2026-03-01"],
+            ["2026-04-01"],
+            ["2026-05-01"],
+            ["2026-06-01"],
+            ["2026-07-01"],
+            ["2026-08-01"],
+            ["2026-09-01"],
+            ["2026-10-01"],
+            ["2026-11-01"],
+            ["2026-12-01"]
+          ],
+          "format": "month"
+        },
+        {
+          "at": "Dashboard!B16:B27",
+          "values": "=IF(OR($A16<$C$2,$A16>=$C$3),NA(),SUMIFS(Trips[Revenue],Trips[Region],$C$1,Trips[Month],$A16))",
+          "format": "currency0"
+        },
+        {
+          "at": "Dashboard!C16:C27",
+          "values": "=IF(OR($A16<$C$2,$A16>=$C$3),NA(),SUMIFS(Trips[Budget],Trips[Region],$C$1,Trips[Month],$A16))",
+          "format": "currency0"
+        }
+      ]
+    }
+  ],
+  [
+    "add_chart",
+    {
+      "path": "plans/kayaks.sheet",
+      "version": "$version",
+      "id": "revenue-by-month",
+      "type": "combo",
+      "title": "Revenue by month",
+      "subtitle": "Against the budget",
+      "categories": "Dashboard!A16:A27",
+      "series": [
+        {
+          "name": {
+            "ref": "Dashboard!B15"
+          },
+          "values": "Dashboard!B16:B27",
+          "as": "column"
+        },
+        {
+          "name": {
+            "ref": "Dashboard!C15"
+          },
+          "values": "Dashboard!C16:C27",
+          "as": "line"
+        }
+      ]
+    }
+  ],
+  [
+    "set_filter",
+    {
+      "path": "plans/kayaks.sheet",
+      "version": "$version",
+      "sheet": "Dashboard",
+      "values": [
+        {
+          "filter": "Region",
+          "value": "River"
+        }
+      ]
+    }
+  ],
+  [
+    "set_filter",
+    {
+      "path": "plans/kayaks.sheet",
+      "version": "$version",
+      "sheet": "Dashboard",
+      "values": [
+        {
+          "filter": "Region",
+          "value": "All"
+        }
+      ]
+    }
+  ],
+  [
+    "look",
+    {
+      "path": "plans/kayaks.sheet",
+      "range": "Dashboard"
+    }
+  ]
+]

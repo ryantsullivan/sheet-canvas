@@ -1,0 +1,22 @@
+/* The page around a dashboard that was saved as a file. */
+.so-foot,
+.so-said {
+  box-sizing: border-box;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--space-5) var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.so-said {
+  padding-top: var(--space-6);
+}
+.so-picture {
+  margin: 0;
+}
+.so-picture svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}

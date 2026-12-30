@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Best",
+  "source": "Trips",
+  "at": "'Best sheet'!B4",
+  "rows": [
+    {
+      "column": "Region"
+    }
+  ],
+  "values": [
+    {
+      "column": "Revenue",
+      "as": "max",
+      "label": "Best"
+    },
+    {
+      "column": "Trips",
+      "as": "sum"
+    }
+  ],
+  "sort": {
+    "by": "Trips",
+    "descending": true
+  }
+}

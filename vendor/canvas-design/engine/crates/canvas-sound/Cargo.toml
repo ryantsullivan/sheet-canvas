@@ -1,0 +1,16 @@
+[package]
+name = "canvas-sound"
+version = "0.1.0"
+description = "The sound of a clip: cues in, one mixed track out, the same on every render."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Sines and powers that are the same to the last bit on every machine, which the system's are not.
+libm = "0.2"
+opus-decoder = "0.1.1"
+serde.workspace = true
+serde_json.workspace = true
+symphonia = { version = "0.6.1", default-features = false, features = ["aac", "alac", "flac", "isomp4", "mkv", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+

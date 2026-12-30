@@ -1,0 +1,10 @@
+{
+  "$comment": "The plugins that vendor this repository. scripts/release.mjs opens a pull request in each one that exists, so the shared engine and design system move together.",
+  "consumers": [
+    { "repo": "ryantsullivan/doc-canvas", "sync": "scripts/design-sync.mjs" },
+    { "repo": "ryantsullivan/deck-canvas", "sync": "scripts/design-sync.mjs" },
+    { "repo": "ryantsullivan/sheet-canvas", "sync": "scripts/design-sync.mjs" },
+    { "repo": "ryantsullivan/design-canvas", "sync": "scripts/design-sync.mjs" },
+    { "repo": "ryantsullivan/motion-canvas", "sync": "scripts/design-sync.mjs" }
+  ]
+}

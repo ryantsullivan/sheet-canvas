@@ -1,0 +1,53 @@
+# sheet: Season
+# rows: r1..r15
+# cols: c1..c10
+A1   "Sales by flower"  @label
+A3   "Flower"  @header
+B3   "Apr"  @header
+C3   "May"  @header
+D3   "Jun"  @header
+E3   "Jul"  @header
+F3   "Aug"  @header
+G3   "Sep"  @header
+H3   "Season"  @header
+I3   "By month"  @header
+J3   "Share of the best"  @header
+A4   "Tulips"
+B4   420  @input fmt:currency0
+C4   510  @input fmt:currency0
+D4   260  @input fmt:currency0
+E4   90  @input fmt:currency0
+F4   40  @input fmt:currency0
+G4   30  @input fmt:currency0
+H4   =SUM(B4:G4)  @calc fmt:currency0 fill:H4:H6
+I4   =SPARKLINE(B4:G4,{"charttype","column";"highcolor","success"},$B$4:$G$6)  fill:I4:I6
+J4   =SPARKLINE(H4,{"charttype","bar"},$H$4:$H$6)  @calc fill:J4:J6
+A5   "Roses"
+B5   180  @input fmt:currency0
+C5   320  @input fmt:currency0
+D5   560  @input fmt:currency0
+E5   610  @input fmt:currency0
+F5   540  @input fmt:currency0
+G5   300  @input fmt:currency0
+A6   "Dahlias"
+B6   0  @input fmt:currency0
+C6   40  @input fmt:currency0
+D6   150  @input fmt:currency0
+E6   380  @input fmt:currency0
+F6   620  @input fmt:currency0
+G6   590  @input fmt:currency0
+A8   "From sales to profit"  @header
+A9   "Sales"
+B9   =SUM(H4:H6)  @calc fmt:currency0
+A10  "Flowers"
+B10  -1850  @input fmt:currency0
+A11  "Rent"
+B11  -900  @input fmt:currency0
+A12  "Left after costs"  @total
+B12  =SUM(B9:B11)  @total fmt:currency0
+A13  "Workshops"
+B13  640  @input fmt:currency0
+A14  "Tax"
+B14  -510  @input fmt:currency0
+A15  "Profit"  @total
+B15  =SUM(B12:B14)  @total fmt:currency0

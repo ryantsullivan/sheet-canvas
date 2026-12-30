@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "font": {
+    "family": "Inter",
+    "excel": "Arial",
+    "size": 10,
+    "files": ["fonts/Inter-Regular.ttf", "fonts/Inter-Bold.ttf"]
+  },
+  "roles": {
+    "input": { "color": "accent", "fill": "accent-soft" },
+    "calc": { "color": "text" },
+    "output": { "bold": true, "color": "text", "fill": "surface-sunken" },
+    "link": { "color": "success" },
+    "check": { "italic": true, "color": "text-muted" },
+    "label": { "color": "text" },
+    "header": {
+      "bold": true,
+      "color": "text",
+      "vertical": "bottom",
+      "wrap": true,
+      "border": { "bottom": { "line": "medium", "color": "text-muted" } }
+    },
+    "total": {
+      "bold": true,
+      "color": "text",
+      "border": { "top": { "line": "thin", "color": "text-muted" } }
+    }
+  },
+  "failedCheck": { "bold": true, "color": "danger" },
+  "charts": {
+    "palette": ["chart-1", "chart-5", "chart-3", "chart-4", "chart-6"],
+    "highlight": "accent",
+    "muted": "border-strong",
+    "text": "text-muted",
+    "title": { "bold": true, "size": 12, "color": "text" },
+    "axis": "border-strong",
+    "gridlines": "border",
+    "size": 9,
+    "lineWidth": 2,
+    "gap": 60,
+    "legend": "bottom",
+    "maxSeries": 6
+  },
+  "rules": {
+    "circular-reference": "error",
+    "failed-check": "error",
+    "formula-error": "error",
+    "broken-pattern": "warning",
+    "short-total": "warning",
+    "hard-coded-number": "warning",
+    "empty-reference": "warning",
+    "text-reference": "warning",
+    "mixed-units": "warning",
+    "input-not-styled": "warning",
+    "input-without-source": "warning",
+    "unused-input": "note",
+    "unnamed-input": "note",
+    "direct-formatting": "note",
+    "too-many-series": "note"
+  },
+  "reviewer": "reviewer.md"
+}

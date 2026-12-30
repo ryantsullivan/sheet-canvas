@@ -1,0 +1,290 @@
+/* Base components: buttons, icon buttons, tooltips, key hints and menus. */
+
+/* Buttons */
+.dc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+.dc-button:is(:disabled, [aria-disabled='true']) {
+  opacity: 0.5;
+  cursor: default;
+}
+.dc-button-md {
+  height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--size-md);
+}
+.dc-button-sm {
+  height: 26px;
+  padding: 0 var(--space-2);
+  font-size: var(--size-sm);
+}
+.dc-button-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+.dc-button-primary:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--color-accent-hover);
+}
+.dc-button-secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.dc-button-secondary:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+.dc-button-ghost {
+  background: transparent;
+}
+.dc-button-ghost:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--color-surface-hover);
+}
+.dc-button-danger {
+  background: transparent;
+  color: var(--color-danger);
+}
+.dc-button-danger:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--color-delete-soft);
+}
+.dc-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--easing-standard);
+}
+.dc-icon-button-md {
+  width: 32px;
+  height: 32px;
+}
+.dc-icon-button-sm {
+  width: 28px;
+  height: 28px;
+}
+.dc-icon-button:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+.dc-icon-button:is(:disabled, [aria-disabled='true']) {
+  background: transparent;
+  color: var(--color-text-muted);
+  opacity: 0.35;
+  cursor: default;
+}
+.dc-icon-button[aria-pressed='true'] {
+  background: var(--color-surface-active);
+  color: var(--color-text);
+}
+/* On for some of what is selected: only an edge. */
+.dc-icon-button[aria-pressed='mixed']:not(:focus-visible) {
+  outline: 1px dashed currentColor;
+  outline-offset: -3px;
+  color: var(--color-text);
+}
+/* Tooltip */
+.dc-tooltip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: var(--size-xs);
+  line-height: 1.4;
+  z-index: 60;
+  animation: dc-fade-in var(--duration-fast) var(--easing-standard);
+}
+/* One that was on its way as a menu opened would lie over the menu. */
+:root:has(.dc-menu[role='menu'][data-state='open']) .dc-tooltip {
+  display: none;
+}
+.dc-tooltip .dc-kbd kbd {
+  background: color-mix(in srgb, var(--color-surface) 18%, transparent);
+  color: inherit;
+  border-color: transparent;
+}
+.dc-kbd {
+  display: inline-flex;
+  gap: 2px;
+}
+.dc-kbd kbd {
+  min-width: 1.4em;
+  padding: 0 0.3em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+  text-align: center;
+  line-height: 1.5;
+}
+/* Menus */
+.dc-menu {
+  min-width: 200px;
+  /* In a low window it scrolls, so that its last rows can be reached. */
+  max-height: var(--radix-popper-available-height);
+  overflow: hidden auto;
+  /* It grows as it opens, and what the keys go to is brought into view meanwhile. */
+  scroll-padding-block: var(--space-2);
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  animation: dc-pop-in var(--duration-fast) var(--easing-standard);
+}
+/* At 400% it fits beside where it opened, and the names go before the keys. */
+@media (max-width: 479px) {
+  .dc-menu {
+    min-width: 0;
+    max-width: var(--radix-popper-available-width);
+  }
+  .dc-menu-item .dc-kbd {
+    display: none;
+  }
+}
+.dc-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--size-md);
+  cursor: default;
+  outline: none;
+  user-select: none;
+}
+/* With the keyboard this is all that says where one is, so it stands out more than a button does. */
+.dc-menu-item[data-highlighted],
+.dc-menu-item[aria-selected='true'],
+.dc-menu-item[data-state='open'] {
+  background: color-mix(in srgb, var(--color-text) 12%, var(--color-surface-raised));
+}
+.dc-menu-item[data-disabled] {
+  color: var(--color-text-faint);
+}
+.dc-menu-arrow {
+  color: var(--color-text-muted);
+}
+/* With forced colours there are no shadows and no backgrounds, so lines say it. */
+@media (forced-colors: active) {
+  .dc-menu {
+    border: 1px solid CanvasText;
+  }
+  .dc-menu-item:is([data-highlighted], [aria-selected='true'], [data-state='open']) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .dc-menu .dc-menu-separator {
+    height: 0;
+    border-top: 1px solid CanvasText;
+  }
+}
+/* Around the page only to hear a right-click. */
+.dc-page-menu {
+  display: contents;
+}
+.dc-menu-label {
+  flex: 1;
+}
+.dc-menu-icon,
+.dc-menu-check {
+  display: inline-flex;
+  width: 18px;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+/* The AI has its colour wherever it is offered. */
+:is([role^='menuitem'], [role='option']) .lucide-sparkles,
+.dc-first-steps .lucide-sparkles {
+  color: var(--color-claude);
+}
+.dc-menu-heading {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  font-weight: 500;
+}
+/* Things to choose by what they look like. */
+.dc-menu-pictured {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+}
+.dc-menu-pictures {
+  display: grid;
+  grid-template-columns: repeat(var(--dc-across), 1fr);
+  gap: 2px;
+}
+.dc-menu-pictures > .dc-menu-item {
+  justify-content: center;
+  min-height: 40px;
+  color: var(--color-text-muted);
+}
+.dc-menu-pictures[data-named] > .dc-menu-item {
+  flex-direction: column;
+  gap: 2px;
+  min-width: 68px;
+  padding: var(--space-1);
+  font-size: var(--size-xs);
+}
+.dc-menu-pictures > .dc-menu-item[data-highlighted] {
+  color: var(--color-text);
+}
+.dc-menu-pictures > .dc-menu-item[aria-current]:not([data-highlighted]) {
+  color: var(--color-text);
+  background: var(--color-accent-soft);
+}
+.dc-menu-pictures > .dc-menu-item[data-disabled] {
+  color: var(--color-text-faint);
+}
+.dc-menu-separator {
+  height: 1px;
+  margin: var(--space-1) 0;
+  background: var(--color-border);
+}
+@keyframes dc-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dc-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.99);
+  }
+}
+
+.dc-menu-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-1) 0;
+  max-width: 18rem;
+}
+.dc-menu-detail {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+  line-height: var(--leading-snug);
+  white-space: normal;
+}

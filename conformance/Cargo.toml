@@ -1,0 +1,28 @@
+[package]
+name = "conformance"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+publish = false
+description = "Recalculates workbooks that Excel saved and compares every formula cell with Excel's own value."
+
+[dependencies]
+# Only to set the clock. The calculation comes from sheet-calc, which has to link this same version.
+ironcalc_base = { version = "=0.9.1", features = ["mock_time"] }
+quick-xml = "0.42"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sheet-calc = { path = "../crates/sheet-calc" }
+sheet-model = { path = "../crates/sheet-model" }
+sha2 = "0.10"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+# The recalculation is the whole run time, so build it optimised even for tests.
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 2
+
+# Stands alone: it is never part of the plugin, and its fixtures need their own build settings.
+[workspace]

@@ -1,0 +1,59 @@
+/* Claude on the page: carets with a name label, the passage Claude is working on. */
+
+/* Remote carets: the person's or Claude's. */
+.dc-caret {
+  position: relative;
+  margin: 0 -1px;
+  border-left: 2px solid var(--caret-color);
+  word-break: normal;
+  pointer-events: none;
+}
+.dc-caret-label {
+  position: absolute;
+  bottom: 100%;
+  left: -2px;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-sm) 0;
+  background: var(--caret-color);
+  color: var(--caret-text, var(--color-accent-text));
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  user-select: none;
+}
+/* After the last word there is room beside it, and the line above stays readable. */
+.dc-caret[data-end] .dc-caret-label {
+  bottom: auto;
+  top: 50%;
+  left: 4px;
+  border-radius: var(--radius-sm);
+  transform: translateY(-50%);
+}
+.dc-remote-selection {
+  background: color-mix(in srgb, var(--caret-color) 18%, transparent);
+}
+
+/* The passage Claude is working on. */
+.dc-claude-working {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-claude) 14%, transparent);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--color-claude) 45%, transparent);
+  animation: dc-claude-pulse 2.4s ease-in-out infinite;
+}
+@keyframes dc-claude-pulse {
+  50% {
+    background: color-mix(in srgb, var(--color-claude) 7%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-claude-working {
+    animation: none;
+  }
+}
+
+/* A sign of Claude in a menu. */
+.dc-clay {
+  color: var(--color-claude);
+}

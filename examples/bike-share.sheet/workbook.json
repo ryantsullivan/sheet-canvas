@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Bike share: three-year plan",
+  "sheets": [
+    { "id": "inputs" },
+    { "id": "stations" },
+    { "id": "plan" },
+    { "id": "summary" }
+  ],
+  "names": [
+    { "name": "BikesStart", "ref": "Inputs!$B$2" },
+    { "name": "BikesAdded", "ref": "Inputs!$B$3" },
+    { "name": "RidesPerBikeDay", "ref": "Inputs!$B$4" },
+    { "name": "RevenuePerRide", "ref": "Inputs!$B$5" },
+    { "name": "CostPerBike", "ref": "Inputs!$B$6" },
+    { "name": "FixedCost", "ref": "Inputs!$B$7" },
+    { "name": "DaysInService", "ref": "Inputs!$B$8" },
+    { "name": "StartDate", "ref": "Inputs!$B$9" },
+    {
+      "name": "TotalProfit",
+      "ref": "Summary!$B$2",
+      "note": "Operating profit over the three years"
+    },
+    { "name": "FinalMargin", "ref": "Summary!$B$3" },
+    { "name": "LastProfit", "ref": "Plan!$D$8", "sheet": "plan" }
+  ],
+  "watched": ["TotalProfit", "FinalMargin", "Plan!LastProfit"],
+  "kit": { "name": "neutral", "version": "0.1.0" }
+}

@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "Stations",
+  "ref": "Stations!A1:D5",
+  "columns": ["Station", "Bikes", "Rides per day", "Rides per bike"]
+}

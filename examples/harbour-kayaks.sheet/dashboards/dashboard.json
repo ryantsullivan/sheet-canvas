@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "title": "Kayak trips 2026",
+  "subtitle": "Guided trips in three regions",
+  "takeaway": { "ref": "Dashboard!B13" },
+  "filters": [
+    {
+      "cell": "Dashboard!B1",
+      "control": "choice",
+      "label": "Region",
+      "columns": ["Trips[Region]"]
+    },
+    {
+      "cell": "Dashboard!B2",
+      "to": "Dashboard!B3",
+      "control": "dates",
+      "label": "Period",
+      "columns": ["Trips[Month]"]
+    }
+  ],
+  "tiles": [
+    {
+      "id": "revenue",
+      "title": "Revenue",
+      "type": "kpi",
+      "value": "Dashboard!B7",
+      "compare": { "to": "Dashboard!C7", "label": "against budget" },
+      "good": "up",
+      "trend": "Dashboard!B16:B27"
+    },
+    {
+      "id": "trips",
+      "title": "Trips",
+      "type": "kpi",
+      "value": "Dashboard!B8",
+      "trend": "Dashboard!D16:D27"
+    },
+    {
+      "id": "margin",
+      "title": "Margin",
+      "type": "kpi",
+      "value": "Dashboard!B11",
+      "compare": { "to": "Dashboard!C11", "label": "against the aim", "show": "change" },
+      "good": "up",
+      "trend": "Dashboard!E16:E27"
+    },
+    {
+      "id": "per-trip",
+      "title": "Revenue for each trip",
+      "type": "kpi",
+      "value": "Dashboard!B12",
+      "trend": "Dashboard!F16:F27"
+    },
+    { "id": "by-month", "width": 7, "type": "chart", "chart": "revenue-by-month" },
+    { "id": "by-region", "width": 5, "type": "chart", "chart": "revenue-by-region" },
+    {
+      "id": "trips-list",
+      "width": 12,
+      "title": "Every region, month by month",
+      "type": "table",
+      "source": "Trips",
+      "columns": ["Month", "Region", "Trips", "Revenue", "Budget"],
+      "sort": { "column": "Revenue", "descending": true },
+      "rows": 10
+    },
+    {
+      "id": "about",
+      "type": "note",
+      "text": "Revenue is counted when a trip takes place. Budgets were set in November 2025."
+    }
+  ]
+}

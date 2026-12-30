@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "RidesByMonth",
+  "source": "Rides",
+  "at": "Summary!D1",
+  "rows": [{ "column": "Day", "by": "month", "label": "Month" }],
+  "columns": [{ "column": "Rider" }],
+  "values": [{ "column": "Rides", "as": "sum" }],
+  "totals": true
+}
