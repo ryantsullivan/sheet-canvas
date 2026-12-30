@@ -4,6 +4,8 @@ import { useEffect, useRef, type ReactNode } from 'react';
 export interface Command {
   id: string;
   title: string;
+  /** What it is, in a few words under its name, for one that is called after a thing in the file. */
+  about?: string;
   /** The heading it has in the command menu and on the shortcut sheet, such as "Edit". */
   group: string;
   /** Its picture in menus, 16px. A tick takes its place where `checked` is given. */

@@ -578,6 +578,21 @@ test('the command menu finds every file, by its title and by what is in it', asy
   await expect(page).toHaveURL(`${HERE}/k/deck/?a=1&at=s9&words=claimx`);
 });
 
+test('a file with the name comes before a command that is only found by another word', async ({
+  page,
+}) => {
+  await engine(page, { files: [file('deck', 'garden.deck', 'Create a garden')] });
+  await expect(page.getByRole('link', { name: /Create a garden/ }).first()).toBeVisible();
+  await page.keyboard.press('Control+k');
+  const menu = page.getByRole('dialog', { name: 'Command menu' });
+  const options = menu.getByRole('option');
+  await expect(menu.getByRole('combobox')).toBeFocused();
+  await page.keyboard.type('create');
+  await expect(options.first()).toContainText('Create a garden');
+  await expect(options.nth(1)).toContainText('New');
+  await expect(options.first()).toHaveAttribute('data-selected', 'true');
+});
+
 test('the keys reach what the search found, and Enter opens the first', async ({ page }) => {
   const it = await engine(page);
   const search = page.getByRole('searchbox', { name: 'Search files' });

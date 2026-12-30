@@ -21,7 +21,7 @@ import { pathToFileURL } from 'node:url';
 import { code, escape, inline, markdown } from './site-markdown.mjs';
 
 const here = import.meta.dirname;
-const design = resolve(here, '..');
+export const design = resolve(here, '..');
 
 /**
  * @typedef {[number, number, number, number]} Crop left, top, width and height, in percent of the picture
@@ -52,8 +52,11 @@ const PAGES = [
 const SPARKLE =
   '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>';
 
+/** Where the sites are. Each canvas has a folder of its own name there. */
+export const SITES = 'https://ryantsullivan.github.io';
+
 /** The canvases, in the order of the family. @type {[string, string][]} */
-const FAMILY = [
+export const FAMILY = [
   ['doc', 'Documents'],
   ['deck', 'Slides'],
   ['sheet', 'Spreadsheets and dashboards'],
@@ -62,7 +65,7 @@ const FAMILY = [
 ];
 
 /** @template T @param {T | undefined | null} value @param {string} what @returns {T} */
-const must = (value, what) => {
+export const must = (value, what) => {
   if (value === undefined || value === null) throw new Error(`There is no ${what}`);
   return value;
 };
@@ -126,6 +129,89 @@ export function band(ground) {
   };
 }
 
+/** What each picture shows, from the README. @param {ReturnType<typeof sections>} all */
+export const pictured = (all) => {
+  /** @type {Record<string, string>} */
+  const alts = {};
+  for (const s of all)
+    for (const [, alt = '', file = ''] of s.body.matchAll(
+      /!\[([^\]]*)\]\(assets\/readme\/([\w-]+)\.png\)/g,
+    ))
+      alts[file] = alt;
+  return alts;
+};
+
+/**
+ * A picture of a README, cut to the part that matters.
+ * @param {string} repo @param {string} file @param {string} to where the site has it
+ * @param {Record<string, string>} alts @param {Shown} [shown] @param {{ whole?: boolean, now?: boolean }} [how]
+ */
+export const shot = (repo, file, to, alts, shown = {}, { whole = false, now = false } = {}) => {
+  const alt = must(alts[file], `picture ${file} in README.md`);
+  const { crop = [0, 0, 100, 100], phone = crop } = shown;
+  const wide = whole ? [0, 0, 100, 100] : crop;
+  const png = readFileSync(join(repo, `assets/readme/${file}.png`));
+  const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+  const at = [
+    `--wide:${w}`,
+    `--high:${h}`,
+    ...wide.map((v, n) => `--${'xywh'[n]}:${v}`),
+    ...phone.map((v, n) => `--p${'xywh'[n]}:${v}`),
+  ];
+  return `<a class="shot" href="${to}" style="${at.join(';')}"><img src="${to}" alt="${escape(alt)}" width="${w}" height="${h}"${now ? '' : ' loading="lazy"'}></a>`;
+};
+
+/** The colors and the shapes of a plugin's icon. @param {string} name */
+export const emblem = (name) => {
+  const icon = readFileSync(join(design, `plugin-icons/${name}.svg`), 'utf8');
+  const colors = band(must(/<rect[^>]*fill="(#\w{6})"/.exec(icon)?.[1], 'ground in the icon'));
+  // The shapes of the icon without their ground, for the band.
+  const art = icon
+    .replace(/<rect[^>]*\/>/, '')
+    .replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true" class="art"')
+    .replaceAll(`${name}-`, 'art-');
+  return { ...colors, art };
+};
+
+/** What every site has: its fonts, colors, look and script. @param {string} name */
+export const common = (name) => {
+  const fonts = join(design, 'engine/crates/canvas-look/fonts');
+  /** @type {Record<string, string>} */
+  const copies = {
+    'fonts/inter.woff2': join(fonts, 'inter-latin-wght-normal.woff2'),
+    'fonts/mono.woff2': join(fonts, 'jetbrains-mono-latin-wght-normal.woff2'),
+    'icon.svg': join(design, `plugin-icons/${name}.svg`),
+    'tokens.css': join(design, 'src/styles/tokens.css'),
+  };
+  for (const font of ['inter', 'jetbrains-mono'])
+    copies[`fonts/LICENSE-${font}.txt`] = join(fonts, `LICENSE-${font}.txt`);
+  /** @type {Record<string, string>} */
+  const files = {
+    'site.css': readFileSync(join(here, 'site/site.css'), 'utf8'),
+    'site.js': readFileSync(join(here, 'site/site.js'), 'utf8'),
+  };
+  return { files, copies };
+};
+
+/** @param {string} repo */
+export const licence = (repo) => {
+  const terms = join(repo, 'LICENSE');
+  return existsSync(terms) && readFileSync(terms, 'utf8').startsWith('MIT License')
+    ? ' Free to use, change and share under the MIT license.'
+    : '';
+};
+
+/** Writes a site into a folder. @param {string} out @param {ReturnType<typeof common>} site */
+export function write(out, { files, copies }) {
+  for (const folder of ['pictures', 'icons', 'fonts']) {
+    rmSync(join(out, folder), { recursive: true, force: true });
+    mkdirSync(join(out, folder), { recursive: true });
+  }
+  for (const [file, text] of Object.entries(files)) writeFileSync(join(out, file), text);
+  for (const [file, source] of Object.entries(copies)) copyFileSync(source, join(out, file));
+  return Object.keys(files).length + Object.keys(copies).length;
+}
+
 /**
  * @param {string} repo the plugin's repository
  * @param {{ onePage?: boolean }} [options]
@@ -155,15 +241,8 @@ export function build(repo, { onePage = false } = {}) {
   if (missing.length) throw new Error(`site/site.json says nothing of: ${missing.join('; ')}`);
   if (gone.length) throw new Error(`README.md no longer has: ${gone.join('; ')}`);
 
-  /** @type {Record<string, string>} */
-  const copies = {};
-  /** What each picture shows, from the README. @type {Record<string, string>} */
-  const alts = {};
-  for (const s of all)
-    for (const [, alt = '', file = ''] of s.body.matchAll(
-      /!\[([^\]]*)\]\(assets\/readme\/([\w-]+)\.png\)/g,
-    ))
-      alts[file] = alt;
+  const { files, copies } = common(name);
+  const alts = pictured(all);
 
   /** @param {string} page @param {string} [at] */
   const link = (page, at) => (onePage ? `#${at ?? page}` : `${page}.html${at ? `#${at}` : ''}`);
@@ -172,20 +251,9 @@ export function build(repo, { onePage = false } = {}) {
   const featureLink = (title) => link('guide', `guide-${slug(title)}`);
 
   /** @param {string} file @param {{ whole?: boolean, now?: boolean }} [how] */
-  const picture = (file, { whole = false, now = false } = {}) => {
-    if (!(file in alts)) throw new Error(`README.md shows no picture ${file}`);
+  const picture = (file, how) => {
     copies[`pictures/${file}.png`] = join(repo, `assets/readme/${file}.png`);
-    const { crop = [0, 0, 100, 100], phone = crop } = site.pictures[file] ?? {};
-    const wide = whole ? [0, 0, 100, 100] : crop;
-    const png = readFileSync(must(copies[`pictures/${file}.png`], file));
-    const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
-    const at = [
-      `--wide:${w}`,
-      `--high:${h}`,
-      ...wide.map((v, n) => `--${'xywh'[n]}:${v}`),
-      ...phone.map((v, n) => `--p${'xywh'[n]}:${v}`),
-    ];
-    return `<a class="shot" href="pictures/${file}.png" style="${at.join(';')}"><img src="pictures/${file}.png" alt="${escape(alts[file] ?? '')}" width="${w}" height="${h}"${now ? '' : ' loading="lazy"'}></a>`;
+    return shot(repo, file, `pictures/${file}.png`, alts, site.pictures[file], how);
   };
 
   /** @param {string} words */
@@ -205,15 +273,7 @@ export function build(repo, { onePage = false } = {}) {
         rest: rest.replace(/^[.,]/, '').trim(),
       }));
 
-  const icon = readFileSync(join(design, `plugin-icons/${name}.svg`), 'utf8');
-  const { ground, ink } = band(
-    must(/<rect[^>]*fill="(#\w{6})"/.exec(icon)?.[1], 'ground in the icon'),
-  );
-  // The shapes of the icon without their ground, for the band.
-  const art = icon
-    .replace(/<rect[^>]*\/>/, '')
-    .replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true" class="art"')
-    .replaceAll(`${name}-`, 'art-');
+  const { ground, ink, art } = emblem(name);
 
   // The first paragraph says what the plugin is, then that it is one for Claude Code, then how it works.
   const intro = section(name).body.trim().split(/\n\n/)[0] ?? '';
@@ -305,22 +365,6 @@ ${
 ${markdown(section('Good to know').body).replace('<ul>', '<ul class="limits">')}</div>`,
   };
 
-  const terms = join(repo, 'LICENSE');
-  const licence =
-    existsSync(terms) && readFileSync(terms, 'utf8').startsWith('MIT License')
-      ? ' Free to use, change and share under the MIT license.'
-      : '';
-
-  const css = readFileSync(join(here, 'site/site.css'), 'utf8');
-  const js = readFileSync(join(here, 'site/site.js'), 'utf8');
-  const fonts = join(design, 'engine/crates/canvas-look/fonts');
-  copies['fonts/inter.woff2'] = join(fonts, 'inter-latin-wght-normal.woff2');
-  copies['fonts/mono.woff2'] = join(fonts, 'jetbrains-mono-latin-wght-normal.woff2');
-  for (const font of ['inter', 'jetbrains-mono'])
-    copies[`fonts/LICENSE-${font}.txt`] = join(fonts, `LICENSE-${font}.txt`);
-  copies['icon.svg'] = join(design, `plugin-icons/${name}.svg`);
-  copies['tokens.css'] = join(design, 'src/styles/tokens.css');
-
   /** @param {string} title @param {string} main @param {string} now */
   const page = (title, main, now) => `<!DOCTYPE html>
 <html lang="en">
@@ -343,15 +387,13 @@ ${markdown(section('Good to know').body).replace('<ul>', '<ul class="limits">')}
     )
     .join('')}<a href="https://github.com/${site.repo}">GitHub</a></nav></div></header>
 ${main}
-<footer><div class="in"><p>The companies and figures in the pictures are made up.${licence}</p></div></footer>
+<footer><div class="in"><p>The companies and figures in the pictures are made up.${licence(repo)}</p></div></footer>
 <dialog aria-label="The whole picture"><button type="button">Close</button><div tabindex="0"><img alt=""></div></dialog>
 <script src="site.js"></script>
 </body>
 </html>
 `;
 
-  /** @type {Record<string, string>} */
-  const files = { 'site.css': css, 'site.js': js };
   if (onePage) {
     const mains = PAGES.map(
       ([id], at) => `<main id="${id}"${at ? ' hidden' : ''}>${pages[id]}</main>`,
@@ -372,16 +414,8 @@ function main(args) {
   const out = args[args.indexOf('--out') + 1];
   if (!args[0] || !args.includes('--out') || !out)
     throw new Error('Usage: node plugin/site.mjs <plugin repository> --out <folder> [--one-page]');
-  const { files, copies } = build(resolve(args[0]), { onePage: args.includes('--one-page') });
-  for (const folder of ['pictures', 'icons', 'fonts']) {
-    rmSync(join(out, folder), { recursive: true, force: true });
-    mkdirSync(join(out, folder), { recursive: true });
-  }
-  for (const [file, text] of Object.entries(files)) writeFileSync(join(out, file), text);
-  for (const [file, source] of Object.entries(copies)) copyFileSync(source, join(out, file));
-  console.log(
-    `${basename(resolve(args[0]))}: ${Object.keys(files).length + Object.keys(copies).length} files in ${out}`,
-  );
+  const count = write(out, build(resolve(args[0]), { onePage: args.includes('--one-page') }));
+  console.log(`${basename(resolve(args[0]))}: ${count} files in ${out}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)

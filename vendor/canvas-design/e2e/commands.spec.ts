@@ -430,6 +430,9 @@ test.describe('by touch', () => {
   }) => {
     await page.keyboard.press('Control+k');
     const dialog = page.getByRole('dialog', { name: 'Command menu' });
+    // It hears of presses a moment after it has the focus. One from before that would hide the next.
+    await expect(dialog.getByRole('combobox')).toBeFocused();
+    await page.evaluate(() => new Promise((done) => setTimeout(done)));
     await page
       .locator('.dc-command-group [cmdk-group-heading]')
       .first()

@@ -5,7 +5,7 @@ import { offer, type Command } from '../commands';
 import { Kbd } from '../components/Button';
 import { cameFromBeforePress, giveBack, leaveGoneOn } from '../components/focus';
 import { Check, Search } from '../icons';
-import { matching } from '../matching';
+import { inName, matching } from '../matching';
 import { fitOf, isHere, Marked, openedLast, useInside, type FileFinder } from './finder';
 import { capital, keyOf, type HomeFile } from './homeFiles';
 
@@ -146,7 +146,8 @@ export function CommandMenu({
     const all = commands.filter((c) => c.group === group);
     return [...all.filter((c) => c.enabled), ...all.filter((c) => !c.enabled)];
   };
-  // The best match comes first, whichever group it is in, and one that can run before one that cannot.
+  // The best match comes first, whichever group it is in, and one that can run before one that cannot. What has
+  // the words in its name comes before the files that have, and what is found by another word after those.
   const found = typed.trim()
     ? [...commands, ...more]
         .map((c) => ({ c, fit: matching(c.title, typed, c.keywords) }))
@@ -154,6 +155,8 @@ export function CommandMenu({
         .sort((a, b) => Number(b.c.enabled) - Number(a.c.enabled) || b.fit - a.fit)
         .map(({ c }) => c)
     : null;
+  const named = found?.filter((c) => c.enabled && inName(c.title, typed));
+  const others = found?.filter((c) => !named!.includes(c));
   // Once it is known that no file is called that either.
   const looking = !!finder && (!known || stale || busy);
   const nothing = found?.length === 0 && !byTitle.length && !looking && !inside?.files.length;
@@ -184,7 +187,7 @@ export function CommandMenu({
   /** Two files with one title are told apart by their paths. */
   const isAlone = ({ title }: { title: string }) =>
     files.filter((f) => f.title === title).length < 2;
-  const item = (c: Command) => <Item key={c.id} command={c} onChoose={choose} />;
+  const item = (c: Command) => <Item key={c.id} command={c} about={c.about} onChoose={choose} />;
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -247,8 +250,8 @@ export function CommandMenu({
                   {recent.slice(0, RECENT).map(fileItem)}
                 </Cmdk.Group>
               )}
-              {found
-                ? found.map(item)
+              {named
+                ? named.map(item)
                 : groups.map((group) => (
                     <Cmdk.Group key={group} heading={group} className="dc-command-group">
                       {inGroup(group).map(item)}
@@ -259,6 +262,15 @@ export function CommandMenu({
                   {byTitle.map(fileItem)}
                 </Cmdk.Group>
               )}
+              {others &&
+                others.length > 0 &&
+                (byTitle.length > 0 ? (
+                  <Cmdk.Group heading="Commands" className="dc-command-group">
+                    {others.map(item)}
+                  </Cmdk.Group>
+                ) : (
+                  others.map(item)
+                ))}
               {inside && inside.files.length > 0 && (
                 // What was found for the letters before stays in sight, and Enter does not go there. Its
                 // lines are new ones after that, as the menu picks its first line when one comes.

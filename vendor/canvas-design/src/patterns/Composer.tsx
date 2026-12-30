@@ -169,20 +169,22 @@ export function Composer({
               <Kbd keys="Mod-Enter" />
             </span>
           )}
-          <Button size="sm" variant="ghost" onClick={cancel}>
-            Cancel
-          </Button>
-          <Button
-            size="sm"
-            variant="primary"
-            disabled={empty}
-            onClick={() => {
-              submit();
-              setFocused(false);
-            }}
-          >
-            {submitLabel}
-          </Button>
+          <span className="dc-composer-buttons">
+            <Button size="sm" variant="ghost" onClick={cancel}>
+              Cancel
+            </Button>
+            <Button
+              size="sm"
+              variant="primary"
+              disabled={empty}
+              onClick={() => {
+                submit();
+                setFocused(false);
+              }}
+            >
+              {submitLabel}
+            </Button>
+          </span>
         </div>
       )}
     </div>

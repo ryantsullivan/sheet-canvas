@@ -446,6 +446,8 @@ impl Texts {
             let Some(Read { text: Some(text), .. }) = read else { continue };
             looks = true;
             let title = folded(&file.title);
+            // What has every word in its own name is what was meant, rather than what mentions them.
+            let named = |one: &Kept| words.fit(&folded(&one.passage.place.words), "").is_some();
             let mut at: Vec<(bool, &Kept)> = text
                 .passages
                 .iter()
@@ -454,8 +456,8 @@ impl Texts {
             if at.is_empty() {
                 continue;
             }
-            // Those with the words side by side come first, and otherwise all stay in their order.
-            at.sort_by_key(|(exact, _)| !exact);
+            // Then those with the words side by side come first, and otherwise all stay in their order.
+            at.sort_by_cached_key(|(exact, one)| (!named(one), !exact));
             found.push((file, at));
         }
         found.sort_by_key(|(_, at)| !at[0].0);

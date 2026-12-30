@@ -164,3 +164,31 @@ test('what is pressed as a reply is left stays under the pointer', async ({ page
   await page.getByText('The AI is not').last().click();
   await expect(one.getByRole('button', { name: 'Cancel' })).toHaveCount(0);
 });
+
+for (const width of [160, 180, 210, 240, 300]) {
+  test(`the cards keep what they hold in a rail ${width} px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/controls.html?rail');
+    await expect(page.getByRole('textbox', { name: 'Comment' })).toBeVisible();
+    // What a card holds ends before its edge, unless something in between cuts it off.
+    const past = await page.evaluate(() =>
+      [...document.querySelectorAll('.dc-thread, .dc-suggestion-card')].flatMap((card) => {
+        const edge = card.getBoundingClientRect();
+        // An icon button may stand 4 px into it, so that its picture is level with the words.
+        const { paddingLeft, paddingRight } = getComputedStyle(card);
+        const left = edge.left + parseFloat(paddingLeft) - 4;
+        const right = edge.right - parseFloat(paddingRight) + 4;
+        return [...card.querySelectorAll('*')]
+          .filter((el) => {
+            for (let up = el.parentElement!; up !== card; up = up.parentElement!)
+              if (getComputedStyle(up).overflowX !== 'visible') return false;
+            const box = el.getBoundingClientRect();
+            return box.width > 1 && (box.right > right + 1 || box.left < left);
+          })
+          .map((el) => `${card.getAttribute('aria-label')}: ${el.className || el.tagName}`);
+      }),
+    );
+    expect(past).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}

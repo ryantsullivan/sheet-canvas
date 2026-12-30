@@ -78,6 +78,9 @@
   text-align: left;
   cursor: pointer;
 }
+.dc-thread-expand svg {
+  flex: none;
+}
 .dc-thread-expand span {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -209,6 +212,8 @@
 }
 .dc-composer {
   display: grid;
+  /* As wide as its card, also where the buttons in a row are wider. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
 }
 .dc-composer-field {
@@ -246,7 +251,15 @@
 }
 .dc-composer-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+/* They go to a line of their own together. */
+.dc-composer-buttons {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-1);
 }
@@ -254,7 +267,18 @@
   margin-right: auto;
 }
 .dc-composer-keys {
-  margin-right: auto;
+  /* The room that the buttons leave. Where the keys do not fit in it, they go to a second line, which is cut
+     off. The sheet of shortcuts has them too. */
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  min-width: 0;
+  height: 1.5em;
+  overflow: hidden;
   color: var(--color-text-faint);
   font-size: var(--size-xs);
+}
+.dc-composer-keys::before {
+  content: '';
+  height: 100%;
 }

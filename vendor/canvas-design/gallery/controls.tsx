@@ -6,22 +6,32 @@ import {
   CanvasShell,
   Checkbox,
   ColorField,
+  CommentHeader,
+  CommentItem,
+  CommentList,
+  CommentText,
   CommandDropdown,
   Composer,
   ConnectionPill,
   PropertyRow,
   QuestionStatus,
+  ResolvedSummary,
   ReviewBar,
   Select,
+  SentToClaude,
   SidePanel,
   SplitButton,
+  SuggestionCard,
   Switch,
   ThreadCard,
+  ThreadKicker,
+  ThreadQuote,
   TitleField,
   TooltipProvider,
   offer,
   IconButton,
 } from '../src';
+import { Check, MoreHorizontal } from '../src/icons';
 
 /** For the tests: controls that keep what is chosen. */
 function Page() {
@@ -261,11 +271,100 @@ const stored = (
   />
 );
 
+/** For the tests: every card of a rail, with long words, in a rail as wide as the page is. */
+function RailCards() {
+  const nothing = () => {};
+  const long = 'quarterly-revenue-by-region-and-product-line.example/2026';
+  const comment = (name: string, kind: 'person' | 'claude') => (
+    <CommentItem kind={kind}>
+      <CommentHeader
+        name={name}
+        kind={kind}
+        dateTime="2026-12-01T10:00:00Z"
+        time="December 1, 10:00 AM, edited"
+        actions={
+          <>
+            <IconButton label="Resolve" size="sm">
+              <Check size={16} aria-hidden="true" />
+            </IconButton>
+            <IconButton label="More" size="sm">
+              <MoreHorizontal size={16} aria-hidden="true" />
+            </IconButton>
+          </>
+        }
+      />
+      <CommentText>
+        <p>
+          See {long} and <code>{long}</code>
+        </p>
+      </CommentText>
+      <SentToClaude kept />
+    </CommentItem>
+  );
+  const composer = (label: string, submitLabel: string, choice?: ReactNode) => (
+    <Composer
+      label={label}
+      placeholder="Ask a question or describe a change"
+      submitLabel={submitLabel}
+      choice={choice}
+      onSubmit={nothing}
+      onCancel={nothing}
+    />
+  );
+  return (
+    <TooltipProvider>
+      <main style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}>
+        <ThreadCard aria-label="New comment">
+          <ThreadQuote>{long}</ThreadQuote>
+          {composer('Comment', 'Comment')}
+        </ThreadCard>
+        <ThreadCard claude aria-label="New question">
+          <ThreadKicker />
+          {composer('Question', 'Ask AI')}
+          <QuestionStatus state="away" />
+        </ThreadCard>
+        <ThreadCard aria-label="Thread">
+          <CommentList>
+            {comment('Alexandria Featherstonehaugh', 'person')}
+            {comment('AI', 'claude')}
+          </CommentList>
+          {composer(
+            'Reply',
+            'Reply',
+            <label>
+              <input type="checkbox" /> Send to the AI
+            </label>,
+          )}
+        </ThreadCard>
+        <ThreadCard status="resolved" collapsed aria-label="Resolved">
+          <ResolvedSummary onExpand={nothing} onReopen={nothing}>
+            Resolved, with Alexandria Featherstonehaugh and 2 more
+          </ResolvedSummary>
+        </ThreadCard>
+        <SuggestionCard
+          style={{ position: 'static' }}
+          author="Alexandria Featherstonehaugh"
+          place={long}
+          reason={`The figure comes from ${long}`}
+          deleted={long}
+          inserted={long}
+          changes={[{ place: long, says: long, deleted: long, inserted: long }]}
+          blocked={`${long} was changed since.`}
+          summary="Replace the source"
+          onAccept={nothing}
+          onReject={nothing}
+        />
+      </main>
+    </TooltipProvider>
+  );
+}
+
 const pages: Record<string, ReactNode> = {
   '?stored': stored,
   '?answer': <Answer />,
   '?threads': <Threads />,
   '?threads-hide': <Threads />,
+  '?rail': <RailCards />,
   '?panels': <Panels />,
   '?leaving': <Leaving />,
 };
