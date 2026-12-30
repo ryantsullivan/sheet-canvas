@@ -1,4 +1,4 @@
-import { AI_COMMANDS, THE_AI, THE_AI_FIRST, authorName } from '../ai';
+import { AI, AI_COMMANDS, THE_AI, THE_AI_FIRST, authorName } from '../ai';
 import {
   forwardRef,
   useEffect,
@@ -132,7 +132,7 @@ export function ResolvedSummary({
   onExpand,
   onReopen,
 }: {
-  /** "Resolved · Ada and 2 more", with the names from `whoTalked`. */
+  /** "Resolved, with Ada and 2 more", with the names from `whoTalked`. */
   children: ReactNode;
   onExpand: () => void;
   onReopen: () => void;
@@ -166,11 +166,11 @@ function initial(name: string): string {
   return (name.trim()[0] ?? '?').toUpperCase();
 }
 
-/** A person's initial on the accent tint, or the AI's sparkle on its colour. */
+/** A person's initial on the accent tint, or "AI" on its colour. */
 export function Avatar({ name, kind }: { name: string; kind: AuthorKind }) {
   return (
     <span className="dc-avatar" data-kind={kind} aria-hidden="true">
-      {kind === 'claude' ? <Sparkles size={12} /> : initial(name)}
+      {kind === 'claude' ? AI : initial(name)}
     </span>
   );
 }
@@ -185,7 +185,7 @@ export function CommentHeader({
 }: {
   name: string;
   kind: AuthorKind;
-  /** The ISO time for the `<time>` element, and the words shown: "5 min ago · edited". */
+  /** The ISO time for the `<time>` element, and the words shown: "5 min ago, edited". */
   dateTime: string;
   time: ReactNode;
   actions?: ReactNode;
@@ -227,12 +227,7 @@ export function SentToClaude({
   kept?: boolean;
   children?: ReactNode;
 }) {
-  return (
-    <p className="dc-sent-to-claude">
-      <Sparkles size={12} aria-hidden="true" />
-      {children}
-    </p>
-  );
+  return <p className="dc-sent-to-claude">{children}</p>;
 }
 
 /** Where a question for Claude stands, under it. */

@@ -157,25 +157,26 @@ function Page() {
           <input aria-label="A field" />
           <p role="status">Ran {ran}</p>
         </main>
+        {/* Inside the menu of the page, as a canvas has them. */}
+        <CommandMenu
+          commands={commands}
+          more={[offer('kind.pie', 'Pie chart', run('pie'))]}
+          open={all}
+          onOpenChange={setAll}
+          otherwise={(typed) =>
+            typed.startsWith('nothing')
+              ? null
+              : offer('ask', `Ask AI: “${typed}”`, () => setRan(`ask ${typed}`))
+          }
+        />
+        <ShortcutSheet
+          commands={commands}
+          more={[['On the page', [['Let go', 'Escape']]]]}
+          typed={[['As you type', [['Divider', '---']]]]}
+          open={sheet}
+          onOpenChange={setSheet}
+        />
       </PageMenu>
-      <CommandMenu
-        commands={commands}
-        more={[offer('kind.pie', 'Pie chart', run('pie'))]}
-        open={all}
-        onOpenChange={setAll}
-        otherwise={(typed) =>
-          typed.startsWith('nothing')
-            ? null
-            : offer('ask', `Ask AI: “${typed}”`, () => setRan(`ask ${typed}`))
-        }
-      />
-      <ShortcutSheet
-        commands={commands}
-        more={[['On the page', [['Let go', 'Escape']]]]}
-        typed={[['As you type', [['Divider', '---']]]]}
-        open={sheet}
-        onOpenChange={setSheet}
-      />
     </TooltipProvider>
   );
 }

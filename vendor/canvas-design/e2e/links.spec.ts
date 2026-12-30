@@ -164,3 +164,17 @@ test('both fit a narrow window', async ({ page }) => {
     await page.keyboard.press('Escape');
   }
 });
+
+test('a press outside a dialog about a file closes it', async ({ page }) => {
+  await page.goto('/home.html?every&links&unread');
+  const dialog = page.getByRole('dialog').or(page.getByRole('alertdialog'));
+  for (const item of ['Used in…', 'Delete', 'Place in another file…']) {
+    await choose(page, item);
+    await expect(dialog).toBeVisible();
+    // It listens for presses from just after it has opened.
+    await page.waitForTimeout(50);
+    await page.mouse.click(5, 5);
+    await expect(dialog).toHaveCount(0);
+    await expect(costs(page)).toBeFocused();
+  }
+});

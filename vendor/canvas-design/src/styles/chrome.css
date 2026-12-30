@@ -98,11 +98,14 @@
   width: 7px;
   height: 7px;
   border-radius: var(--radius-full);
-  background: var(--color-success);
+  box-sizing: border-box;
+  /* That work is saved is how it usually is, and needs no color. */
+  background: var(--color-text-faint);
 }
 .dc-connection[data-status='connecting'] .dc-connection-dot,
 .dc-connection[data-status='saving'] .dc-connection-dot {
-  background: var(--color-text-faint);
+  border: 1.5px solid var(--color-text-faint);
+  background: transparent;
 }
 .dc-connection[data-status='offline'] .dc-connection-dot {
   background: var(--color-warning);
@@ -302,13 +305,6 @@
   height: 6px;
   border-radius: var(--radius-full);
   background: var(--color-claude);
-  animation: dc-status-breathe 1.8s ease-in-out infinite;
-}
-@keyframes dc-status-breathe {
-  50% {
-    opacity: 0.35;
-    transform: scale(0.8);
-  }
 }
 .dc-status-right {
   display: flex;
@@ -333,11 +329,6 @@
 .dc-status-counts:hover {
   background: var(--color-surface-hover);
   color: var(--color-text);
-}
-.dc-status-counts > span + span::before {
-  content: '·';
-  margin-right: var(--space-3);
-  color: var(--color-text-faint);
 }
 .dc-status-scope {
   color: var(--color-accent);

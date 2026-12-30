@@ -14,7 +14,7 @@ import { sixOf } from './hsv';
 import { Button, LabelButton, Tooltip } from './Button';
 import { CommandDropdown } from './CommandDropdown';
 import type { MenuEntry } from './CommandItems';
-import { byKeys, giveBackOrToContent, heldBefore } from './focus';
+import { byKeys, giveBackOrToContent, heldBefore, leaveGoneOn } from './focus';
 import { useOutsideOnlyCloses } from './press';
 
 /** Properties that belong together, under a short heading. */
@@ -333,7 +333,7 @@ export function ColorField({
           collisionPadding={8}
           onOpenAutoFocus={focusChosen}
           onCloseAutoFocus={(e) => {
-            if (!pressed.current) return;
+            if (leaveGoneOn(e) || !pressed.current) return;
             giveBackOrToContent(from.current);
             // Where nothing took them, they go to the field.
             if (document.activeElement !== document.body) e.preventDefault();

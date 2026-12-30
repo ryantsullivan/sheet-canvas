@@ -101,7 +101,7 @@ export function ClaudeWorking({ children }: { children: ReactNode }) {
 }
 
 /**
- * "Claude · Reading the plan" for the status bar. Renders an empty slot while Claude is idle, so the
+ * "AI Reading the plan" for the status bar. Renders an empty slot while Claude is idle, so the
  * bar does not shift when Claude starts.
  */
 export function ClaudeStatus({ status, name }: { status?: string | null; name?: string }) {
@@ -111,7 +111,6 @@ export function ClaudeStatus({ status, name }: { status?: string | null; name?: 
         <>
           <span className="dc-status-claude-dot" aria-hidden="true" />
           <span className="dc-status-claude-name">{aiName(name)}</span>
-          <span aria-hidden="true">·</span>
           <span className="dc-status-claude-text">{status}</span>
         </>
       )}

@@ -82,7 +82,7 @@ When a case is not covered below, these decide it.
 Everything a canvas can make is first drafted by the AI, and that draft is 90%
 of the way there. A person can still make all of it from nothing, with every tool the canvas has.
 
-D2 to D6 hold from now on. D1 and D7 are not built yet, and a review marks them "does not apply" until then.
+D2 to D6 and D8 hold from now on. D1 and D7 are not built yet, and a review marks them "does not apply" until then.
 
 - **D1 Must.** New asks first what the person needs, and takes the files to work from beside it. Its main button has
   the AI draft the file. Starting blank is beside it, always in sight, and one press.
@@ -97,6 +97,10 @@ D2 to D6 hold from now on. D1 and D7 are not built yet, and a review marks them 
   the same.
 - **D6 Must.** The small changes that finish a draft are the quickest ones in the canvas: words, a number, a color, the
   order, taking a thing out. Each is made where the thing stands, in at most two steps.
+- **D8 Must.** A draft does not look or read as if a machine had filled it in. The plain look (L8 to L11) and the short
+  words (X10 and X11) hold for what the AI makes too: no small line in capitals over each heading, no dots between words,
+  no "01" and "02", no stripe along a card, no glow, and no tile for a number that nobody acts on. The brand's own look
+  and what the person asked for come first.
 - **D7 Must.** Each canvas counts what was kept of its first versions, as below. The goal is 90%.
 
 ### How to count what was kept
@@ -243,6 +247,13 @@ shows them as a grade.
 - **M5 Must.** A colour is a swatch with its name. The brand's own colours come first, and one that has two
   names shows once.
 - **M6 Must.** A number can be typed, stepped with the arrow keys, and shows its unit.
+- **M7 Must.** In a list that opens things, the whole row takes the press, and it looks as if it does before the pointer
+  is on it: a picture, a title in the strong color, or a chevron. Buttons inside a row keep their own press.
+- **M8 Must.** Nothing moves or changes size because the pointer is on it. What appears on hover has its room already,
+  and appears with the keys too.
+- **M9 Must.** A list that stands beside other things shows its first few and then "Show 12 more", with the number. A
+  page or rail that is the list itself goes on as it is scrolled.
+- **M10 Must.** No dialog opens another one. A dialog that needs a second step takes that step in its own place.
 
 ## Side panel and rails (P)
 
@@ -264,6 +275,8 @@ shows them as a grade.
   check, an explanation, a what-if) takes the place of what is there, at the same width, with the same
   heading and close button, and closing it brings back what was there before. Two panels never stand side
   by side.
+- **P9 Should.** The address holds what is open: the file, the slide or sheet, the tab and the filter. Reload, Back and
+  a link in a comment come back to it. Words being searched for, and what is selected, are not part of it.
 
 ## Commands and keys (K)
 
@@ -307,7 +320,7 @@ shows them as a grade.
 - **C2 Must.** After asking, the person sees at once that it was sent, then that the AI is working, then the
   answer, in the same place. If the AI is not listening, it says so, and what to do.
 - **C3 Must.** While the AI works, what it is on has an outline in the AI's color or wash, and the status bar says what
-  it is doing in a few words. The page never scrolls, opens or takes the keys because of the AI.
+  it is doing in a few words. Both hold still: the words change as the work goes on, and nothing pulses. The page never scrolls, opens or takes the keys because of the AI.
 - **C4 Must.** New content arrives as it is made, piece by piece. Changes to finished content arrive as
   suggestions.
 - **C5 Must.** A suggestion shows before and after in the content itself, with one plain reason, and Accept
@@ -319,8 +332,12 @@ shows them as a grade.
 - **C7 Must.** Comments look and work the same in every canvas: the shared thread card, replies, resolve and
   reopen. A mark on the content shows where each belongs, and pressing one shows the other.
 - **C8 Must.** The AI has one color of its own, plum (`--color-claude`), which nothing else has, and it is always there with
-  the AI's name or the sparkle beside it, since a color alone tells some people nothing. No canvas types that color
-  as a number, or gives the AI a mark of its own.
+  the word "AI", since some people cannot tell plum from blue. No canvas types that color as a number, or gives the
+  AI a mark of its own.
+- **C10 Must.** The sparkle belongs to asking the AI, and stands beside "Ask AI" wherever that is offered: on buttons, with
+  or without the words, in menus, over a new question, and on the AI's button in the top bar. The button that sends what
+  was typed goes without, since the box it is in was opened from one. The sparkle means nothing else: it is never on
+  the AI's comments or name, a tag, a status or a setting, where the word "AI" is enough.
 - **C9 Must.** The AI's status is on the left of the status bar in every canvas, and only while the AI is at
   work. Its name tag on the content stays inside the view: at an edge it moves to the other side of what it
   marks, and it never covers the words the AI is changing.
@@ -349,8 +366,9 @@ shows them as a grade.
 
 - **L1 Must.** Every colour, size, space, radius, shadow and duration is a token. Light and dark both look
   designed, not inverted. The content keeps its own colours in both.
-- **L2 Must.** Things line up: one left edge in a panel, one height in a row, even space between groups,
-  icons centred with their words.
+- **L2 Must.** Things line up: one left edge in a panel, one height in a row, icons centred with their words. Space says
+  what belongs together: things of one group stand close, groups stand further apart, evenly, and a control stands right
+  beside what it changes.
 - **L3 Must.** Every control has a rest, hover, pressed, focused, chosen and disabled look, and they can be
   told apart in both themes.
 - **L4 Must.** The content is the brightest and largest thing on the screen. It opens fitted to the window.
@@ -360,6 +378,17 @@ shows them as a grade.
 - **L7 Must.** The colours a canvas offers by default for content, such as those of charts, shapes and tags,
   stay clear of the AI's color, so that nothing in the content looks like the AI's mark. A brand's own
   colours are left as they are.
+- **L8 Must.** Nothing is there only to decorate: no glow, no gradient, no pulsing dot, no ornament. A gradient is for a
+  color picker, for what fades at the edge of a scrolled area, for controls over a picture, and for the person's own
+  content.
+- **L9 Must.** Color and badges mark what someone should notice. How things usually are has neither: "Saved" is plain
+  words, and a draft has no label (T1). If most rows of a list would have the same badge, none has it.
+- **L10 Must.** Space separates before a line does. A box with a border has no other box with a border in it, except a
+  field or a control, and no card has a colored stripe along one side.
+- **L11 Must.** A view has at most one main button, and it is the filled one. The bars have none, since the content is the
+  main thing there (L4). An open menu or dialog counts as a view of its own.
+- **L12 Must.** The monospace typeface is for what a machine reads: code, formulas, addresses and ids. No words are set in
+  capitals only, or with their letters spaced out.
 
 ## Windows and touch (W)
 
@@ -415,6 +444,12 @@ shows them as a grade.
   and what is stored keeps its form: `kind: "claude"`, `toClaude`, and authors named "Claude" in older files, which the
   page shows as "AI" (`authorName`). Names in code, such as `ClaudeStatus` and `dc-claude-working`, stay too.
 - **X4 Must.** Buttons say what they do. "OK", "Submit" and "Confirm" say nothing.
+- **X10 Must.** Words that a person can do without are left out. A button or a heading that is clear has no line of
+  explanation under it. What only some people want to know goes in a tooltip. What stays on the page is what could not be
+  guessed: why something is off or went wrong (E3), what cannot be undone, and what goes where with their files.
+- **X11 Must.** Headings are literal and say what is below them, with no wordplay. Things are counted 1, 2, 3, never 01, 02.
+  Words are not strung together with dots: "Resolved, with Ada", "5 min ago, edited", or space between two values. Only
+  in words quoted from a file does a dot stand where a line or a cell ended.
 - **X5 Must.** The README follows [the shared template](README-TEMPLATE.md): the same sections, order, headings
   and pictures in every canvas.
 - **X6 Must.** The same moment has the same words in every canvas. Only the word for the file changes

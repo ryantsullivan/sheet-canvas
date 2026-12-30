@@ -44,6 +44,10 @@ const SCENE: &str = "https://scene.invalid/a/b/c/scene.js";
 /// How much of a file goes in one message. The browser hangs up at about 100 MB.
 const PART: usize = 24 << 20;
 
+/// How many browsers in a row may lose their graphics on one frame. On a Windows machine that has just
+/// started, the first one often does, and the next one does not.
+const TRIES: usize = 4;
+
 /// Starts a program that speaks on the third and fourth file it is given, and has it speak on our
 /// pipes. That keeps the browser off every port.
 #[cfg(unix)]
@@ -111,7 +115,18 @@ impl Browser {
                     let draw = || -> Result<(), RenderError> {
                         let mut page = Page::open(self, scene, frames)?;
                         for number in frames.range.clone().skip(at).step_by(count) {
-                            let pixels = page.frame(number, frames.fps, size)?;
+                            let mut tries = 1;
+                            let pixels = loop {
+                                if let Some(pixels) = page.frame(number, frames.fps, size)? {
+                                    break pixels;
+                                }
+                                if tries == TRIES {
+                                    let why = "it lost the graphics that WebGL draws with";
+                                    return Err(RenderError::Browser(why.into()));
+                                }
+                                tries += 1;
+                                page = page.again(self, scene, frames)?;
+                            };
                             // Nobody is listening when the drawing has been given up.
                             if send.send(Ok(Drawn::Frame(pixels))).is_err() {
                                 break;
@@ -224,6 +239,20 @@ impl Page {
         }
         let start = format!("__motion.start({files}, {}, {})", json!(SCENE), scene.input()?);
         page.run(start)?;
+        Ok(page)
+    }
+
+    /// The same scene in a new browser, which goes on with what this one found out.
+    fn again(
+        mut self,
+        browser: &Browser,
+        scene: &Scene,
+        frames: &Frames,
+    ) -> Result<Self, RenderError> {
+        let (notes, drawn) = (std::mem::take(&mut self.notes), self.drawn);
+        drop(self);
+        let mut page = Self::open(browser, scene, frames)?;
+        (page.notes, page.drawn) = (notes, drawn);
         Ok(page)
     }
 
@@ -429,7 +458,13 @@ impl Page {
         Ok(())
     }
 
-    fn frame(&mut self, number: u32, fps: u32, size: (u32, u32)) -> Result<Vec<u8>, RenderError> {
+    /// The pixels of a frame, or none when the browser has lost its graphics.
+    fn frame(
+        &mut self,
+        number: u32,
+        fps: u32,
+        size: (u32, u32),
+    ) -> Result<Option<Vec<u8>>, RenderError> {
         let time = f64::from(number) / f64::from(fps);
         self.stills(time)?;
         let shown = self.run(format!("__motion.seek({})", json!(time)))?;
@@ -441,12 +476,20 @@ impl Page {
             false => self.notes.unused = unused,
         }
         self.drawn = true;
-        self.notes.missing = list("missing");
+        for more in list("missing") {
+            // One that a browser before this one said stays.
+            if !self.notes.missing.contains(&more) {
+                self.notes.missing.push(more);
+            }
+        }
         let picture = json!({ "format": "png", "optimizeForSpeed": true });
         let mut shot = self.ask("Page.captureScreenshot", picture)?;
+        if shown["graphics"] == true && self.run("__motion.lost()".into())? == true {
+            return Ok(None);
+        }
         let png = shot["data"].take();
         let png = STANDARD.decode(png.as_str().unwrap_or_default()).map_err(broken)?;
-        fit(Pixmap::decode_png(&png).map_err(broken)?, size).map(render::plain)
+        fit(Pixmap::decode_png(&png).map_err(broken)?, size).map(render::plain).map(Some)
     }
 }
 

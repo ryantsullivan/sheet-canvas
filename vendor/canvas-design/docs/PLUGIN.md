@@ -75,6 +75,42 @@ out and built beside this repository, and also says when they have different ver
 "Saving several files" in [ARCHITECTURE.md](../engine/ARCHITECTURE.md). Every canvas whose file is a folder, or that
 keeps a second file beside it, has such a test.
 
+## The documentation site
+
+`node plugin/site.mjs <plugin's repository> --out <folder>` builds the site of a plugin: an overview, how to get
+started, a guide, a reference and help. All sites share these pages and one look, with the ground of the plugin's
+icon at the top. The README stays the source: its steps, features, commands, keys, files, limits and problems come
+from there. `site/site.json` in the plugin's repository adds a short line for each feature, something to ask for,
+and the part of each picture to show, wide and on a phone. A feature that is in only one of the two stops the build.
+With `--one-page` all pages are in one file, for showing a draft in private.
+
+`.github/workflows/site.yml` here builds the site and puts it on the plugin's GitHub Pages. A plugin's repository
+calls it from `.github/workflows/site.yml` of its own:
+
+```yaml
+name: Documentation site
+on:
+  pull_request:
+    paths: [README.md, 'site/**', 'assets/**', LICENSE, .github/workflows/site.yml]
+  push:
+    branches: [main]
+    paths: [README.md, 'site/**', 'assets/**', LICENSE, .github/workflows/site.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  site:
+    uses: ryantsullivan/canvas-design-system/.github/workflows/site.yml@<full commit>
+    with:
+      builder: <the same full commit>
+```
+
+The owner turns it on once per repository: Settings, Pages, and "GitHub Actions" as the source. The site is then at
+`https://<owner>.github.io/<plugin>/`. A pull request only builds it. The commit is
+written out, so nothing that changes here changes a site before its repository takes the new commit.
+
 ## The engine
 
 - `scripts/` holds three files: `<name>-engine`, a few lines of shell, `<name>-engine-linux` and

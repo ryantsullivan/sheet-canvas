@@ -17,9 +17,6 @@
   border-color: var(--color-comment-active);
   box-shadow: var(--shadow-md);
 }
-.dc-thread[data-claude] {
-  border-left: 3px solid var(--color-claude);
-}
 .dc-thread[data-collapsed] {
   padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
   background: var(--color-surface-sunken);
@@ -49,7 +46,7 @@
 .dc-thread-quote {
   margin: 0 0 var(--space-2);
   padding-left: var(--space-2);
-  border-left: 2px solid var(--color-comment-active);
+  border-left: 2px solid var(--color-border-strong);
   color: var(--color-text-muted);
   font-family: var(--font-serif);
   font-size: var(--size-sm);
@@ -59,7 +56,6 @@
   overflow: hidden;
 }
 .dc-thread[data-detached] .dc-thread-quote {
-  border-left-color: var(--color-border-strong);
   text-decoration: line-through;
   text-decoration-color: var(--color-border-strong);
 }
@@ -124,6 +120,7 @@
 .dc-avatar[data-kind='claude'] {
   background: var(--color-claude);
   color: var(--color-claude-text);
+  font-size: 10px;
 }
 .dc-comment-meta {
   display: flex;

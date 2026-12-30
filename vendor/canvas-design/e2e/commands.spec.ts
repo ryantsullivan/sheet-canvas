@@ -326,6 +326,20 @@ test('a dropdown of commands has ticks and submenus, and gives the focus back be
   await expect(view).toBeFocused();
 });
 
+test('a press outside a dialog in the page closes it, and one inside does not', async ({
+  page,
+}) => {
+  const dialog = page.getByRole('dialog');
+  for (const keys of ['Control+k', 'Control+/']) {
+    await page.keyboard.press(keys);
+    await expect(dialog).toBeVisible();
+    await dialog.click({ position: { x: 20, y: 20 } });
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(5, 5);
+    await expect(dialog).toHaveCount(0);
+  }
+});
+
 test('the command menu finds, runs and gives the focus back', async ({ page }) => {
   const item = page.getByRole('button', { name: 'An item' });
   const first = page.locator('.dc-command-item[data-selected="true"]');
@@ -409,6 +423,27 @@ test.describe('by touch', () => {
     await page.keyboard.press('Escape');
     await hold('input[aria-label="A field"]');
     await expect(page.getByRole('menu')).toHaveCount(0);
+  });
+
+  test('a tap outside the command menu closes it, and a long press in it opens no menu', async ({
+    page,
+  }) => {
+    await page.keyboard.press('Control+k');
+    const dialog = page.getByRole('dialog', { name: 'Command menu' });
+    await page
+      .locator('.dc-command-group [cmdk-group-heading]')
+      .first()
+      .evaluate(async (el) => {
+        const { x, y } = el.getBoundingClientRect();
+        const how = { pointerId: 1, pointerType: 'touch', isPrimary: true, bubbles: true };
+        el.dispatchEvent(new PointerEvent('pointerdown', { ...how, clientX: x, clientY: y }));
+        await new Promise((done) => setTimeout(done, 800));
+        el.dispatchEvent(new PointerEvent('pointerup', { ...how, clientX: x, clientY: y }));
+      });
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await page.touchscreen.tap(5, 5);
+    await expect(dialog).toHaveCount(0);
   });
 
   test('a long press opens the menu of a thing that keeps the press for a drag', async ({
