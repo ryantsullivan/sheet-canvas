@@ -1,7 +1,7 @@
 ---
 name: watch
 description: >-
-  Keep this session listening for comments and Ask Claude requests from the sheet canvas, and handle
+  Keep this session listening for comments and Ask AI requests from the sheet canvas, and handle
   each as it arrives. Use when the person asks you to watch, listen to or stay with the canvas, or
   types /sheet-canvas:watch.
 argument-hint: '[workbook, or nothing for every workbook]'

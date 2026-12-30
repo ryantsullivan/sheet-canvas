@@ -48,26 +48,47 @@ The tools come from the plugin's `engine` server, so their full names are
 8. **Watch the few outputs that matter**, with `watch` in `name_range`. Every later change then answers
    with how they moved.
 
+## Draft a first version
+
+When the person asks for a new workbook, or a request says that one was just made and is still empty, one
+request gives them a finished workbook, not an outline. They then only correct it.
+
+- Do not ask first, unless you cannot tell what the workbook should answer. Settle the rest yourself and say
+  what you chose.
+- Read the files they gave before you plan. Link the ones with rows of data, and take the rest as material. A
+  copy in a folder that is cleared after a while, `.canvas-engine/context`, is not for linking: ask whether to
+  keep it in the project first, and use its numbers as inputs until then.
+- Finish it: inputs with their sources, calculations, a summary that leads with the answer, a chart where a
+  shape says more than the numbers, checks, widths and number formats. No sample rows and no "add more here".
+- When a number is missing and results need it, put in a sensible one and write `Assumption` as its source. When
+  only the person can know it, such as a name, an account or what was really paid, leave the cell empty and write
+  `To fill in:` and what goes there beside it. Never make such a thing up.
+- When it is called “Untitled workbook”, give it a title: `edit_sheet` with `rename` and no `sheet`.
+- Look at each sheet and run `audit` before you say that it is done. Then lead with the answer, and list the
+  assumptions and what is left to fill in.
+- The person can type while you draft. What they typed is in `changedByOthers`: work around it and with it. The
+  rest of your draft still goes in at once.
+
 ## Work from a data file
 
 `link_data` links a CSV, TSV, Parquet or Excel file, and `add_pivot` sums it or a table up by groups. The
 rows stay in the file, so never copy them into cells. The person agrees to the column types before you
 build on them. The data skill has the steps.
 
-## Make many changes at once
+## Make several changes in one call
 
-When the values come from a file or a list, or the same change goes to many places, do not write hundreds of
-cells out in calls. Write a short script that writes a file with one line of JSON for each call, such as
-`{"tool": "write_range", "args": {"blocks": [{"at": "Prices!A2", "values": [["P-1", 12.5]]}]}}`, and run it
-with `run_changes`. Put the file in `.sheet-canvas/`, which git leaves out.
+`run_changes` runs calls one after another as one step to undo, or one suggestion, with one answer. Use it
+whenever you know the next few calls. A new sheet is one call: its cells, `set_table`, `set_validation`,
+`name_range`, and last a `set_style` with roles, formats, frozen headings and `"columns": "fit"`.
 
-- Give `path`, `version`, `mode` and `reason` once, in the call, and never in a line.
-- Each line sees what the ones before it did. All of them land or none, as one step to undo or one suggestion.
-  A refusal names the line: fix the script and run it again.
-- Put a whole block of cells in one line, not a line for each cell, and give a row of formulas as one formula
-  for the range. The rules for a good model hold here as well.
+- Give `path`, `version`, `mode` and `reason` once, in the call, and never in a change. Each change sees what
+  the ones before it did. All of them land or none, and a refusal names the one to fix.
+- For hundreds of rows, or the same change in many places, write a short script that writes a file with one
+  change as JSON on each line, and give its path as `file`. Put it in `.sheet-canvas/`, which git leaves out.
+  Look at the result afterwards, since you did not see each line land.
+- Give a whole block of cells in one change, and a row of formulas as one formula for the range. The rules
+  for a good model hold here as well.
 - Where changes wait as suggestions, inserted rows, sorting and sheets need a call of their own.
-- Look at the result afterwards, since you did not see each line land.
 
 ## Change the shape of a sheet
 
@@ -76,7 +97,8 @@ with `run_changes`. Put the file in `.sheet-canvas/`, which git leaves out.
 - `sort_range` puts the rows of a table or a range in order. `set_table` makes a table of cells with headers,
   so formulas can read `Trips[Cost]` and new rows join by themselves.
 - `set_validation` gives cells a list to choose from, or says what else they accept. Do it for inputs with
-  a few valid answers. `set_rule` colors cells by what they hold: use it for what a reader should notice,
+  a few valid answers, with `colors` for a status or a priority, and type `checkbox` for what is done or not.
+  `set_rule` colors cells by what they hold: use it for what a reader should notice,
   not for decoration.
 - `merge_cells` is for titles only.
 - Each of these can land as a suggestion too. Rows, columns and sheets then stay where they are until the
@@ -100,8 +122,10 @@ with `run_changes`. Put the file in `.sheet-canvas/`, which git leaves out.
 
 ## Direct edits and suggestions
 
-While you build a new sheet, your changes are made at once. Once a sheet has content that you did not
-just build, or the workbook is in review, a change lands as a suggestion: the person sees what it does
+While you build a new sheet, your changes are made at once, also when the person types on it meanwhile. A
+change to what they typed, formatted or commented on there is a suggestion. Once a sheet has content that you
+did not just build, or your turn has ended after they changed something on it, or the workbook is in review, every
+change lands as a suggestion: the person sees what it does
 to the watched outputs, and accepts or rejects it in the canvas. So:
 
 - Give every change to existing content a `reason`: one plain line on why, not what.
@@ -144,6 +168,8 @@ this session.
 
 - `add_chart` draws cells as a chart, on a sheet with `place` or for a dashboard without it. Look at the
   picture it gives back.
+- `=SPARKLINE(B2:G2,{"charttype","column"},$B$2:$G$9)` draws a small chart in its cell: `line`, `column`, `winloss`
+  or `bar`. The third argument gives a column of them one scale. Write it once with a fill.
 - When the person wants figures, charts and filters on one page, follow the `dashboard` skill.
 - When the person has an Excel file to go on with, follow the `import` skill. Never read one into cells
   yourself.
@@ -161,7 +187,8 @@ this session.
 `look {path, range}` shows a range as the person sees it. Look at each sheet you built: `###` or
 `tooNarrowFor` means a column is too narrow, `roundedToFit` lists plain numbers that show fewer digits
 than they have and want a number format or a wider column, `cutTextIn` lists text that needs a wider column or, when
-it wraps, a higher row, and numbers in one row should share a format. Set widths and frozen headings with `layout` in `set_style`.
+it wraps, a higher row, and numbers in one row should share a format. `layout` in `set_style` freezes headings
+and sets widths: `"columns": "fit"` makes each as wide as what it shows.
 
 ## Tell the person
 

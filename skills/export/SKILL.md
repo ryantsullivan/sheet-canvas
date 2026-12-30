@@ -45,10 +45,10 @@ Ask before you take it out, and say that a key that was in a file under git shou
 ## A dashboard as one HTML file
 
 `export {path, dashboard}` with the name of its sheet saves a dashboard for people who have no canvas.
-The file opens in any browser from a disk or an attachment, without a connection, and its filters work.
-Use it when the person wants to send or share a dashboard. Send the Excel file when they want the cells.
+The file opens in any browser from a disk or an attachment, without a connection, and its filters and
+controls work. Use it when the person wants to send or share a dashboard. Send the Excel file when they want the cells.
 
-- It has the filters as they are set now, so ask or `set_filter` first if it should open another way.
+- It has the filters and controls as they are set now, so ask or `set_filter` first if it should open another way.
 - `cells` says what whoever has the file can read. Usually that is only what the dashboard needs, but
   that includes every row that its filters choose from, also those that no tile lists. When all cells of
   the workbook are in the file, say so before the person sends it, and offer to replace the formula that

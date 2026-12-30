@@ -11,7 +11,7 @@
     {
       "name": "sheet-canvas",
       "source": "./",
-      "description": "Build and question spreadsheets with Claude in a live canvas, and export native Excel files with live formulas."
+      "description": "Build and question spreadsheets with AI in a live canvas, and export native Excel files with live formulas."
     }
   ]
 }

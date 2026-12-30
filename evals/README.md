@@ -49,7 +49,7 @@ change it (`--judge-model`), score the other models again.
 
 ## Without a model
 
-Both run in CI on every pull request.
+Both run in CI before a pull request is merged.
 
 - `node scripts/evals-check.mjs` prepares each case, opens its workbooks and plays its solution on the
   engine. It takes a few seconds, after `cargo build -p sheet-canvas`.

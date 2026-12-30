@@ -40,6 +40,8 @@ the inputs behind it with their sources.
 5. **Compare all cases at once.** The base is always there, so it needs no scenario. Read `warnings` and
    `notCompared` before the numbers: a check that fails in one case can mean that the model breaks there.
 
+When a dashboard has a control for every input of a case, the case is a preset there too.
+
 A new case is kept at once. A change to one that was there before waits as a suggestion, so give it a
 `reason`, and use `suggested: true` to calculate with it before the person has accepted it.
 

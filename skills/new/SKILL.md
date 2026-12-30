@@ -40,7 +40,5 @@ has one.
 
 ## 5. Draft the model
 
-When the person said what it should answer, build it now: inputs first, then the calculations, then the
-summary, and look at each sheet. Where a number is missing, put in a sensible one, mark its source as an
-assumption, and list those at the end so the person can correct them. When they gave only a name, ask in one
-sentence what the workbook should answer.
+When the person said what it should answer, build it now, to the end, as "Draft a first version" in the core
+skill says. When they gave only a name, ask in one sentence what the workbook should answer.

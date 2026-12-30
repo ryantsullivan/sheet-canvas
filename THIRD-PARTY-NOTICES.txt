@@ -1,7 +1,9 @@
 Third-party notices
 
 sheet-canvas includes the open-source software below, each part under its own licence. This file is
-written by scripts/plugin.mjs.
+written by scripts/plugin.mjs. The source repository also holds test workbooks from the
+IronCalc and Apache POI projects, which are not part of the plugin. They are in conformance/fixtures there,
+each folder with its own licence.
 
 ------------------------------------------------------------------------------------------------
 

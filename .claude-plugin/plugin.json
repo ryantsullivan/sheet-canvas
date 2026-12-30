@@ -1,13 +1,14 @@
 {
   "name": "sheet-canvas",
   "displayName": "sheet-canvas",
-  "version": "0.1.19",
-  "description": "Build and question spreadsheets with Claude in a live canvas. Every workbook stays a folder of plain text files in the repo, and every export is a native Excel file with live formulas.",
+  "version": "0.2.1",
+  "description": "Build and question spreadsheets with AI in a live canvas. Every workbook stays a folder of plain text files in the repo, and every export is a native Excel file with live formulas.",
   "author": {
     "name": "ryantsullivan",
     "url": "https://github.com/ryantsullivan"
   },
   "repository": "https://github.com/ryantsullivan/sheet-canvas",
+  "license": "MIT",
   "keywords": [
     "spreadsheets",
     "excel",
