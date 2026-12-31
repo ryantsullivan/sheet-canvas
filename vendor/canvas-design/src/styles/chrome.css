@@ -34,7 +34,7 @@
 }
 .dc-shell[data-typing]
   :is(.dc-topbar, .dc-statusbar)
-  > :has(.dc-claude-mode, .dc-status-claude[data-active]) {
+  > :has(.dc-claude-mode, .dc-status-claude[data-active], .dc-bar-claude) {
   filter: none;
 }
 .dc-topbar {

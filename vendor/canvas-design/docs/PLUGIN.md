@@ -16,6 +16,7 @@ way changes it here.
 | Names that Windows refuses or takes for another      | `os::name_problem` and `os::spelled_otherwise` in the engine   |
 | The Claude process that a hook belongs to            | `canvas_engine::process::Process`, on both systems             |
 | Replacing a file that another program has open       | `docs::write_atomic` and `os::replace` in the engine           |
+| DuckDB and its Excel reader, for each system         | `node plugin/duckdb.mjs <folder> <system>`, such as win32-x64  |
 | Finding and starting ffmpeg and Chromium             | `canvas-motion`                                                |
 
 ## The release and check scripts
@@ -36,12 +37,11 @@ no packages. The type `Canvas` in `plugin/canvas.mjs` says what the file can hol
 
 - `advisories` belongs in the release workflow and not in the checks of every pull request, since a new notice can
   come on any day. A notice that does not matter goes into `accepted`, with the reason.
+  [Security notices that were looked at](#security-notices-that-were-looked-at) has the reasons to use in every canvas.
 - `notices` also takes what the crates of the engine carry, such as fonts and React, from the `THIRD-PARTY-NOTICES.txt`
   that this repository keeps of itself (`pnpm notices`).
-- `names` reads the list from the secret `FORBIDDEN_TERMS`, or hashes of the names from `scripts/names.sha256`, for
-  names of eight words at most. It never prints a name that it found.
-  It fails when that file is there and empty. Without a list it only warns, since a pull request from a fork has no
-  secret; `--require-list` makes it fail then too. `findLines` takes `code` for minified files.
+- `names` reads the list from the secret `FORBIDDEN_TERMS`; [Names that must stay out](#names-that-must-stay-out) says how
+  to set it. `findLines` takes `code` for minified files.
 - `publish` refuses a version that is not newer than the published one.
 - A release assembles with `--require-built --for-windows`. Files that must not be missing beyond the usual ones, such
   as `LICENSE`, go in `needs`.
@@ -51,6 +51,38 @@ no packages. The type `Canvas` in `plugin/canvas.mjs` says what the file can hol
 - `scripts/design-sync.mjs` of a canvas calls `sync` in `plugin/design-sync.mjs`.
 
 A canvas that moves over deletes its own copies, and keeps the tests of what is particular to it.
+
+## Names that must stay out
+
+Every repository needs the secret `FORBIDDEN_TERMS` of its own (Settings, Secrets and variables, Actions). A copy of a
+repository does not take its secrets along, so set it before the first push.
+
+- **What it holds**: one name on each line, or the SHA-256 of one: `printf %s 'made up name' | sha256sum`, with the words in
+  lower case and one space between them, eight at most. A line that begins with `#` is a note.
+- **Prefer hashes.** GitHub replaces each line of a secret with `***` wherever it turns up in a log, and in a log that
+  anyone can read, a gap in a known text tells what the name is. With hashes there is nothing to replace.
+- **Keep the list out of a public repository**, hashed or not, since a short name is easily guessed from its hash. In a
+  private one `scripts/names.sha256` can hold the hashes.
+- **What fails**: a line that is neither one name nor one hash, a list without a name, and on GitHub having no list at
+  all. A pull request from a fork gets no secrets, so there it only warns: run the check on such a change
+  yourself before you merge it.
+- **What it says**: on your own machine, where each name is. On GitHub, only that there is one.
+- A repository without `scripts/plugin.mjs` runs `node plugin/names.mjs [<repository>] [--stdin]` from a checkout of this one.
+
+## Security notices that were looked at
+
+Each reason holds only while what it says is still true. Look again when the package or its use changes.
+
+| Notice                                                                | In                                                                                | Why it does not matter                                                                                                                                                                                                                                                                                                                         |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [RUSTSEC-2026-0235](https://rustsec.org/advisories/RUSTSEC-2026-0235) | `rkyv` 0.7.46, through `parcel_sourcemap` 2.1.2 and `lightningcss` 1.0.0-alpha.72 | It is about checking a stored archive that holds shared pointers. `parcel_sourcemap` alone uses `rkyv`, only in `SourceMap::from_buffer` and `to_buffer`, and its archive has no shared pointers. `lightningcss` calls neither, and reads the source maps in CSS as JSON. Do not call `from_buffer` on a file from outside: it checks nothing. |
+
+There is no fixed `rkyv` 0.7, and `lightningcss` cannot bundle CSS without `parcel_sourcemap`. For `accepted`:
+
+```js
+'RUSTSEC-2026-0235':
+  'It is about archives with shared pointers. rkyv is only here for the stored source maps of parcel_sourcemap, which have none and which nothing reads or writes.',
+```
 
 ## One marketplace for every canvas
 

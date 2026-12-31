@@ -1,8 +1,8 @@
 name: Names
 
-# Examples, tests and texts here use made-up names. This looks for the terms in the FORBIDDEN_TERMS secret, one
-# per line, in files, commit messages, branch names and the text of pull requests. It runs again when a pull
-# request's title or description is edited.
+# Examples, tests and texts here use made-up names. This looks for the names in the secret FORBIDDEN_TERMS in files,
+# commit messages, branch names and the text of pull requests. It runs again when a pull request's title or
+# description is edited. docs/PLUGIN.md in canvas-design says what the secret holds.
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited]
@@ -23,6 +23,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Tracked files
         run: node scripts/plugin.mjs names
       - name: Commit messages, branch name and pull request text
@@ -33,6 +36,7 @@ jobs:
           BODY: ${{ github.event.pull_request.body }}
         run: |
           {
-            if git cat-file -e "$BASE^{commit}" 2>/dev/null; then git log --format=%B "$BASE..HEAD"; fi
+            # Without the commit before it, as in the first push of a repository, every message is looked at.
+            if git cat-file -e "$BASE^{commit}" 2>/dev/null; then git log --format=%B "$BASE..HEAD"; else git log --format=%B HEAD; fi
             printf '%s\n%s\n%s\n' "$BRANCH" "$TITLE" "$BODY"
           } | node scripts/plugin.mjs names --stdin
