@@ -586,6 +586,19 @@ async fn words_are_found_inside_the_files_of_every_canvas_at_their_place() {
 }
 
 #[tokio::test]
+async fn a_file_with_the_words_side_by_side_comes_first_also_when_another_place_has_their_name() {
+    let project = Project::new("home-find-exact", &["note"]).await;
+    // Its place called "line 2" has the words apart, and comes before the one that has them as typed.
+    project.write("z.note", "Plan\nThe 2 of this line\nGo on to line 2");
+    for n in 0..50 {
+        project.write(&format!("{n}.note"), "Notes\nMore\nA line with 2 words");
+    }
+    let found = project.find("line%202").await;
+    assert_eq!((paths(&found)[0], &found["more"]), ("z.note", &json!(1)), "{:?}", paths(&found));
+    assert_eq!(found["files"][0]["places"][0]["words"], "line 2");
+}
+
+#[tokio::test]
 async fn a_file_is_read_again_when_only_another_that_it_shows_changed() {
     let project = Project::new("home-find-reads", &["note"]).await;
     project.write("rates.txt", "The rate is 40");

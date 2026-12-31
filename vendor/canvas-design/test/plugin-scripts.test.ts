@@ -1,4 +1,5 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   chmodSync,
   existsSync,
@@ -10,7 +11,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { compare, noticesFor } from '../plugin/advisories.mjs';
 import type { Canvas } from '../plugin/canvas.mjs';
@@ -273,6 +274,29 @@ test('finds a name however its words are joined, and only as whole words', () =>
   expect(() => readNames('', `\n${hash(long)}  -`)).toThrow('Line 2 of the hashed names');
 });
 
+test('reads names and hashes from the same list, and refuses a line that would find nothing', () => {
+  const hash = createHash('sha256').update('larkspur mutual').digest('hex');
+  const names = readNames(`# Made up\r\n${hash.toUpperCase()}\r\n\r\nzq9\r\n`)!;
+  for (const text of ['LarkspurMutual', 'larkspur\nmutual', 'ZQ9']) {
+    expect(findLines(text, names), text).toEqual([1]);
+  }
+  expect(findLines('made up, larkspur', names)).toEqual([]);
+  expect(readNames(' \n# None yet\n')).toBeUndefined();
+  for (const line of [
+    `${hash}  -`,
+    `${hash} ${hash}`,
+    hash.slice(1),
+    'larkspur, zq9',
+    'larkspur\\nzq9',
+    'one two three four five six seven eight nine',
+    '---',
+  ]) {
+    const read = () => readNames(`zq9\n${line}`);
+    expect(read, line).toThrow('Line 2 of the list of names');
+    expect(read, line).not.toThrow(line);
+  }
+});
+
 test('finds a short name with a capital inside, and one beside capitals or digits', () => {
   const names = readNames('zorb')!;
   for (const text of ['ZoRb', 'ZORB', 'myZorb', 'ZORBButton', 'zorb2', '2zorb']) {
@@ -292,18 +316,82 @@ test('finds no name by chance in minified code', () => {
   }
 });
 
+/** The names check on a repository with these files, and what it logs. */
+function namesCheck(files: Record<string, string>, env: Record<string, string> = {}) {
+  for (const name of ['FORBIDDEN_TERMS', 'GITHUB_ACTIONS', 'GITHUB_EVENT_PATH']) {
+    vi.stubEnv(name, env[name] ?? '');
+  }
+  const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+  try {
+    mkdirSync(join(work, 'repo'), { recursive: true });
+    for (const [path, text] of Object.entries(files)) write(`repo/${path}`, text);
+    execFileSync('git', ['init', '-q'], { cwd: join(work, 'repo') });
+    execFileSync('git', ['add', '-A'], { cwd: join(work, 'repo') });
+    const run = (...args: string[]) => checkNames(join(work, 'repo'), args);
+    return { ok: run(), said: log.mock.calls.join('\n'), run };
+  } finally {
+    log.mockRestore();
+    vi.unstubAllEnvs();
+  }
+}
+
 test('does not pass for want of a list of names, where one is expected', () => {
-  vi.stubEnv('FORBIDDEN_TERMS', '');
-  const said = vi.spyOn(console, 'log').mockImplementation(() => {});
-  mkdirSync(join(work, 'repo'));
-  const names = (...args: string[]) => checkNames(join(work, 'repo'), args);
-  expect(names()).toBe(true);
-  expect(said.mock.calls.join()).toContain('names were not checked');
-  expect(() => names('--require-list')).toThrow('There is no list of names');
-  write('repo/scripts/names.sha256', '# None yet\n');
-  expect(() => names()).toThrow('holds no name');
-  said.mockRestore();
-  vi.unstubAllEnvs();
+  const none = namesCheck({ 'a.md': 'a' });
+  expect(none.ok).toBe(true);
+  expect(none.said).toContain('names were not checked');
+  expect(() => none.run('--require-list')).toThrow('There is no list of names');
+
+  // On GitHub only a pull request from a fork goes without.
+  const event = (head: string | null) => {
+    const repo = head && { full_name: head };
+    const request = { head: { repo }, base: { repo: { full_name: 'tide/canvas' } } };
+    write('event.json', JSON.stringify(head === '' ? {} : { pull_request: request }));
+    return { GITHUB_ACTIONS: 'true', GITHUB_EVENT_PATH: join(work, 'event.json') };
+  };
+  for (const head of ['', 'tide/canvas']) {
+    expect(() => namesCheck({}, event(head)), head).toThrow('Set the secret FORBIDDEN_TERMS');
+  }
+  for (const head of ['someone/canvas', null]) {
+    const fork = namesCheck({}, event(head));
+    expect(fork.ok).toBe(true);
+    expect(fork.said).toContain('::warning title=Names::There is no list');
+    expect(() => namesCheck({}, { ...event(head), FORBIDDEN_TERMS: '# None' })).toThrow('no name');
+  }
+  expect(() => namesCheck({}, { FORBIDDEN_TERMS: '# None yet' })).toThrow('holds no name');
+  expect(() => namesCheck({ 'scripts/names.sha256': '# None yet\n' })).toThrow('holds no name');
+});
+
+test('says where a name is, but not in a log that anyone may read', () => {
+  const files = { 'docs/plan.md': 'one\nthe Larkspur mutual', 'larkspur-mutual.md': 'a' };
+  const hash = createHash('sha256').update('larkspur mutual').digest('hex');
+  for (const FORBIDDEN_TERMS of ['Larkspur Mutual', hash]) {
+    const here = namesCheck(files, { FORBIDDEN_TERMS });
+    expect(here.ok).toBe(false);
+    expect(here.said).toContain('docs/plan.md:2 uses a name');
+    expect(here.said).toContain('tracked file 2: its path');
+    expect(here.said).not.toMatch(/larkspur/i);
+    const open = namesCheck(files, { FORBIDDEN_TERMS, GITHUB_ACTIONS: 'true' });
+    expect(open.ok).toBe(false);
+    expect(open.said).toContain('A name that must stay out of this repo is in it');
+    expect(open.said).not.toMatch(/larkspur|plan\.md|\d/i);
+  }
+  // A license keeps the people it names.
+  write('repo/THIRD-PARTY-NOTICES.txt', 'barge (MIT)\n\nCopyright 2020 Zq9 Barge\n');
+  const clean = namesCheck(files, { FORBIDDEN_TERMS: 'zq9', GITHUB_ACTIONS: 'true' });
+  expect(clean.ok).toBe(true);
+  expect(clean.said).toContain('The list of names was read');
+});
+
+test('checks a repository that has none of the shared scripts', () => {
+  namesCheck({ 'a.md': 'zq9' });
+  const run = (...args: string[]) =>
+    spawnSync(process.execPath, [resolve('plugin/names.mjs'), join(work, 'repo'), ...args], {
+      env: { ...process.env, GITHUB_ACTIONS: '', FORBIDDEN_TERMS: 'zq9' },
+      input: 'nothing here',
+      encoding: 'utf8',
+    });
+  expect(run()).toMatchObject({ status: 1, stderr: '' });
+  expect(run('--stdin')).toMatchObject({ status: 0, stderr: '' });
 });
 
 test('knows which versions a security notice is about', () => {

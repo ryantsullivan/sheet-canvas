@@ -58,6 +58,23 @@ test('the AI menu asks, undoes, sets how changes land and says whether the AI li
   await now(page, /claude\.undo$/);
 });
 
+test('the AI keeps its color while words are typed', async ({ page }) => {
+  await open(page);
+  const filterOf = (at: string) =>
+    page
+      .locator(`.dc-topbar > ${at}`)
+      .first()
+      .evaluate((el) => getComputedStyle(el).filter);
+  // Marks the shell as it is while somebody types.
+  await page.locator('.dc-topbar').evaluate((bar) => {
+    const shell = bar.closest('.dc-shell') ?? bar.parentElement!;
+    shell.classList.add('dc-shell');
+    shell.setAttribute('data-typing', '');
+  });
+  await expect.poll(() => filterOf(':not(:has(.dc-bar-claude))')).toBe('grayscale(1)');
+  expect(await filterOf(':has(.dc-bar-claude)')).toBe('none');
+});
+
 test('Review opens the panel, and its menu goes through what is open', async ({ page }) => {
   await open(page);
   const review = page.getByRole('button', { name: /^Review/ });

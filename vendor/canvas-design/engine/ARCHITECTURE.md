@@ -5,7 +5,8 @@ library each plugin links into its own binary. More crates are for the canvases 
 `crates/canvas-calc`, spreadsheet calculation (see Calculation), `crates/canvas-tsx`, which compiles
 and edits TSX (see TSX), `crates/canvas-look`, which draws an artboard with no browser (see Look),
 `crates/canvas-motion`, animated scenes (see Motion), `crates/canvas-sound`, the sound of a clip (see
-Sound), and `crates/canvas-talk`, comments that wake Claude (see Comments). One process does everything a canvas needs on the person's machine:
+Sound), `crates/canvas-talk`, comments that wake Claude (see Comments), and `crates/step-run`, SQL steps on DuckDB,
+with the list of them in `crates/step-plan` (see [docs/STEP-RUN.md](../docs/STEP-RUN.md)). One process does everything a canvas needs on the person's machine:
 
 - **MCP over stdio.** Claude Code starts the binary from the plugin's `.mcp.json`. Newline-delimited
   JSON-RPC 2.0, tools only (`initialize`, `tools/list`, `tools/call`, `ping`). Calls run

@@ -1,0 +1,55 @@
+{
+  "version": "2.0.1",
+  "files": {
+    "linux-x64": {
+      "shell": {
+        "url": "https://files.pythonhosted.org/packages/6a/a4/402c39041ccd4a0f6fac4e63ae42215a42d11336bace1278c48541febdf8/duckdb_cli-2.0.1-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "44131cf22c717febcb9bb9f1ae117690f1e2ff6947a3154150ddf2ad40d8b31b"
+      },
+      "excel": {
+        "url": "https://extensions.duckdb.org/v2.0.1/linux_amd64/excel.duckdb_extension.gz",
+        "sha256": "d4506dfb3e737625a26e8c83da66916801c3f962729cf7736ed0b5603ff5283d"
+      }
+    },
+    "linux-arm64": {
+      "shell": {
+        "url": "https://files.pythonhosted.org/packages/33/f1/88537dac2de8dcf1560eeeaa2da05576abf8c54c6ec8d5f2190a5d6a05ce/duckdb_cli-2.0.1-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "sha256": "0086b3175b3bb7867fcc26558729c1764b61eb86f968fb14a7a4eac66105e028"
+      },
+      "excel": {
+        "url": "https://extensions.duckdb.org/v2.0.1/linux_arm64/excel.duckdb_extension.gz",
+        "sha256": "b356be75abe1073f091d9f95ac944615ed942992618711155c4153b67d11a275"
+      }
+    },
+    "darwin-arm64": {
+      "shell": {
+        "url": "https://files.pythonhosted.org/packages/65/7d/62d6878f09d81e57bc829d39f65517cea3dd433f9945f1e8d990a5dfe165/duckdb_cli-2.0.1-py3-none-macosx_12_0_arm64.whl",
+        "sha256": "3d560caaeab701d267325ea0cd9f75c5679b291378f019f7abf61bdb242f76f5"
+      },
+      "excel": {
+        "url": "https://extensions.duckdb.org/v2.0.1/osx_arm64/excel.duckdb_extension.gz",
+        "sha256": "063caee65b4e4347e84deb1f701cb3334935610eedc2ca3e531a06bba182e5f4"
+      }
+    },
+    "darwin-x64": {
+      "shell": {
+        "url": "https://files.pythonhosted.org/packages/91/4e/647e7de7707f7879271dacb90fc40d15b7b0819a46067fb1ef060678588e/duckdb_cli-2.0.1-py3-none-macosx_12_0_x86_64.whl",
+        "sha256": "c1c8a877b9d4b9c98de574b75901fad52e570716c5fe17a78cec881404f12484"
+      },
+      "excel": {
+        "url": "https://extensions.duckdb.org/v2.0.1/osx_amd64/excel.duckdb_extension.gz",
+        "sha256": "022c22d255ab0a07b019b001088ebcae8496be0d2af92145b40d529df476a373"
+      }
+    },
+    "win32-x64": {
+      "shell": {
+        "url": "https://files.pythonhosted.org/packages/fe/46/7285b62f611b4932dc578fa2ea43134103080bd75f2f53c927767313c804/duckdb_cli-2.0.1-py3-none-win_amd64.whl",
+        "sha256": "73cbd17c5eece8003937c6d94f5f86ee51023639c3878c76bc196b63e10407bf"
+      },
+      "excel": {
+        "url": "https://extensions.duckdb.org/v2.0.1/windows_amd64/excel.duckdb_extension.gz",
+        "sha256": "6cd110ca05b5192e42e7faca4e94aec517befac782af5c8a5823661943b68b9d"
+      }
+    }
+  }
+}
